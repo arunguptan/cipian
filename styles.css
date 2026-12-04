@@ -813,10 +813,6 @@ a {
 }
 
 .vocab-card:nth-child(4)::after {
-  background: radial-gradient(circle, rgba(112, 70, 118, 0.14), transparent 68%);
-}
-
-.vocab-card:nth-child(5)::after {
   background: radial-gradient(circle, rgba(45, 111, 116, 0.15), transparent 68%);
 }
 
@@ -855,11 +851,6 @@ a {
 .vocab-level-cet6 {
   color: #265f63;
   background: #e3eff0;
-}
-
-.vocab-level-missing {
-  color: #5d3b62;
-  background: #f0e4f1;
 }
 
 .vocab-card h2 {
