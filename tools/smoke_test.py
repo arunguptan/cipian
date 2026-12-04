@@ -139,7 +139,8 @@ def main() -> int:
               hash: location.hash,
               cards: [...document.querySelectorAll('.vocab-card')].map(card => ({
                 title: card.querySelector('h2')?.textContent || '',
-                href: card.href
+                href: card.href,
+                text: card.textContent.trim()
               }))
             })"""
         )
@@ -150,6 +151,7 @@ def main() -> int:
             ("高考增量摸底", "/cipian-vocab-review/gaokao/"),
             ("四级增量摸底", "/cipian-vocab-review/cet4/"),
             ("高考未见于四级摸底", "/cipian-vocab-review/gaokao-missing-cet4/"),
+            ("六级增量摸底", "/cipian-vocab-review/cet6/"),
         ]
         if [card["title"] for card in vocab["cards"]] != [
             title for title, _ in expected_vocab_cards
@@ -160,6 +162,13 @@ def main() -> int:
             for card, (_, path) in zip(vocab["cards"], expected_vocab_cards)
         ):
             failures.append(f"vocab links={vocab['cards']}")
+        if (
+            len(vocab["cards"]) != 5
+            or "1541" not in vocab["cards"][0]["text"]
+            or "1092" not in vocab["cards"][4]["text"]
+            or "6830" not in vocab["cards"][4]["text"]
+        ):
+            failures.append(f"vocab CET6 card={vocab['cards']}")
         if any(
             stale in page.content()
             for stale in ("2675", "2858", "中考未见于四级")
@@ -329,7 +338,7 @@ def main() -> int:
         if (
             direct_vocab["hash"] != "#vocab"
             or not direct_vocab["visible"]
-            or direct_vocab["cards"] != 4
+            or direct_vocab["cards"] != 5
         ):
             failures.append(f"direct vocab hash={direct_vocab}")
 
