@@ -177,11 +177,16 @@ def main() -> int:
               title: document.title,
               hasSentence: Boolean(document.querySelector('[data-section-kind="sentence"]')),
               hasSelectionPanel: Boolean(document.querySelector('#selectionPanel')),
+              hasHomeLink: Boolean(document.querySelector('[data-cipian-home="true"]')),
               articleCount: document.querySelectorAll('[data-article-id]').length
             })"""
         )
         page.context.set_offline(False)
-        if not fresh_offline_reader["hasSentence"] or not fresh_offline_reader["hasSelectionPanel"]:
+        if (
+            not fresh_offline_reader["hasSentence"]
+            or not fresh_offline_reader["hasSelectionPanel"]
+            or not fresh_offline_reader["hasHomeLink"]
+        ):
             failures.append(f"fresh offline reader={fresh_offline_reader}")
         if fresh_offline_reader["articleCount"] != 23:
             failures.append(
@@ -195,6 +200,8 @@ def main() -> int:
               title: document.title,
               hasSentence: Boolean(document.querySelector('[data-section-kind="sentence"]')),
               hasSelectionPanel: Boolean(document.querySelector('#selectionPanel')),
+              hasHomeLink: Boolean(document.querySelector('[data-cipian-home="true"]')),
+              homeHref: document.querySelector('[data-cipian-home="true"]')?.href || '',
               articleCount: document.querySelectorAll('[data-article-id]').length
             })"""
         )
@@ -202,7 +209,30 @@ def main() -> int:
             failures.append(f"reader state={reader}")
         if reader["articleCount"] != 23:
             failures.append(f"reader articles={reader['articleCount']}")
+        if not reader["hasHomeLink"]:
+            failures.append("reader home link missing")
+        if reader["homeHref"].rstrip("/") != url.rstrip("/"):
+            failures.append(f"reader home href={reader['homeHref']}")
         page.screenshot(path=str(reader_shot), full_page=False)
+
+        if reader["hasHomeLink"]:
+            page.locator('[data-cipian-home="true"]').click()
+            page.wait_for_function(
+                "() => document.querySelector('#heroTitle')?.textContent.includes('Who Should Pay')",
+                timeout=5000,
+            )
+            home_navigation = page.evaluate(
+                """() => ({
+                  url: location.href,
+                  title: document.querySelector('#heroTitle')?.textContent || ''
+                })"""
+            )
+            if home_navigation["url"].rstrip("/") != url.rstrip("/"):
+                failures.append(f"home navigation url={home_navigation['url']}")
+            if "Who Should Pay" not in home_navigation["title"]:
+                failures.append(f"home navigation title={home_navigation['title']}")
+        else:
+            home_navigation = {"url": "", "title": ""}
 
         page.context.set_offline(True)
         page.goto(url, wait_until="domcontentloaded")
@@ -235,6 +265,7 @@ def main() -> int:
         "serviceWorker": sw,
         "pwaManifest": manifest,
         "updateCheck": update_check,
+        "homeNavigation": home_navigation,
         "freshOfflineReader": fresh_offline_reader,
         "offline": offline,
         "screenshots": [

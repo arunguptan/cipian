@@ -79,6 +79,61 @@ function fallbackSummary(meta) {
   return `A/B/C 分层：${meta.tiers?.A ?? 0} / ${meta.tiers?.B ?? 0} / ${meta.tiers?.C ?? 0}。先读文章，再处理卡住的句子。`;
 }
 
+function injectPwaHomeLink(html) {
+  if (html.includes('data-cipian-home="true"')) return html;
+
+  const brandPattern =
+    /<div class="brand"><strong>Daily Reading<\/strong><span id="batchLabel"><\/span><\/div>/;
+  if (!brandPattern.test(html)) {
+    throw new Error("无法注入返回首页入口：阅读器顶栏结构不匹配");
+  }
+
+  const homeMarkup = [
+    '<a class="brand home-link" data-cipian-home="true" href="../../" title="返回词篇首页" aria-label="返回词篇首页">',
+    '<svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true">',
+    '<path d="M3 10.8 12 3l9 7.8v9.2a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    "</svg>",
+    "<strong>词篇</strong>",
+    '<span id="batchLabel"></span>',
+    "</a>",
+  ].join("");
+
+  const homeStyles = `
+/* 词篇 PWA：固定返回应用首页，不依赖浏览器主页键。 */
+.brand.home-link {
+  margin-left: -6px;
+  padding: 5px 8px 5px 4px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: background-color .18s ease;
+}
+.brand.home-link:hover { background: var(--paper-2); }
+.brand.home-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.home-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 620px) {
+  .brand.home-link { gap: 6px; padding-right: 2px; }
+  .home-icon { width: 18px; height: 18px; }
+}
+`;
+
+  return html
+    .replace(brandPattern, homeMarkup)
+    .replace("</style>", `${homeStyles}</style>`);
+}
+
 async function main() {
   const packArg = arg("--pack");
   if (!packArg) {
@@ -111,7 +166,8 @@ async function main() {
   }
   await fs.mkdir(targetDir, { recursive: true });
 
-  const readerBytes = await fs.readFile(reader);
+  const readerHtml = await fs.readFile(reader, "utf8");
+  const readerBytes = Buffer.from(injectPwaHomeLink(readerHtml), "utf8");
   const readerName = "reader.html";
   await fs.writeFile(path.join(targetDir, readerName), readerBytes);
   const digest = sha256(readerBytes);

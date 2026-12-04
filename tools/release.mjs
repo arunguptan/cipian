@@ -44,6 +44,15 @@ async function main() {
   };
   await fs.writeFile(VERSION_FILE, `${JSON.stringify(nextVersion, null, 2)}\n`, "utf8");
 
+  const packageFile = path.join(ROOT, "package.json");
+  const packageData = JSON.parse(await fs.readFile(packageFile, "utf8"));
+  packageData.version = version;
+  await fs.writeFile(
+    packageFile,
+    `${JSON.stringify(packageData, null, 2)}\n`,
+    "utf8"
+  );
+
   const appFile = path.join(ROOT, "app.js");
   const appSource = await fs.readFile(appFile, "utf8");
   await fs.writeFile(

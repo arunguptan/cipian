@@ -1,8 +1,8 @@
 {
   "product": "词篇",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "channel": "stable",
-  "generatedAt": "2026-12-04T06:40:34.499Z",
+  "generatedAt": "2026-12-04T07:04:22.896Z",
   "files": [
     {
       "path": "index.html",
@@ -17,12 +17,12 @@
     {
       "path": "app.js",
       "bytes": 15866,
-      "sha256": "4c08eae27bc006435b57e6b024f92a013e9ba8bca0f7ac7b0164141497052568"
+      "sha256": "263e361bad998ddb8822d907da4527f1da688f453c8214ccc0353e2b132a96f6"
     },
     {
       "path": "sw.js",
       "bytes": 2946,
-      "sha256": "17ab60ac4dc11fdc7d721345f0ba36101fde41369e785ce0a2758fa866638986"
+      "sha256": "1ee87c54380bcb8cf9866d5bb5b92e54e7cb3f5b8ee5c6d8d99d9505156a721e"
     },
     {
       "path": "manifest.webmanifest",
@@ -32,7 +32,7 @@
     {
       "path": "version.json",
       "bytes": 73,
-      "sha256": "7c6b9236bf7b50f13b53951723f16c077ecf953a4a20cdbd7384b203e7245644"
+      "sha256": "e01097ea96b84908530caa374ecb8eaea854e80fdaf11380a6f908c904ba3cbf"
     },
     {
       "path": "assets/icon.svg",

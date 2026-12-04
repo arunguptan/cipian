@@ -745,11 +745,40 @@ body[data-reader-mode="bilingual"] .pair-zh { display: block; }
     flex: 1;
   }
 }
+
+/* 词篇 PWA：固定返回应用首页，不依赖浏览器主页键。 */
+.brand.home-link {
+  margin-left: -6px;
+  padding: 5px 8px 5px 4px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: background-color .18s ease;
+}
+.brand.home-link:hover { background: var(--paper-2); }
+.brand.home-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.home-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 620px) {
+  .brand.home-link { gap: 6px; padding-right: 2px; }
+  .home-icon { width: 18px; height: 18px; }
+}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><strong>Daily Reading</strong><span id="batchLabel"></span></div>
+  <a class="brand home-link" data-cipian-home="true" href="../../" title="返回词篇首页" aria-label="返回词篇首页"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9.2a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><strong>词篇</strong><span id="batchLabel"></span></a>
   <div class="toolbar">
     <button class="tool-btn icon" id="sidebarToggle" title="打开目录" aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">☰</button>
     <div class="search-wrap">

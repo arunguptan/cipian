@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "channel": "stable",
-  "updatedAt": "2026-12-04T05:53:41.614Z",
+  "updatedAt": "2026-12-04T07:04:07.853Z",
   "packs": [
     {
       "id": "2026-12-04-645",
@@ -32,9 +32,9 @@
         "textbook"
       ],
       "readerUrl": "./2026-12-04-645/reader.html",
-      "readerSha256": "1f6c5c525cc4f01389e7d14da983bee881a3d89ce46ad348eef7d04ac48adcff",
+      "readerSha256": "46d2d5883e8d446a407f9be9f45c5e872a16a317d0d80f0b0888946a71c07644",
       "sourcePack": "00_学习包_20261129_645词",
-      "createdAt": "2026-12-04T05:53:41.611Z"
+      "createdAt": "2026-12-04T07:04:07.837Z"
     }
   ]
 }
