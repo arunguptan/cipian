@@ -769,6 +769,111 @@ a {
   text-align: center;
 }
 
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.vocab-card {
+  position: relative;
+  display: flex;
+  min-height: 230px;
+  flex-direction: column;
+  gap: 22px;
+  overflow: hidden;
+  padding: 22px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.24)),
+    var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.vocab-card::after {
+  position: absolute;
+  right: -44px;
+  bottom: -74px;
+  width: 168px;
+  height: 168px;
+  content: "";
+  background: radial-gradient(circle, rgba(25, 58, 87, 0.11), transparent 68%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.vocab-card:nth-child(2)::after {
+  background: radial-gradient(circle, rgba(198, 111, 77, 0.14), transparent 68%);
+}
+
+.vocab-card:hover,
+.vocab-card:focus-visible {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
+  outline: none;
+  transform: translateY(-2px);
+}
+
+.vocab-level {
+  align-self: flex-start;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.vocab-level-gaokao {
+  color: var(--navy);
+  background: var(--navy-soft);
+}
+
+.vocab-level-zhongkao {
+  color: #874b34;
+  background: var(--coral-soft);
+}
+
+.vocab-card h2 {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.vocab-card p {
+  max-width: 30rem;
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.7;
+}
+
+.vocab-open {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  font-size: 0.71rem;
+  font-weight: 750;
+}
+
+.vocab-open b {
+  font-size: 1rem;
+}
+
+.vocab-hint {
+  margin: 14px 2px 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
 .notes-layout,
 .settings-grid {
   display: grid;
@@ -1120,8 +1225,14 @@ a {
   }
 
   .notes-layout,
-  .settings-grid {
+  .settings-grid,
+  .vocab-grid {
     grid-template-columns: 1fr;
+  }
+
+  .vocab-card {
+    min-height: 205px;
+    padding: 18px;
   }
 
   .notes-card-main {

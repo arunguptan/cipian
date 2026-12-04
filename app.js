@@ -1,9 +1,10 @@
-const APP_VERSION = "0.2.2";
+const APP_VERSION = "0.2.3";
 const CONTENT_SOURCE_KEY = "cipian:content-source";
 const PROGRESS_KEY = "cipian:progress";
 const LAST_PACK_KEY = "cipian:last-pack";
 const LAST_SYNC_KEY = "cipian:last-sync";
 const MARK_STORAGE_PREFIX = "vocab-reader:";
+const VIEW_NAMES = ["today", "library", "vocab", "notes", "settings"];
 
 const state = {
   manifest: null,
@@ -129,8 +130,13 @@ function setConnectionUi() {
     : "当前离线，已缓存内容仍可阅读。";
 }
 
-function setView(view) {
-  const target = ["today", "library", "notes", "settings"].includes(view) ? view : "today";
+function viewFromHash() {
+  const view = location.hash.replace(/^#\/?/, "").split("?")[0];
+  return VIEW_NAMES.includes(view) ? view : "today";
+}
+
+function setView(view, { syncHash = true } = {}) {
+  const target = VIEW_NAMES.includes(view) ? view : "today";
   state.currentView = target;
   $$(".view").forEach((node) => {
     node.hidden = node.dataset.view !== target;
@@ -143,6 +149,9 @@ function setView(view) {
   });
   if (target === "library") renderAllPacks();
   if (target === "notes") renderNotes();
+  if (syncHash && location.hash !== `#${target}`) {
+    history.replaceState(null, "", `#${target}`);
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -353,6 +362,7 @@ function initNavigation() {
   $$("[data-view-target]").forEach((button) => {
     button.addEventListener("click", () => setView(button.dataset.viewTarget));
   });
+  window.addEventListener("hashchange", () => setView(viewFromHash(), { syncHash: false }));
 }
 
 function initSettings() {
@@ -426,6 +436,7 @@ async function initServiceWorker() {
 }
 
 async function init() {
+  setView(viewFromHash(), { syncHash: false });
   initNavigation();
   initSettings();
   initInstallPrompt();

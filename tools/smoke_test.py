@@ -67,6 +67,8 @@ def main() -> int:
             failures.append("word chips missing")
         if "/content/2026-12-04-645/reader.html" not in state["startHref"]:
             failures.append(f"reader href={state['startHref']}")
+        if len(state["nav"]) != 5 or "词库" not in state["nav"]:
+            failures.append(f"bottom navigation={state['nav']}")
         home_typography = page.evaluate(
             """() => {
               const heading = document.querySelector('#todayHeading');
@@ -110,6 +112,7 @@ def main() -> int:
 
         today_shot = SHOTS / f"{screenshot_prefix}_today.png"
         library_shot = SHOTS / f"{screenshot_prefix}_library.png"
+        vocab_shot = SHOTS / f"{screenshot_prefix}_vocab.png"
         settings_shot = SHOTS / f"{screenshot_prefix}_settings.png"
         reader_shot = SHOTS / f"{screenshot_prefix}_reader.png"
 
@@ -127,6 +130,32 @@ def main() -> int:
         if not library["visible"] or library["count"] != 1:
             failures.append(f"library state={library}")
         page.screenshot(path=str(library_shot), full_page=False)
+
+        page.locator('.nav-item[data-view-target="vocab"]').click()
+        page.wait_for_timeout(120)
+        vocab = page.evaluate(
+            """() => ({
+              visible: !document.querySelector('[data-view="vocab"]').hidden,
+              hash: location.hash,
+              cards: [...document.querySelectorAll('.vocab-card')].map(card => ({
+                title: card.querySelector('h2')?.textContent || '',
+                href: card.href
+              }))
+            })"""
+        )
+        if not vocab["visible"] or vocab["hash"] != "#vocab":
+            failures.append(f"vocab view={vocab}")
+        if [card["title"] for card in vocab["cards"]] != [
+            "高考词汇摸底",
+            "中考词汇摸底",
+        ]:
+            failures.append(f"vocab cards={vocab['cards']}")
+        if not all(
+            "cipian-vocab-review" in card["href"]
+            for card in vocab["cards"]
+        ):
+            failures.append(f"vocab links={vocab['cards']}")
+        page.screenshot(path=str(vocab_shot), full_page=False)
 
         page.locator('.nav-item[data-view-target="settings"]').click()
         page.wait_for_timeout(120)
@@ -279,6 +308,21 @@ def main() -> int:
             failures.append(f"offline state={offline}")
         page.context.set_offline(False)
 
+        page.goto(f"{url}#vocab", wait_until="networkidle")
+        direct_vocab = page.evaluate(
+            """() => ({
+              hash: location.hash,
+              visible: !document.querySelector('[data-view="vocab"]').hidden,
+              cards: document.querySelectorAll('.vocab-card').length
+            })"""
+        )
+        if (
+            direct_vocab["hash"] != "#vocab"
+            or not direct_vocab["visible"]
+            or direct_vocab["cards"] != 2
+        ):
+            failures.append(f"direct vocab hash={direct_vocab}")
+
         browser.close()
 
     failures.extend(f"console error: {error}" for error in console_errors)
@@ -289,6 +333,7 @@ def main() -> int:
         "today": state,
         "homeTypography": home_typography,
         "library": library,
+        "vocab": vocab,
         "settings": settings,
         "reader": reader,
         "serviceWorker": sw,
@@ -296,10 +341,12 @@ def main() -> int:
         "updateCheck": update_check,
         "homeNavigation": home_navigation,
         "freshOfflineReader": fresh_offline_reader,
+        "directVocab": direct_vocab,
         "offline": offline,
         "screenshots": [
             str(today_shot),
             str(library_shot),
+            str(vocab_shot),
             str(settings_shot),
             str(reader_shot),
         ],

@@ -171,6 +171,45 @@
           <div class="pack-list library-list" id="allPacks"></div>
         </section>
 
+        <section class="view" data-view="vocab" aria-labelledby="vocabHeading" hidden>
+          <div class="page-heading">
+            <span class="eyebrow">VOCAB REVIEW</span>
+            <h1 id="vocabHeading">先摸底，再捡词。</h1>
+            <p>先用几分钟找出真正不熟的词。每个审查页都在本机实时保存，不会改动原始词表。</p>
+          </div>
+          <div class="vocab-grid">
+            <a
+              class="vocab-card"
+              href="https://emberbeacon60.github.io/cipian-vocab-review/gaokao/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="vocab-level vocab-level-gaokao">高考</span>
+              <div>
+                <span class="eyebrow">GAOKAO · QUICK SCAN</span>
+                <h2>高考词汇摸底</h2>
+                <p>2212 个高中增量词，剔除了中考已有词汇。点一下标出模糊或不熟的词。</p>
+              </div>
+              <span class="vocab-open">开始摸底 <b aria-hidden="true">↗</b></span>
+            </a>
+            <a
+              class="vocab-card"
+              href="https://emberbeacon60.github.io/cipian-vocab-review/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="vocab-level vocab-level-zhongkao">中考</span>
+              <div>
+                <span class="eyebrow">ZHONGKAO · QUICK SCAN</span>
+                <h2>中考词汇摸底</h2>
+                <p>1431 个四级词表中的中考重叠词。先把遗忘的基础词挑出来，再进入六级词汇。</p>
+              </div>
+              <span class="vocab-open">开始摸底 <b aria-hidden="true">↗</b></span>
+            </a>
+          </div>
+          <p class="vocab-hint">审查页顶部的“← 词篇”会带你回到这里。</p>
+        </section>
+
         <section class="view" data-view="notes" aria-labelledby="notesHeading" hidden>
           <div class="page-heading">
             <span class="eyebrow">YOUR MARKS</span>
@@ -258,6 +297,10 @@
       <button class="nav-item" data-view-target="library" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h5v15H5zM14 4.5h5v15h-5z" /><path d="M7.5 8h0M16.5 8h0M7.5 11h0M16.5 11h0" /></svg>
         <span>文库</span>
+      </button>
+      <button class="nav-item" data-view-target="vocab" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5A2.5 2.5 0 0 1 18 7v13H7.5A2.5 2.5 0 0 1 5 17.5v-13Z" /><path d="M7.5 17.5H18M8.5 8h6M8.5 11h4.5" /></svg>
+        <span>词库</span>
       </button>
       <button class="nav-item" data-view-target="notes" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z" /><path d="M8 9h8M8 12.5h5M8 16h7" /></svg>
