@@ -1,5 +1,6 @@
 dist/
 screenshots/*.png
+screenshots/*.json
 .scratch/
 .codebase-memory/
 .serve.*.log
