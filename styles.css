@@ -1013,7 +1013,14 @@ a {
 
   .hero-card h1 {
     margin-top: 14px;
-    font-size: clamp(2.4rem, 13vw, 3.8rem);
+    font-size: clamp(1.72rem, 8.4vw, 2.35rem);
+    line-height: 1.08;
+    letter-spacing: -0.038em;
+  }
+
+  .hero-title {
+    margin-top: 16px;
+    font-size: 1.08rem;
   }
 
   .hero-progress {
@@ -1073,7 +1080,7 @@ a {
   }
 
   .section-heading h2 {
-    font-size: 1.24rem;
+    font-size: 1.16rem;
   }
 
   .rhythm-card {
@@ -1087,6 +1094,16 @@ a {
   .pack-card {
     grid-template-columns: minmax(0, 1fr) auto;
     padding: 14px;
+  }
+
+  .page-heading {
+    padding-top: 12px;
+    padding-bottom: 19px;
+  }
+
+  .page-heading h1 {
+    font-size: clamp(1.72rem, 8vw, 2.2rem);
+    line-height: 1.08;
   }
 
   .pack-card-meta {

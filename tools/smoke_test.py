@@ -67,6 +67,22 @@ def main() -> int:
             failures.append("word chips missing")
         if "/content/2026-12-04-645/reader.html" not in state["startHref"]:
             failures.append(f"reader href={state['startHref']}")
+        home_typography = page.evaluate(
+            """() => {
+              const heading = document.querySelector('#todayHeading');
+              const style = getComputedStyle(heading);
+              const rect = heading.getBoundingClientRect();
+              return {
+                fontSize: parseFloat(style.fontSize),
+                height: rect.height,
+                viewportHeight: window.innerHeight
+              };
+            }"""
+        )
+        if home_typography["fontSize"] > 40:
+            failures.append(f"home heading font too large={home_typography}")
+        if home_typography["height"] > home_typography["viewportHeight"] * 0.25:
+            failures.append(f"home heading takes too much viewport={home_typography}")
 
         manifest = page.evaluate(
             """async () => {
@@ -202,7 +218,11 @@ def main() -> int:
               hasSelectionPanel: Boolean(document.querySelector('#selectionPanel')),
               hasHomeLink: Boolean(document.querySelector('[data-cipian-home="true"]')),
               homeHref: document.querySelector('[data-cipian-home="true"]')?.href || '',
-              articleCount: document.querySelectorAll('[data-article-id]').length
+              articleCount: document.querySelectorAll('[data-article-id]').length,
+              heroTitleSize: parseFloat(getComputedStyle(document.querySelector('.hero h1')).fontSize),
+              articleTitleSize: parseFloat(getComputedStyle(document.querySelector('.article-head h2')).fontSize),
+              articleTitleHeight: document.querySelector('.article-head h2').getBoundingClientRect().height,
+              viewportHeight: window.innerHeight
             })"""
         )
         if not reader["hasSentence"] or not reader["hasSelectionPanel"]:
@@ -213,6 +233,14 @@ def main() -> int:
             failures.append("reader home link missing")
         if reader["homeHref"].rstrip("/") != url.rstrip("/"):
             failures.append(f"reader home href={reader['homeHref']}")
+        if reader["heroTitleSize"] > 36:
+            failures.append(f"reader hero title too large={reader['heroTitleSize']}")
+        if reader["articleTitleSize"] > 27:
+            failures.append(f"reader article title too large={reader['articleTitleSize']}")
+        if reader["articleTitleHeight"] > reader["viewportHeight"] * 0.22:
+            failures.append(
+                f"reader article title takes too much viewport={reader['articleTitleHeight']}"
+            )
         page.screenshot(path=str(reader_shot), full_page=False)
 
         if reader["hasHomeLink"]:
@@ -259,6 +287,7 @@ def main() -> int:
         "status": "PASS" if not failures else "FAIL",
         "failures": failures,
         "today": state,
+        "homeTypography": home_typography,
         "library": library,
         "settings": settings,
         "reader": reader,
