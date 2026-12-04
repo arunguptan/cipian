@@ -1,0 +1,15 @@
+{
+  "name": "cipian-reader",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "build": "node tools/build-site.mjs",
+    "release": "node tools/release.mjs",
+    "verify": "node tools/verify.mjs",
+    "ingest": "node tools/ingest-pack.mjs",
+    "pipeline": "node tools/pipeline.mjs",
+    "test:smoke": "py -3.13 tools/smoke_test.py"
+  }
+}

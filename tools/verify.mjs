@@ -1,0 +1,157 @@
+#!/usr/bin/env node
+import crypto from "node:crypto";
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+function sha256(buffer) {
+  return crypto.createHash("sha256").update(buffer).digest("hex");
+}
+
+async function readJson(file) {
+  return JSON.parse(await fs.readFile(file, "utf8"));
+}
+
+async function exists(file) {
+  try {
+    await fs.access(file);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function safeRelativePath(value) {
+  const normalized = String(value || "").replaceAll("\\", "/");
+  if (
+    !normalized ||
+    normalized.startsWith("/") ||
+    normalized.split("/").includes("..")
+  ) {
+    throw new Error(`unsafe asset path: ${value}`);
+  }
+  return normalized;
+}
+
+async function verifyFileList(root, files, failures, label) {
+  let checked = 0;
+  for (const item of files || []) {
+    const relative = safeRelativePath(item.path);
+    const absolute = path.resolve(root, relative);
+    if (!absolute.startsWith(path.resolve(root) + path.sep)) {
+      failures.push(`${label}: path escapes root: ${relative}`);
+      continue;
+    }
+    if (!(await exists(absolute))) {
+      failures.push(`${label}: missing ${relative}`);
+      continue;
+    }
+    const bytes = await fs.readFile(absolute);
+    const digest = sha256(bytes);
+    if (bytes.length !== Number(item.bytes)) {
+      failures.push(
+        `${label}: size mismatch ${relative} (${bytes.length} != ${item.bytes})`
+      );
+    }
+    if (digest !== String(item.sha256 || "").toLowerCase()) {
+      failures.push(`${label}: sha256 mismatch ${relative}`);
+    }
+    checked += 1;
+  }
+  return checked;
+}
+
+async function main() {
+  const failures = [];
+  const release = await readJson(path.join(ROOT, "release.json"));
+  const version = await readJson(path.join(ROOT, "version.json"));
+  if (release.version !== version.version) {
+    failures.push(
+      `release version ${release.version} != version.json ${version.version}`
+    );
+  }
+  const releaseChecked = await verifyFileList(
+    ROOT,
+    release.files,
+    failures,
+    "release"
+  );
+
+  const checksumPath = path.join(ROOT, "SHA256SUMS.txt");
+  const checksumLines = (await fs.readFile(checksumPath, "utf8"))
+    .split(/\r?\n/)
+    .filter(Boolean);
+  const releaseEntries = new Map(
+    (release.files || []).map((item) => [item.path, item.sha256])
+  );
+  for (const line of checksumLines) {
+    const match = line.match(/^([0-9a-f]{64})  (.+)$/i);
+    if (!match) {
+      failures.push(`SHA256SUMS: malformed line ${line}`);
+      continue;
+    }
+    if (releaseEntries.get(match[2]) !== match[1].toLowerCase()) {
+      failures.push(`SHA256SUMS: release mismatch ${match[2]}`);
+    }
+  }
+  if (checksumLines.length !== (release.files || []).length) {
+    failures.push(
+      `SHA256SUMS: ${checksumLines.length} lines for ${(release.files || []).length} release files`
+    );
+  }
+
+  const contentRoot = path.join(ROOT, "content");
+  const contentManifest = await readJson(path.join(contentRoot, "manifest.json"));
+  let contentChecked = 0;
+  const ids = new Set();
+  for (const pack of contentManifest.packs || []) {
+    if (!pack.id || ids.has(pack.id)) {
+      failures.push(`content: missing or duplicate pack id ${pack.id || ""}`);
+      continue;
+    }
+    ids.add(pack.id);
+    const packDir = path.join(contentRoot, pack.id);
+    const packManifestPath = path.join(packDir, "manifest.json");
+    const readerPath = path.join(packDir, "reader.html");
+    if (!(await exists(packManifestPath)) || !(await exists(readerPath))) {
+      failures.push(`content: ${pack.id} is incomplete`);
+      continue;
+    }
+    const packManifest = await readJson(packManifestPath);
+    if (packManifest.id !== pack.id) {
+      failures.push(`content: ${pack.id} manifest id mismatch`);
+    }
+    const readerBytes = await fs.readFile(readerPath);
+    const readerDigest = sha256(readerBytes);
+    if (readerDigest !== String(pack.readerSha256 || "").toLowerCase()) {
+      failures.push(`content: ${pack.id} reader sha256 mismatch`);
+    }
+    if (packManifest.readerSha256 !== pack.readerSha256) {
+      failures.push(`content: ${pack.id} manifest/root reader sha mismatch`);
+    }
+    const expectedReader = `./${pack.id}/reader.html`;
+    if (pack.readerUrl !== expectedReader) {
+      failures.push(
+        `content: ${pack.id} readerUrl ${pack.readerUrl} != ${expectedReader}`
+      );
+    }
+    contentChecked += 1;
+  }
+
+  const report = {
+    status: failures.length ? "FAIL" : "PASS",
+    version: version.version,
+    releaseFiles: releaseChecked,
+    contentPacks: contentChecked,
+    failures,
+  };
+  console.log(JSON.stringify(report, null, 2));
+  return failures.length ? 1 : 0;
+}
+
+main().catch((error) => {
+  console.error(error?.stack || error?.message || String(error));
+  process.exit(1);
+});

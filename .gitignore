@@ -1,0 +1,9 @@
+dist/
+screenshots/*.png
+.scratch/
+.codebase-memory/
+.serve.*.log
+pipeline/jobs/*/agent.log
+tools/__pycache__/
+*.pyc
+*.tmp

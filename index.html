@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#193a57" />
+    <meta name="description" content="词篇：把每天的单词，读成自己的语言。" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="词篇" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/icon-180.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>词篇 · 每天读透一篇</title>
+  </head>
+  <body>
+    <div class="ambient ambient-a" aria-hidden="true"></div>
+    <div class="ambient ambient-b" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="词篇首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="img">
+              <path d="M8 10.5c4.6 0 8.3 1.3 11.8 4.1v17.1c-3.5-2.8-7.2-4.1-11.8-4.1V10.5Z" />
+              <path d="M32 10.5c-4.6 0-8.3 1.3-11.8 4.1v17.1c3.5-2.8 7.2-4.1 11.8-4.1V10.5Z" />
+              <path d="M12 17.5c2.2.2 4.1.8 5.8 1.8M12 22.3c2.2.2 4.1.8 5.8 1.8M28 17.5c-2.2.2-4.1.8-5.8 1.8M28 22.3c-2.2.2-4.1.8-5.8 1.8" />
+            </svg>
+          </span>
+          <span>
+            <strong>词篇</strong>
+            <small>每天读透一篇</small>
+          </span>
+        </a>
+
+        <div class="topbar-actions">
+          <span class="connection-pill" id="connectionPill">
+            <span class="status-dot"></span>
+            <span id="connectionText">本地内容</span>
+          </span>
+          <button class="icon-button" id="syncButton" type="button" aria-label="同步内容" title="同步内容">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 11a8 8 0 0 0-14.9-3M4 5v4h4M4 13a8 8 0 0 0 14.9 3M20 19v-4h-4" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="main">
+        <section class="view" data-view="today" aria-labelledby="todayHeading">
+          <div class="eyebrow-row">
+            <span class="eyebrow">TODAY · <span id="todayDate">今天</span></span>
+            <span class="quiet-label" id="syncLabel">等待同步</span>
+          </div>
+
+          <section class="hero-card">
+            <div class="hero-copy">
+              <span class="hero-kicker">今日阅读</span>
+              <h1 id="todayHeading">把今天读透。</h1>
+              <p class="hero-title" id="heroTitle">正在载入今天的内容包…</p>
+              <p class="hero-summary" id="heroSummary">
+                每个词都有它的位置。今天不追数量，先把一篇文章读到不需要翻译。
+              </p>
+              <div class="hero-actions">
+                <a class="primary-button" id="startReading" href="./content/" aria-disabled="true">
+                  <span>开始阅读</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h13M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+                <button class="ghost-button" id="resumeButton" type="button">
+                  <span class="mini-spark" aria-hidden="true"></span>
+                  上次进度
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-progress">
+              <div class="progress-orbit" id="progressOrbit" style="--progress: 0%">
+                <div class="progress-inner">
+                  <strong id="progressNumber">0</strong>
+                  <span>今日进度</span>
+                </div>
+              </div>
+              <div class="progress-caption">
+                <span class="pulse-dot"></span>
+                <span id="progressCaption">读完第一段就算开始</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="metrics-grid" aria-label="今日学习规模">
+            <article class="metric-card">
+              <span class="metric-icon metric-icon-blue">Aa</span>
+              <div><strong id="metricWords">—</strong><span>今日词汇</span></div>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon metric-icon-coral">¶</span>
+              <div><strong id="metricArticles">—</strong><span>主题文章</span></div>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon metric-icon-sage">↗</span>
+              <div><strong id="metricSentences">—</strong><span>长难句</span></div>
+            </article>
+          </div>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">WORD TRAIL</span>
+                <h2>今天会遇见</h2>
+              </div>
+              <span class="section-note" id="tierNote">A / B / C 分层</span>
+            </div>
+            <div class="word-cloud" id="wordCloud" aria-label="今日词汇示例"></div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">READING RHYTHM</span>
+                <h2>今天的节奏</h2>
+              </div>
+              <span class="section-note">不赶，读顺</span>
+            </div>
+            <div class="rhythm-list">
+              <article class="rhythm-card">
+                <span class="rhythm-time">01</span>
+                <div><strong>先看句子</strong><p>逐句读，不急着看中文。卡住就点词。</p></div>
+                <span class="rhythm-arrow">↗</span>
+              </article>
+              <article class="rhythm-card">
+                <span class="rhythm-time">02</span>
+                <div><strong>再做标记</strong><p>生词、难句、重点句，各用一种符号。</p></div>
+                <span class="rhythm-arrow">↗</span>
+              </article>
+              <article class="rhythm-card">
+                <span class="rhythm-time">03</span>
+                <div><strong>最后回看</strong><p>只复习错词和 A 层词，不重读全文。</p></div>
+                <span class="rhythm-arrow">↗</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">LIBRARY</span>
+                <h2>最近内容包</h2>
+              </div>
+              <button class="text-button" data-view-target="library" type="button">查看全部</button>
+            </div>
+            <div class="pack-list" id="recentPacks"></div>
+          </section>
+        </section>
+
+        <section class="view" data-view="library" aria-labelledby="libraryHeading" hidden>
+          <div class="page-heading">
+            <span class="eyebrow">YOUR LIBRARY</span>
+            <h1 id="libraryHeading">读过的，都会留下。</h1>
+            <p>按日期排列的内容包。每个包都可以离线打开，也可以重新同步。</p>
+          </div>
+          <div class="library-toolbar">
+            <label class="search-field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
+              <input id="librarySearch" type="search" placeholder="搜索标题或词汇" autocomplete="off" />
+            </label>
+            <span class="count-pill" id="libraryCount">0 个包</span>
+          </div>
+          <div class="pack-list library-list" id="allPacks"></div>
+        </section>
+
+        <section class="view" data-view="notes" aria-labelledby="notesHeading" hidden>
+          <div class="page-heading">
+            <span class="eyebrow">YOUR MARKS</span>
+            <h1 id="notesHeading">你的标记，会自己找回来。</h1>
+            <p>词篇不把标记锁在截图里。阅读器会把词、句子、段落和字符位置保存下来。</p>
+          </div>
+          <div class="notes-layout">
+            <article class="notes-card notes-card-main">
+              <span class="notes-glyph">▰</span>
+              <div>
+                <span class="eyebrow">LOCAL ANNOTATIONS</span>
+                <h2 id="markCount">0 条标记</h2>
+                <p>打开阅读器后，双击单词或拖选句子，就能使用马克笔、下划线、波浪线。</p>
+              </div>
+              <a class="secondary-button" id="openMarksReader" href="./content/">打开阅读器 <span>↗</span></a>
+            </article>
+            <article class="notes-card">
+              <span class="eyebrow">HOW IT WORKS</span>
+              <h3>标记不是装饰</h3>
+              <p>每条标记都带有文章、句子 ID、起止位置和原文。你可以把反馈直接交给 Codex，不需要靠截图猜位置。</p>
+            </article>
+            <article class="notes-card">
+              <span class="eyebrow">REVIEW</span>
+              <h3>只看错的</h3>
+              <p>当天晚上 15 分钟、D1/D3/D7 10–15 分钟，优先回看 A 层词和错词。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" data-view="settings" aria-labelledby="settingsHeading" hidden>
+          <div class="page-heading">
+            <span class="eyebrow">SETTINGS</span>
+            <h1 id="settingsHeading">让词篇跟着你走。</h1>
+            <p>内容源可以换，阅读记录和标记留在本机。应用壳和内容包分开更新。</p>
+          </div>
+          <div class="settings-grid">
+            <article class="settings-card">
+              <span class="eyebrow">CONTENT SOURCE</span>
+              <h2>每日内容源</h2>
+              <p>填 GitHub Pages、Cloudflare Pages 或自建静态站的根地址。默认读取同目录下的 <code>content</code>。</p>
+              <div class="field-row">
+                <input id="contentSourceInput" type="url" placeholder="https://example.com/content" />
+                <button class="primary-small" id="saveSourceButton" type="button">保存</button>
+              </div>
+              <span class="field-hint" id="contentSourceHint">当前：./content</span>
+            </article>
+
+            <article class="settings-card">
+              <span class="eyebrow">APP UPDATE</span>
+              <h2>应用更新</h2>
+              <p>PWA 使用版本化 Service Worker 更新应用壳；内容包使用 manifest + SHA-256 单独更新。</p>
+              <div class="settings-actions">
+                <button class="secondary-button" id="checkUpdateButton" type="button">检查应用更新</button>
+                <button class="ghost-button" id="installButton" type="button">安装到手机</button>
+              </div>
+              <span class="field-hint" id="versionHint">版本载入中…</span>
+            </article>
+
+            <article class="settings-card">
+              <span class="eyebrow">OFFLINE</span>
+              <h2>离线阅读</h2>
+              <p>打开过的内容包会缓存到本机。没有网络时，阅读、标记和切换阅读模式仍然可用。</p>
+              <div class="offline-row">
+                <span class="status-dot"></span>
+                <span id="offlineHint">正在检查缓存状态…</span>
+              </div>
+            </article>
+
+            <article class="settings-card settings-card-muted">
+              <span class="eyebrow">ABOUT</span>
+              <h2>词篇 <span id="aboutVersion">v0.1.0</span></h2>
+              <p>一个把每日词汇变成阅读、句子和复习节奏的轻量阅读器。</p>
+              <button class="text-button danger-text" id="clearLocalButton" type="button">清除本机阅读记录</button>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="主导航">
+      <button class="nav-item is-active" data-view-target="today" type="button" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4v-9.5Z" /><path d="M9.5 20v-5h5v5" /></svg>
+        <span>今天</span>
+      </button>
+      <button class="nav-item" data-view-target="library" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h5v15H5zM14 4.5h5v15h-5z" /><path d="M7.5 8h0M16.5 8h0M7.5 11h0M16.5 11h0" /></svg>
+        <span>文库</span>
+      </button>
+      <button class="nav-item" data-view-target="notes" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z" /><path d="M8 9h8M8 12.5h5M8 16h7" /></svg>
+        <span>标记</span>
+      </button>
+      <button class="nav-item" data-view-target="settings" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19 13.5v-3l-2-.7a7 7 0 0 0-.7-1.7l.9-1.9-2.1-2.1-1.9.9a7 7 0 0 0-1.7-.7L10.5 4h-3l-.7 2a7 7 0 0 0-1.7.7l-1.9-.9-2.1 2.1.9 1.9A7 7 0 0 0 4.5 10l-2 .7v3l2 .7a7 7 0 0 0 .7 1.7l-.9 1.9 2.1 2.1 1.9-.9a7 7 0 0 0 1.7.7l.7 2h3l.7-2a7 7 0 0 0 1.7-.7l1.9.9 2.1-2.1-.9-1.9a7 7 0 0 0 .7-1.7l2-.7Z" transform="translate(1.5 0)" /></svg>
+        <span>设置</span>
+      </button>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

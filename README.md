@@ -1,0 +1,181 @@
+# 词篇
+
+把每天背的单词，变成当天能读完的文章、长难句和复习节奏。
+
+当前生产版本：`v0.2.0`。
+
+## 先跑起来
+
+在 `E:\Learning\English\词篇` 下运行：
+
+```powershell
+node tools\serve.mjs
+```
+
+浏览器打开 `http://localhost:4173`。手机和电脑在同一个 Wi-Fi 时，手机打开电脑局域网地址即可预览；正式使用时部署 `dist/` 到 GitHub Pages、Cloudflare Pages 或任意静态站点。
+
+> 手机正式安装 PWA 需要 HTTPS。局域网 HTTP 只能预览页面，Service Worker 和“添加到主屏幕”的完整能力请用 Cloudflare Pages、GitHub Pages 或其它 HTTPS 静态站验证。
+
+## 正式构建
+
+```powershell
+node tools\verify.mjs
+node tools\build-site.mjs
+node tools\serve.mjs --dir dist --port 4174
+```
+
+`build-site.mjs` 只复制公开 PWA 和内容包，不会把工具、截图、任务状态或生成器
+源码发布到静态站。
+
+## 导入每日学习包
+
+词篇不重复实现文章生成，而是接收现有流水线产出的学习包。生成完成后运行：
+
+```powershell
+node tools\ingest-pack.mjs `
+  --pack "E:\Learning\English\00_学习包_20261129_645词" `
+  --date 2026-12-04
+```
+
+脚本会：
+
+1. 复制 `10_全部文章_交互阅读.html` 到 `content/<id>/reader.html`；
+2. 生成内容包 `manifest.json`；
+3. 计算阅读器 SHA-256；
+4. 更新 `content/manifest.json` 的日期列表。
+
+需要覆盖同一日期时加 `--force`。内容包导入后，手机上点右上角同步按钮即可看到新内容；已经打开过的阅读器会进入离线缓存。
+
+## 每日自动流水线
+
+入口：
+
+```powershell
+node tools\pipeline.mjs submit `
+  --words "E:\path\to\words.tsv" `
+  --date 2026-12-04
+```
+
+这条命令复用现有 `_daily_reading` 生成器：
+
+1. 冻结词表并记录 SHA-256；
+2. 调用现有规格生成文章、长难句和题目；
+3. 强制运行 `build -> validate -> build -> validate`；
+4. 发布学习包；
+5. 导入词篇 `content/`；
+6. 校验版本、发布清单和内容 SHA-256。
+
+任务状态在 `pipeline/jobs/<job-id>/status.json`。失败会保留失败阶段和错误，不会
+生成 `PASS` 内容包。
+
+GitHub Actions 模板：
+`deploy/github-source/.github/workflows/daily-pack.yml`。它只从仓库 Secret
+读取 `OPENAI_API_KEY`，不把 Key 放入客户端。
+
+## 已验证
+
+```powershell
+py -3.13 tools\smoke_test.py
+```
+
+当前原型在 390×844 手机视口下通过：
+
+- 首页 645 词、23 篇文章、123 条长难句；
+- 文库和设置切换；
+- 阅读器 23 篇文章与统一选区面板；
+- Service Worker 注册；
+- 最新阅读器在首次安装后即预缓存；
+- 全新离线导航仍能打开阅读器和统一选区面板；
+- 发布清单与内容 reader SHA-256 全部匹配。
+
+## 发布应用壳
+
+每次改完界面或逻辑，用版本号生成应用发布清单：
+
+```powershell
+node tools\release.mjs --version 0.1.1
+```
+
+脚本会同步更新 `version.json`、`app.js` 和 Service Worker 缓存版本，生成 `release.json` 与 `SHA256SUMS.txt`。`tools/build-site.mjs` 会生成独立的 `dist/`；把 `dist/` 部署到静态站后，手机端会检查 `release.json` 并刷新 Service Worker。
+
+## HTTPS 部署
+
+建议使用 GitHub Pages：
+
+1. 把本目录推送到 GitHub 仓库；
+2. 仓库 Settings → Pages → Source 选择 GitHub Actions；
+3. `.github/workflows/pages.yml` 会自动验证 SHA、构建 `dist/` 并发布；
+4. 手机打开 `https://<账号>.github.io/<仓库>/`，浏览器菜单选择“添加到主屏幕”。
+
+如果使用包含 `_daily_reading` 的完整源码仓库，使用
+`deploy/github-source/.github/workflows/` 下的模板。
+
+## 应用 OTA 与内容 OTA 分开
+
+参考 TokenSwitchHub 的发布模型：
+
+- 源码和构建配置不直接暴露在客户端；
+- 发布端生成版本号、资产清单和 SHA-256；
+- 客户端检查版本，下载后校验，再切换到新版本；
+- 内容包和应用壳各自独立更新。
+
+词篇 PWA 当前使用：
+
+- `version.json` + Service Worker：应用壳版本更新；
+- `content/manifest.json` + `readerSha256`：每日内容包更新；
+- 浏览器缓存：离线阅读；
+- `navigator.onLine`：网络不可用时显示离线状态，但保留阅读和标记。
+
+正式上架时可在外层套 Capacitor：
+
+- Android：APK 内更新或企业分发，内容仍走静态 manifest；
+- iOS：App Store / TestFlight 分发，内容包可独立更新；
+- 不建议把长期 API Key 放进客户端，生成服务应放在服务端或 GitHub Actions。
+
+## 目录
+
+```text
+词篇/
+  index.html
+  styles.css
+  app.js
+  sw.js
+  version.json
+  manifest.webmanifest
+  assets/
+    icon.svg
+  content/
+    manifest.json
+    <date>-<count>/
+      manifest.json
+      reader.html
+  tools/
+    serve.mjs
+    ingest-pack.mjs
+    pipeline.mjs
+    verify.mjs
+    build-site.mjs
+    release.mjs
+  pipeline/
+    prompts/generate-pack.md
+    jobs/
+  deploy/
+    github-source/
+  dist/
+```
+
+## 当前产品边界
+
+这是可安装的移动优先 PWA，不是 App Store 原生包。它已经覆盖：
+
+- 今日阅读入口；
+- 内容包列表和搜索；
+- 阅读器打开与本地进度；
+- 标记入口；
+- 内容源配置；
+- 应用版本检查；
+- 离线缓存和安装提示。
+
+“发单词文件自动生成文章”由 `tools/pipeline.mjs` 调用现有
+`_daily_reading` 流水线完成；词篇负责接收、同步和展示成品包。服务端自动化入口
+使用 `deploy/github-source/` 下的 GitHub Actions 模板。

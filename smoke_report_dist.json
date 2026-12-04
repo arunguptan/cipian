@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "failures": [],
+  "today": {
+    "title": "Who Should Pay for Public Memory?",
+    "words": "645",
+    "articles": "23",
+    "sentences": "123",
+    "chips": [
+      "command待读",
+      "confession待读",
+      "dentist待读",
+      "prey待读",
+      "cricket待读",
+      "levy待读",
+      "adequate待读",
+      "contaminate待读",
+      "counter待读",
+      "excursion待读",
+      "affiliate待读",
+      "textbook待读"
+    ],
+    "startHref": "http://127.0.0.1:4174/content/2026-12-04-645/reader.html",
+    "manifestCount": null,
+    "nav": [
+      "今天",
+      "文库",
+      "标记",
+      "设置"
+    ]
+  },
+  "library": {
+    "visible": true,
+    "count": 1,
+    "label": "1 个包"
+  },
+  "settings": {
+    "visible": true,
+    "source": "当前：./content",
+    "version": "当前 v0.2.0 · 2026-12-04"
+  },
+  "reader": {
+    "title": "Daily Reading · _vocab_20261129_645_v3",
+    "hasSentence": true,
+    "hasSelectionPanel": true,
+    "articleCount": 23
+  },
+  "serviceWorker": {
+    "supported": true,
+    "registered": true,
+    "active": true,
+    "controller": true,
+    "cachedReader": true,
+    "cachedManifest": true
+  },
+  "pwaManifest": {
+    "name": "词篇",
+    "display": "standalone",
+    "startUrl": "./",
+    "scope": "./",
+    "icons": [
+      {
+        "src": "./assets/icon.svg",
+        "sizes": "any",
+        "type": "image/svg+xml"
+      },
+      {
+        "src": "./assets/icon-192.png",
+        "sizes": "192x192",
+        "type": "image/png"
+      },
+      {
+        "src": "./assets/icon-512.png",
+        "sizes": "512x512",
+        "type": "image/png"
+      }
+    ]
+  },
+  "freshOfflineReader": {
+    "title": "Daily Reading · _vocab_20261129_645_v3",
+    "hasSentence": true,
+    "hasSelectionPanel": true,
+    "articleCount": 23
+  },
+  "offline": {
+    "online": false,
+    "title": "Who Should Pay for Public Memory?",
+    "connection": "离线阅读"
+  },
+  "screenshots": [
+    "E:\\Learning\\English\\词篇\\screenshots\\dist_today.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\dist_library.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\dist_settings.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\dist_reader.png"
+  ]
+}

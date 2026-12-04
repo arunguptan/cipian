@@ -1,0 +1,110 @@
+name: Generate daily 词篇 pack
+
+on:
+  workflow_dispatch:
+    inputs:
+      words_path:
+        description: Repository-relative word file, for example inbox/words.tsv
+        required: true
+        type: string
+      date:
+        description: Study date in YYYY-MM-DD; leave empty for Asia/Shanghai today
+        required: false
+        type: string
+      version:
+        description: Optional app-shell version bump such as 0.2.1
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-pack
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install generator and browser dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install spacy playwright
+          python -m spacy download en_core_web_sm
+          python -m playwright install --with-deps chromium
+          npm install --global @openai/codex
+
+      - name: Resolve study date
+        id: date
+        run: |
+          DATE="${{ inputs.date }}"
+          if [ -z "$DATE" ]; then
+            DATE="$(TZ=Asia/Shanghai date +%F)"
+          fi
+          echo "value=$DATE" >> "$GITHUB_OUTPUT"
+
+      - name: Generate, ingest, and verify
+        id: pipeline
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PYTHON: python
+          ENGLISH_WORKSPACE: ${{ github.workspace }}
+          DAILY_READING_ROOT: ${{ github.workspace }}/_daily_reading
+        run: |
+          ARGS=(submit --words "${{ inputs.words_path }}" --date "${{ steps.date.outputs.value }}")
+          if [ -n "${{ inputs.version }}" ]; then
+            ARGS+=(--version "${{ inputs.version }}")
+          fi
+          node 词篇/tools/pipeline.mjs "${ARGS[@]}"
+
+      - name: Persist pipeline status and generated artifacts
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for path in _daily_reading 00_学习包_* 词篇/pipeline/jobs 词篇/content 词篇/release.json 词篇/version.json 词篇/app.js 词篇/sw.js 词篇/SHA256SUMS.txt; do
+            if [ -e "$path" ]; then git add "$path"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "content: ${{ steps.date.outputs.value }} daily pack"
+            git push
+          fi
+
+      - name: Fail when generation failed
+        if: steps.pipeline.outcome != 'success'
+        run: exit 1
+
+      - name: Verify and build PWA
+        working-directory: 词篇
+        run: |
+          node tools/verify.mjs
+          node tools/build-site.mjs
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: 词篇/dist
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

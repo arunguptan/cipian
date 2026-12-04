@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-04-645",
+  "date": "2026-12-04",
+  "title": "Who Should Pay for Public Memory?",
+  "summary": "A/B/C 分层：188 / 334 / 123。先读文章，再处理卡住的句子。",
+  "wordCount": 645,
+  "articleCount": 23,
+  "longSentenceCount": 123,
+  "questionCount": 737,
+  "tiers": {
+    "A": 188,
+    "B": 334,
+    "C": 123
+  },
+  "sampleWords": [
+    "command",
+    "confession",
+    "dentist",
+    "prey",
+    "cricket",
+    "levy",
+    "adequate",
+    "contaminate",
+    "counter",
+    "excursion",
+    "affiliate",
+    "textbook"
+  ],
+  "readerUrl": "./2026-12-04-645/reader.html",
+  "readerSha256": "1f6c5c525cc4f01389e7d14da983bee881a3d89ce46ad348eef7d04ac48adcff",
+  "sourcePack": "00_学习包_20261129_645词",
+  "createdAt": "2026-12-04T05:53:41.611Z"
+}

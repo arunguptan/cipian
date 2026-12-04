@@ -1,0 +1,58 @@
+{
+  "product": "词篇",
+  "version": "0.2.0",
+  "channel": "stable",
+  "generatedAt": "2026-12-04T06:40:34.499Z",
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 13697,
+      "sha256": "3b5917d552fe893dfb8089f0a0e5b2bd1c6a15b16edc1c8b593556f67f634021"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 20305,
+      "sha256": "f9a4a662e0fa7147319e5c073fbd35f5f2bfd60fda190fcb7885050f2b48294a"
+    },
+    {
+      "path": "app.js",
+      "bytes": 15866,
+      "sha256": "4c08eae27bc006435b57e6b024f92a013e9ba8bca0f7ac7b0164141497052568"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 2946,
+      "sha256": "17ab60ac4dc11fdc7d721345f0ba36101fde41369e785ce0a2758fa866638986"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 710,
+      "sha256": "78606ea0be0366e3868f885b65f5aadb5c7c06a908ee2efb3b1b7bb84707f765"
+    },
+    {
+      "path": "version.json",
+      "bytes": 73,
+      "sha256": "7c6b9236bf7b50f13b53951723f16c077ecf953a4a20cdbd7384b203e7245644"
+    },
+    {
+      "path": "assets/icon.svg",
+      "bytes": 488,
+      "sha256": "a9563b2138b3728fd03262e671eb503a2494adf256aac7a2b6749881619b65cd"
+    },
+    {
+      "path": "assets/icon-180.png",
+      "bytes": 1199,
+      "sha256": "a9c9e7c0504a18320b72ebb70555a1da72d98ead6f6e9a55ab54feafa3f6389f"
+    },
+    {
+      "path": "assets/icon-192.png",
+      "bytes": 1532,
+      "sha256": "2b5dd1a1e028c318805a87d0367bb9dddfe4a9aed919905aa81d0daf3322f908"
+    },
+    {
+      "path": "assets/icon-512.png",
+      "bytes": 6974,
+      "sha256": "7fa661a40eda4e15597210eacf09e52869a1c1f1bdcc32316a84518215507677"
+    }
+  ]
+}
