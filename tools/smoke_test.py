@@ -145,16 +145,26 @@ def main() -> int:
         )
         if not vocab["visible"] or vocab["hash"] != "#vocab":
             failures.append(f"vocab view={vocab}")
+        expected_vocab_cards = [
+            ("中考基础摸底", "/cipian-vocab-review/"),
+            ("高考增量摸底", "/cipian-vocab-review/gaokao/"),
+            ("四级增量摸底", "/cipian-vocab-review/cet4/"),
+            ("高考未见于四级摸底", "/cipian-vocab-review/gaokao-missing-cet4/"),
+        ]
         if [card["title"] for card in vocab["cards"]] != [
-            "高考词汇摸底",
-            "中考词汇摸底",
+            title for title, _ in expected_vocab_cards
         ]:
             failures.append(f"vocab cards={vocab['cards']}")
-        if not all(
-            "cipian-vocab-review" in card["href"]
-            for card in vocab["cards"]
+        if any(
+            not card["href"].endswith(path)
+            for card, (_, path) in zip(vocab["cards"], expected_vocab_cards)
         ):
             failures.append(f"vocab links={vocab['cards']}")
+        if any(
+            stale in page.content()
+            for stale in ("2675", "2858", "中考未见于四级")
+        ):
+            failures.append("stale vocabulary review entry remains")
         page.screenshot(path=str(vocab_shot), full_page=False)
 
         page.locator('.nav-item[data-view-target="settings"]').click()
@@ -319,7 +329,7 @@ def main() -> int:
         if (
             direct_vocab["hash"] != "#vocab"
             or not direct_vocab["visible"]
-            or direct_vocab["cards"] != 2
+            or direct_vocab["cards"] != 4
         ):
             failures.append(f"direct vocab hash={direct_vocab}")
 

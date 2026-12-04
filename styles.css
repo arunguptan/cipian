@@ -808,6 +808,14 @@ a {
   background: radial-gradient(circle, rgba(198, 111, 77, 0.14), transparent 68%);
 }
 
+.vocab-card:nth-child(3)::after {
+  background: radial-gradient(circle, rgba(102, 116, 67, 0.15), transparent 68%);
+}
+
+.vocab-card:nth-child(4)::after {
+  background: radial-gradient(circle, rgba(112, 70, 118, 0.14), transparent 68%);
+}
+
 .vocab-card:hover,
 .vocab-card:focus-visible {
   border-color: var(--line-strong);
@@ -833,6 +841,16 @@ a {
 .vocab-level-zhongkao {
   color: #874b34;
   background: var(--coral-soft);
+}
+
+.vocab-level-cet4 {
+  color: #4f5638;
+  background: #eef0df;
+}
+
+.vocab-level-missing {
+  color: #5d3b62;
+  background: #f0e4f1;
 }
 
 .vocab-card h2 {

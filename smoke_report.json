@@ -20,30 +20,64 @@
       "affiliate待读",
       "textbook待读"
     ],
-    "startHref": "http://127.0.0.1:4173/content/2026-12-04-645/reader.html",
+    "startHref": "http://127.0.0.1:4174/content/2026-12-04-645/reader.html",
     "manifestCount": null,
     "nav": [
       "今天",
       "文库",
+      "词库",
       "标记",
       "设置"
     ]
+  },
+  "homeTypography": {
+    "fontSize": 32.76,
+    "height": 35.375,
+    "viewportHeight": 844
   },
   "library": {
     "visible": true,
     "count": 1,
     "label": "1 个包"
   },
+  "vocab": {
+    "visible": true,
+    "hash": "#vocab",
+    "cards": [
+      {
+        "title": "中考基础摸底",
+        "href": "https://emberbeacon60.github.io/cipian-vocab-review/"
+      },
+      {
+        "title": "高考增量摸底",
+        "href": "https://emberbeacon60.github.io/cipian-vocab-review/gaokao/"
+      },
+      {
+        "title": "四级增量摸底",
+        "href": "https://emberbeacon60.github.io/cipian-vocab-review/cet4/"
+      },
+      {
+        "title": "高考未见于四级摸底",
+        "href": "https://emberbeacon60.github.io/cipian-vocab-review/gaokao-missing-cet4/"
+      }
+    ]
+  },
   "settings": {
     "visible": true,
     "source": "当前：./content",
-    "version": "当前 v0.2.0 · 2026-12-04"
+    "version": "当前 v0.2.4 · 2026-12-04"
   },
   "reader": {
     "title": "Daily Reading · _vocab_20261129_645_v3",
     "hasSentence": true,
     "hasSelectionPanel": true,
-    "articleCount": 23
+    "hasHomeLink": true,
+    "homeHref": "http://127.0.0.1:4174/",
+    "articleCount": 23,
+    "heroTitleSize": 30.42,
+    "articleTitleSize": 21.84,
+    "articleTitleHeight": 52.40625,
+    "viewportHeight": 844
   },
   "serviceWorker": {
     "supported": true,
@@ -77,14 +111,24 @@
     ]
   },
   "updateCheck": {
-    "hint": "当前 v0.2.0 · 2026-12-04 · 10 项哈希通过",
+    "hint": "当前 v0.2.4 · 2026-12-04 · 10 项哈希通过",
     "toast": "已经是最新版本 · 10 项哈希通过"
+  },
+  "homeNavigation": {
+    "url": "http://127.0.0.1:4174/",
+    "title": "Who Should Pay for Public Memory?"
   },
   "freshOfflineReader": {
     "title": "Daily Reading · _vocab_20261129_645_v3",
     "hasSentence": true,
     "hasSelectionPanel": true,
+    "hasHomeLink": true,
     "articleCount": 23
+  },
+  "directVocab": {
+    "hash": "#vocab",
+    "visible": true,
+    "cards": 4
   },
   "offline": {
     "online": false,
@@ -92,9 +136,10 @@
     "connection": "离线阅读"
   },
   "screenshots": [
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile_today.png",
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile_library.png",
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile_settings.png",
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile_reader.png"
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-024_today.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-024_library.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-024_vocab.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-024_settings.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-024_reader.png"
   ]
 }
