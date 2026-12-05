@@ -140,11 +140,73 @@ async function main() {
     contentChecked += 1;
   }
 
+  const expectedVocabPages = new Map([
+    ["zhongkao", 1541],
+    ["gaokao", 2212],
+    ["cet4", 1985],
+    ["cet6", 1092],
+  ]);
+  let vocabChecked = 0;
+  try {
+    const vocabManifest = await readJson(path.join(ROOT, "vocab", "manifest.json"));
+    if (!/^[0-9a-f]{40}$/i.test(String(vocabManifest.sourceCommit || ""))) {
+      failures.push("vocab: source commit is invalid");
+    }
+    const vocabIds = new Set();
+    for (const page of vocabManifest.pages || []) {
+      if (!expectedVocabPages.has(page.id) || vocabIds.has(page.id)) {
+        failures.push(`vocab: unexpected or duplicate page ${page.id || ""}`);
+        continue;
+      }
+      vocabIds.add(page.id);
+      for (const [key, expectedNetwork] of [
+        ["path", "index.html"],
+        ["manifestPath", "review_manifest.json"],
+      ]) {
+        const relative = safeRelativePath(page[key]);
+        if (!relative.endsWith(expectedNetwork)) {
+          failures.push(`vocab: ${page.id} ${key}=${relative}`);
+          continue;
+        }
+        const absolute = path.resolve(ROOT, relative);
+        const bytes = await fs.readFile(absolute);
+        const expectedHash =
+          key === "path" ? page.sha256 : page.manifestSha256;
+        const expectedBytes =
+          key === "path" ? page.bytes : page.manifestBytes;
+        if (bytes.length !== Number(expectedBytes)) {
+          failures.push(`vocab: ${page.id} ${key} size mismatch`);
+        }
+        if (sha256(bytes) !== String(expectedHash || "").toLowerCase()) {
+          failures.push(`vocab: ${page.id} ${key} sha256 mismatch`);
+        }
+      }
+      const reviewManifest = await readJson(
+        path.join(ROOT, safeRelativePath(page.manifestPath))
+      );
+      if (reviewManifest.uniqueReviewWords !== expectedVocabPages.get(page.id)) {
+        failures.push(
+          `vocab: ${page.id} count ${reviewManifest.uniqueReviewWords}`
+        );
+      }
+      if (page.uniqueWords !== reviewManifest.uniqueReviewWords) {
+        failures.push(`vocab: ${page.id} manifest count mismatch`);
+      }
+      vocabChecked += 1;
+    }
+    if (vocabIds.size !== expectedVocabPages.size) {
+      failures.push(`vocab: ${vocabIds.size}/4 pages present`);
+    }
+  } catch (error) {
+    failures.push(`vocab: ${error?.message || error}`);
+  }
+
   const report = {
     status: failures.length ? "FAIL" : "PASS",
     version: version.version,
     releaseFiles: releaseChecked,
     contentPacks: contentChecked,
+    vocabPages: vocabChecked,
     failures,
   };
   console.log(JSON.stringify(report, null, 2));

@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>六级增量摸底</title>
+  <script>
+    (() => {
+      document.documentElement.classList.toggle(
+        "is-embedded",
+        new URLSearchParams(location.search).get("embed") === "1"
+      );
+      try {
+        const saved = localStorage.getItem("cipian-review-theme");
+        const theme = saved === "warm" ? "warm" : "mono";
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content =
+          theme === "mono" ? "#ffffff" : "#f4f1e8";
+      } catch (_) {
+        document.documentElement.dataset.theme = "mono";
+      }
+    })();
+  </script>
+  <style>
+    :root,
+    [data-theme="mono"] {
+      --paper: #ffffff;
+      --panel: rgba(255, 255, 255, .97);
+      --ink: #111111;
+      --muted: #666666;
+      --line: #d7d7d7;
+      --accent: #111111;
+      --accent-soft: #f0f0f0;
+      --grid-line: rgba(0, 0, 0, .018);
+      --filter-bg: #f1f1f1;
+      --filter-active: #ffffff;
+      --search-bg: #ffffff;
+      --word-bg: #ffffff;
+      --notice-bg: #f5f5f5;
+      --notice-ink: #222222;
+      --marker: #ffe36d;
+      --marker-deep: #dbb900;
+      --danger: #a44738;
+    }
+    [data-theme="warm"] {
+      --paper: #f6f3ea;
+      --panel: rgba(250, 248, 241, .96);
+      --ink: #202722;
+      --muted: #727970;
+      --line: #d8d3c6;
+      --accent: #315f50;
+      --accent-soft: #dce8df;
+      --grid-line: rgba(49, 95, 80, .025);
+      --filter-bg: #e9e5da;
+      --filter-active: #ffffff;
+      --search-bg: #fffdf8;
+      --word-bg: rgba(255, 253, 247, .76);
+      --notice-bg: #fff9d8;
+      --notice-ink: #5f5314;
+      --marker: #ffe36d;
+      --marker-deep: #dbb900;
+      --danger: #a44738;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        var(--paper);
+      background-size: 100% 28px;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", sans-serif;
+      font-size: 13px;
+    }
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    .page-head {
+      padding: calc(12px + env(safe-area-inset-top)) 12px 7px;
+    }
+    .context-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      min-height: 27px;
+      padding: 4px 9px;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--filter-active);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .back-home:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    html.is-embedded .back-home { display: none; }
+    html.is-embedded .context-row {
+      justify-content: flex-end;
+      margin-bottom: 4px;
+    }
+    .exam-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 25px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+    .exam-badge[data-exam="高考"] {
+      color: #244b64;
+      background: #e2edf2;
+    }
+    .exam-badge[data-exam="中考"] {
+      color: #874b34;
+      background: #f4dfd5;
+    }
+    .exam-badge[data-exam="合并"] {
+      color: #45514d;
+      background: #e7ebe7;
+    }
+    .exam-badge[data-exam="四级"] {
+      color: #4f5638;
+      background: #eef0df;
+    }
+    .exam-badge[data-exam="六级"] {
+      color: #315b57;
+      background: #e1efec;
+    }
+    .exam-badge[data-exam="高考未见于四级"] {
+      color: #5d3b62;
+      background: #f0e4f1;
+    }
+    .head-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h1 {
+      flex: 1;
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+    }
+    .export {
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      padding: 7px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .theme-toggle {
+      flex: 0 0 auto;
+      min-width: 43px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--filter-active);
+      color: var(--ink);
+      padding: 7px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .meta {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+    .rule {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 7px;
+      padding: 4px 8px 4px 5px;
+      border-radius: 7px;
+      background: var(--notice-bg);
+      color: var(--notice-ink);
+      font-size: 11px;
+      font-weight: 650;
+    }
+    .rule-swatch {
+      width: 20px;
+      height: 12px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, transparent 28%, var(--marker) 28% 85%, transparent 85%);
+      transform: rotate(-2deg);
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 7px 8px 8px;
+      background: var(--panel);
+      border-top: 1px solid rgba(216, 211, 198, .72);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 5px 18px rgba(42, 52, 45, .07);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--filter-bg);
+    }
+    .filter {
+      min-height: 30px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: #5c625b;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter[aria-selected="true"] {
+      background: var(--filter-active);
+      color: var(--ink);
+      box-shadow: 0 1px 5px rgba(33, 42, 36, .12);
+    }
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+    #search {
+      width: 100%;
+      height: 31px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--search-bg);
+      color: var(--ink);
+      outline: none;
+      padding: 0 32px 0 9px;
+      font-size: 12px;
+    }
+    #search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(49, 95, 80, .12);
+    }
+    #clear-search {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 25px;
+      height: 25px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 17px;
+      cursor: pointer;
+      visibility: hidden;
+    }
+    #clear-search.visible { visibility: visible; }
+    #save-state {
+      flex: 0 0 auto;
+      min-width: 82px;
+      color: var(--muted);
+      font-size: 10px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    #save-state.saved { color: var(--accent); }
+    #save-state.error { color: var(--danger); }
+    .summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 2px 0;
+      color: var(--muted);
+      font-size: 10px;
+    }
+    #visible-count { font-weight: 700; color: #495049; }
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      margin: 0;
+      padding: 7px 7px calc(24px + env(safe-area-inset-bottom));
+      list-style: none;
+    }
+    .word {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      min-height: 32px;
+      padding: 4px 3px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--word-bg);
+      color: var(--ink);
+      font-size: clamp(10px, 3.05vw, 12.5px);
+      line-height: 1.05;
+      letter-spacing: -.012em;
+      text-align: center;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .word:active { transform: scale(.97); }
+    .word[aria-pressed="true"] {
+      border-color: var(--marker-deep);
+      background:
+        linear-gradient(177deg, transparent 13%, rgba(255, 227, 109, .94) 13% 88%, transparent 88%),
+        #fffdf5;
+      color: #211e0a;
+      font-weight: 750;
+      box-shadow: 0 1px 0 rgba(120, 91, 0, .16);
+    }
+    .word[aria-pressed="true"]::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #b99200;
+    }
+    .word.hidden { display: none; }
+    .tailnote {
+      margin: 0 8px calc(26px + env(safe-area-inset-bottom));
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--word-bg);
+      color: var(--muted);
+      font-size: 10px;
+    }
+    .tailnote summary {
+      padding: 8px 10px;
+      cursor: pointer;
+      font-weight: 700;
+      color: #555b55;
+    }
+    .tailnote p {
+      margin: 0;
+      padding: 0 10px 9px;
+      line-height: 1.55;
+    }
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 40;
+      max-width: calc(100vw - 30px);
+      transform: translate(-50%, 14px);
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(31, 39, 34, .92);
+      color: #fff;
+      font-size: 11px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 140ms ease, transform 140ms ease;
+      white-space: nowrap;
+    }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (min-width: 620px) {
+      .page-head, .toolbar { padding-left: 16px; padding-right: 16px; }
+      h1 { font-size: 22px; }
+      #grid {
+        grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+        gap: 5px;
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .word { min-height: 34px; font-size: 12px; }
+    }
+    @media (max-width: 350px) {
+      h1 { font-size: 16px; }
+      .word { font-size: 9.5px; min-height: 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto; }
+      #toast { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-head">
+    <div class="context-row">
+      <a class="back-home" href="https://arunguptan.github.io/cipian/#vocab" aria-label="返回词篇词库">← 词篇</a>
+      <span class="exam-badge" data-exam="六级">六级</span>
+    </div>
+    <div class="head-row">
+      <h1>六级增量摸底</h1>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题">白底</button>
+      <button class="export" id="export" type="button">导出高亮</button>
+    </div>
+    <p class="meta">1092 个六级增量词 · 已按四级、高考、中考词表并集精确去重 · 点词立即保存</p>
+    <div class="rule" aria-label="使用说明">
+      <span class="rule-swatch" aria-hidden="true"></span>
+      <span>点一下 = 不熟/模糊，加入复习；再点取消</span>
+    </div>
+  </header>
+
+  <section class="toolbar" aria-label="筛选和搜索">
+    <div class="filters" role="tablist" aria-label="词条筛选">
+      <button class="filter" type="button" role="tab" aria-selected="true" data-filter="all">全部 <span data-count="all"></span></button>
+      <button class="filter" type="button" role="tab" aria-selected="false" data-filter="marked">已高亮 <span data-count="marked"></span></button>
+      <button class="filter" type="button" role="tab" aria-selected="false" data-filter="unmarked">未标记 <span data-count="unmarked"></span></button>
+    </div>
+    <div class="search-row">
+      <div class="search-wrap">
+        <input id="search" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="搜六级单词或来源编号">
+        <button id="clear-search" type="button" aria-label="清空搜索">×</button>
+      </div>
+      <output id="save-state" aria-live="polite">本机保存</output>
+    </div>
+    <div class="summary">
+      <span id="visible-count"></span>
+      <span>黄色高亮已实时写入本机</span>
+    </div>
+  </section>
+
+  <main id="grid" aria-label="六级增量摸底列表"></main>
+
+  <details class="tailnote">
+    <summary>数据口径与来源</summary>
+      <p>六级 PDF 共 5301 个词目，按固定归一化规则合并重复拼写后为 5296 个唯一词。</p>
+      <p>六级与四级精确匹配 4107 个，与高考匹配 2714 个，与中考匹配 1305 个；三套词表并集命中 4204 个。</p>
+      <p>5296 个六级唯一词扣除三套词表并集 4204 个后，本页只显示 1092 个六级增量词。</p>
+      <p>四层互斥累计口径下，六级阶段累计覆盖 6830 = 中考基础 1541 + 高考增量 2212 + 四级增量 1985 + 六级增量 1092。</p>
+      <p>全程只按现有 normalize 精确匹配，不做词形还原或 stemming；例如不同词形仍按不同拼写处理。</p>
+      <p>高亮只代表“不熟或模糊、加入后续复习”，不会修改原始 PDF。</p>
+    <p>
+      数据版本：cet6-incremental-review-20261205-v1<br>
+      生成时间：2026-12-05T14:52:05+08:00<br>
+      数据 SHA-256：149013e5d113ceb18b43a491cb8d760b3de8222c29cb4fffd35b4bf1efa14573
+    </p>
+  </details>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DATASET_VERSION = "cet6-incremental-review-20261205-v1";
+    const THEME_KEY = "cipian-review-theme";
+    const WORDS = [{"key":"hemisphere","display":"hemisphere","variants":["hemisphere"],"numbers":["6-13"]},{"key":"texture","display":"texture","variants":["texture"],"numbers":["6-45"]},{"key":"acupuncture","display":"acupuncture","variants":["acupuncture"],"numbers":["6-46"]},{"key":"deplete","display":"deplete","variants":["deplete"],"numbers":["6-54"]},{"key":"default","display":"default","variants":["default"],"numbers":["6-62"]},{"key":"syndrome","display":"syndrome","variants":["syndrome"],"numbers":["6-110"]},{"key":"enroll","display":"enroll","variants":["enroll"],"numbers":["6-124"]},{"key":"envelop","display":"envelop","variants":["envelop"],"numbers":["6-125"]},{"key":"endorse","display":"endorse","variants":["endorse"],"numbers":["6-132"]},{"key":"entail","display":"entail","variants":["entail"],"numbers":["6-133"]},{"key":"tenant","display":"tenant","variants":["tenant"],"numbers":["6-135"]},{"key":"profile","display":"profile","variants":["profile"],"numbers":["6-167"]},{"key":"simultaneous","display":"simultaneous","variants":["simultaneous"],"numbers":["6-266"]},{"key":"premium","display":"premium","variants":["premium"],"numbers":["6-270"]},{"key":"prestige","display":"prestige","variants":["prestige"],"numbers":["6-271"]},{"key":"celebrity","display":"celebrity","variants":["celebrity"],"numbers":["6-299"]},{"key":"metabolism","display":"metabolism","variants":["metabolism"],"numbers":["6-303"]},{"key":"antibiotic","display":"antibiotic","variants":["antibiotic"],"numbers":["6-334"]},{"key":"inertia","display":"inertia","variants":["inertia"],"numbers":["6-336"]},{"key":"epidemic","display":"epidemic","variants":["epidemic"],"numbers":["6-397"]},{"key":"demographic","display":"demographic","variants":["demographic"],"numbers":["6-400"]},{"key":"alien","display":"alien","variants":["alien"],"numbers":["6-414"]},{"key":"exotic","display":"exotic","variants":["exotic"],"numbers":["6-426"]},{"key":"robust","display":"robust","variants":["robust"],"numbers":["6-437"]},{"key":"metropolitan","display":"metropolitan","variants":["metropolitan"],"numbers":["6-440"]},{"key":"portray","display":"portray","variants":["portray"],"numbers":["6-446"]},{"key":"retrieve","display":"retrieve","variants":["retrieve"],"numbers":["6-484"]},{"key":"predator","display":"predator","variants":["predator"],"numbers":["6-499"]},{"key":"subtle","display":"subtle","variants":["subtle"],"numbers":["6-522"]},{"key":"cumulative","display":"cumulative","variants":["cumulative"],"numbers":["6-548"]},{"key":"momentum","display":"momentum","variants":["momentum"],"numbers":["6-551"]},{"key":"indigenous","display":"indigenous","variants":["indigenous"],"numbers":["6-553"]},{"key":"fiscal","display":"fiscal","variants":["fiscal"],"numbers":["6-564"]},{"key":"livestock","display":"livestock","variants":["livestock"],"numbers":["6-606"]},{"key":"tribe","display":"tribe","variants":["tribe"],"numbers":["6-737"]},{"key":"trivial","display":"trivial","variants":["trivial"],"numbers":["6-738"]},{"key":"relish","display":"relish","variants":["relish"],"numbers":["6-740"]},{"key":"locomotive","display":"locomotive","variants":["locomotive"],"numbers":["6-743"]},{"key":"negligible","display":"negligible","variants":["negligible"],"numbers":["6-746"]},{"key":"negligent","display":"negligent","variants":["negligent"],"numbers":["6-747"]},{"key":"dome","display":"dome","variants":["dome"],"numbers":["6-749"]},{"key":"bibliography","display":"bibliography","variants":["bibliography"],"numbers":["6-760"]},{"key":"indulge","display":"indulge","variants":["indulge"],"numbers":["6-761"]},{"key":"embark","display":"embark","variants":["embark"],"numbers":["6-762"]},{"key":"embed","display":"embed","variants":["embed"],"numbers":["6-763"]},{"key":"enlist","display":"enlist","variants":["enlist"],"numbers":["6-766"]},{"key":"advent","display":"advent","variants":["advent"],"numbers":["6-772"]},{"key":"ventilate","display":"ventilate","variants":["ventilate"],"numbers":["6-773"]},{"key":"empirical","display":"empirical","variants":["empirical"],"numbers":["6-775"]},{"key":"velocity","display":"velocity","variants":["velocity"],"numbers":["6-777"]},{"key":"vicinity","display":"vicinity","variants":["vicinity"],"numbers":["6-778"]},{"key":"equity","display":"equity","variants":["equity"],"numbers":["6-779"]},{"key":"speciality","display":"speciality","variants":["speciality"],"numbers":["6-780"]},{"key":"solidarity","display":"solidarity","variants":["solidarity"],"numbers":["6-782"]},{"key":"viable","display":"viable","variants":["viable"],"numbers":["6-790"]},{"key":"edible","display":"edible","variants":["edible"],"numbers":["6-795"]},{"key":"intelligible","display":"intelligible","variants":["intelligible"],"numbers":["6-798"]},{"key":"eligible","display":"eligible","variants":["eligible"],"numbers":["6-800"]},{"key":"ignite","display":"ignite","variants":["ignite"],"numbers":["6-802"]},{"key":"finite","display":"finite","variants":["finite"],"numbers":["6-803"]},{"key":"glacier","display":"glacier","variants":["glacier"],"numbers":["6-807"]},{"key":"linger","display":"linger","variants":["linger"],"numbers":["6-813"]},{"key":"ponder","display":"ponder","variants":["ponder"],"numbers":["6-814"]},{"key":"sinister","display":"sinister","variants":["sinister"],"numbers":["6-816"]},{"key":"propel","display":"propel","variants":["propel"],"numbers":["6-822"]},{"key":"prosper","display":"prosper","variants":["prosper"],"numbers":["6-823"]},{"key":"ideology","display":"ideology","variants":["ideology"],"numbers":["6-827"]},{"key":"reckless","display":"reckless","variants":["reckless"],"numbers":["6-829"]},{"key":"elaborate","display":"elaborate","variants":["elaborate"],"numbers":["6-832"]},{"key":"monopoly","display":"monopoly","variants":["monopoly"],"numbers":["6-834"]},{"key":"ritual","display":"ritual","variants":["ritual"],"numbers":["6-836"]},{"key":"conserve","display":"conserve","variants":["conserve"],"numbers":["6-837"]},{"key":"activate","display":"activate","variants":["activate"],"numbers":["6-843"]},{"key":"sensation","display":"sensation","variants":["sensation"],"numbers":["6-846"]},{"key":"sentiment","display":"sentiment","variants":["sentiment"],"numbers":["6-849"]},{"key":"surveillance","display":"surveillance","variants":["surveillance"],"numbers":["6-851"]},{"key":"reassure","display":"reassure","variants":["reassure"],"numbers":["6-854"]},{"key":"overhaul","display":"overhaul","variants":["overhaul"],"numbers":["6-856"]},{"key":"testimony","display":"testimony","variants":["testimony"],"numbers":["6-866"]},{"key":"levy","display":"levy","variants":["levy"],"numbers":["6-869"]},{"key":"lever","display":"lever","variants":["lever"],"numbers":["6-870"]},{"key":"alleviate","display":"alleviate","variants":["alleviate"],"numbers":["6-871"]},{"key":"rectify","display":"rectify","variants":["rectify"],"numbers":["6-873"]},{"key":"signify","display":"signify","variants":["signify"],"numbers":["6-874"]},{"key":"testify","display":"testify","variants":["testify"],"numbers":["6-875"]},{"key":"certify","display":"certify","variants":["certify"],"numbers":["6-876"]},{"key":"sanctuary","display":"sanctuary","variants":["sanctuary"],"numbers":["6-880"]},{"key":"culminate","display":"culminate","variants":["culminate"],"numbers":["6-888"]},{"key":"radiate","display":"radiate","variants":["radiate"],"numbers":["6-893"]},{"key":"insulate","display":"insulate","variants":["insulate"],"numbers":["6-896"]},{"key":"irritate","display":"irritate","variants":["irritate"],"numbers":["6-898"]},{"key":"simulate","display":"simulate","variants":["simulate"],"numbers":["6-899"]},{"key":"evaporate","display":"evaporate","variants":["evaporate"],"numbers":["6-901"]},{"key":"versatile","display":"versatile","variants":["versatile"],"numbers":["6-905"]},{"key":"scenario","display":"scenario","variants":["scenario"],"numbers":["6-912"]},{"key":"oxide","display":"oxide","variants":["oxide"],"numbers":["6-913"]},{"key":"abort","display":"abort","variants":["abort"],"numbers":["6-914"]},{"key":"orthodox","display":"orthodox","variants":["orthodox"],"numbers":["6-915"]},{"key":"stance","display":"stance","variants":["stance"],"numbers":["6-916"]},{"key":"stalk","display":"stalk","variants":["stalk"],"numbers":["6-921"]},{"key":"stump","display":"stump","variants":["stump"],"numbers":["6-922"]},{"key":"envisage","display":"envisage","variants":["envisage"],"numbers":["6-927"]},{"key":"submarine","display":"submarine","variants":["submarine"],"numbers":["6-929"]},{"key":"maritime","display":"maritime","variants":["maritime"],"numbers":["6-930"]},{"key":"obscure","display":"obscure","variants":["obscure"],"numbers":["6-931"]},{"key":"obsess","display":"obsess","variants":["obsess"],"numbers":["6-932"]},{"key":"confer","display":"confer","variants":["confer"],"numbers":["6-940"]},{"key":"aristocrat","display":"aristocrat","variants":["aristocrat"],"numbers":["6-942"]},{"key":"nurture","display":"nurture","variants":["nurture"],"numbers":["6-944"]},{"key":"pasture","display":"pasture","variants":["pasture"],"numbers":["6-946"]},{"key":"submerge","display":"submerge","variants":["submerge"],"numbers":["6-947"]},{"key":"subordinate","display":"subordinate","variants":["subordinate"],"numbers":["6-948"]},{"key":"susceptible","display":"susceptible","variants":["susceptible"],"numbers":["6-952"]},{"key":"complement","display":"complement","variants":["complement"],"numbers":["6-956"]},{"key":"duplicate","display":"duplicate","variants":["duplicate"],"numbers":["6-960"]},{"key":"homogeneous","display":"homogeneous","variants":["homogeneous"],"numbers":["6-961"]},{"key":"vicious","display":"vicious","variants":["vicious"],"numbers":["6-965"]},{"key":"contagious","display":"contagious","variants":["contagious"],"numbers":["6-967"]},{"key":"notorious","display":"notorious","variants":["notorious"],"numbers":["6-969"]},{"key":"illuminate","display":"illuminate","variants":["illuminate"],"numbers":["6-971"]},{"key":"impair","display":"impair","variants":["impair"],"numbers":["6-972"]},{"key":"impart","display":"impart","variants":["impart"],"numbers":["6-973"]},{"key":"immerse","display":"immerse","variants":["immerse"],"numbers":["6-974"]},{"key":"intricate","display":"intricate","variants":["intricate"],"numbers":["6-976"]},{"key":"incur","display":"incur","variants":["incur"],"numbers":["6-980"]},{"key":"intimidate","display":"intimidate","variants":["intimidate"],"numbers":["6-982"]},{"key":"indebted","display":"indebted","variants":["indebted"],"numbers":["6-983"]},{"key":"apt","display":"apt","variants":["apt"],"numbers":["6-987"]},{"key":"magnitude","display":"magnitude","variants":["magnitude"],"numbers":["6-988"]},{"key":"magnify","display":"magnify","variants":["magnify"],"numbers":["6-989"]},{"key":"tact","display":"tact","variants":["tact"],"numbers":["6-991"]},{"key":"hygiene","display":"hygiene","variants":["hygiene"],"numbers":["6-992"]},{"key":"chronicle","display":"chronicle","variants":["chronicle"],"numbers":["6-993"]},{"key":"miniature","display":"miniature","variants":["miniature"],"numbers":["6-999"]},{"key":"hypothesis","display":"hypothesis","variants":["hypothesis"],"numbers":["6-1003"]},{"key":"perish","display":"perish","variants":["perish"],"numbers":["6-1007"]},{"key":"cape","display":"cape","variants":["cape"],"numbers":["6-1008"]},{"key":"trumpet","display":"trumpet","variants":["trumpet"],"numbers":["6-1012"]},{"key":"closet","display":"closet","variants":["closet"],"numbers":["6-1013"]},{"key":"leaflet","display":"leaflet","variants":["leaflet"],"numbers":["6-1014"]},{"key":"query","display":"query","variants":["query"],"numbers":["6-1015"]},{"key":"renaissance","display":"renaissance","variants":["renaissance"],"numbers":["6-1023"]},{"key":"sanitation","display":"sanitation","variants":["sanitation"],"numbers":["6-1025"]},{"key":"connotation","display":"connotation","variants":["connotation"],"numbers":["6-1028"]},{"key":"configuration","display":"configuration","variants":["configuration"],"numbers":["6-1029"]},{"key":"dilute","display":"dilute","variants":["dilute"],"numbers":["6-1035"]},{"key":"juvenile","display":"juvenile","variants":["juvenile"],"numbers":["6-1042"]},{"key":"remnant","display":"remnant","variants":["remnant"],"numbers":["6-1043"]},{"key":"warrant","display":"warrant","variants":["warrant"],"numbers":["6-1044"]},{"key":"redundant","display":"redundant","variants":["redundant"],"numbers":["6-1046"]},{"key":"temporal","display":"temporal","variants":["temporal"],"numbers":["6-1049"]},{"key":"medieval","display":"medieval","variants":["medieval"],"numbers":["6-1051"]},{"key":"physiological","display":"physiological","variants":["physiological"],"numbers":["6-1052"]},{"key":"vocal","display":"vocal","variants":["vocal"],"numbers":["6-1053"]},{"key":"cardinal","display":"cardinal","variants":["cardinal"],"numbers":["6-1056"]},{"key":"thermal","display":"thermal","variants":["thermal"],"numbers":["6-1057"]},{"key":"nominal","display":"nominal","variants":["nominal"],"numbers":["6-1058"]},{"key":"vaccine","display":"vaccine","variants":["vaccine"],"numbers":["6-1071"]},{"key":"benign","display":"benign","variants":["benign"],"numbers":["6-1077"]},{"key":"spectator","display":"spectator","variants":["spectator"],"numbers":["6-1079"]},{"key":"rigor","display":"rigor","variants":["rigor"],"numbers":["6-1081"]},{"key":"expire","display":"expire","variants":["expire"],"numbers":["6-1083"]},{"key":"aspire","display":"aspire","variants":["aspire"],"numbers":["6-1084"]},{"key":"conspire","display":"conspire","variants":["conspire"],"numbers":["6-1085"]},{"key":"crude","display":"crude","variants":["crude"],"numbers":["6-1090"]},{"key":"suffice","display":"suffice","variants":["suffice"],"numbers":["6-1095"]},{"key":"feat","display":"feat","variants":["feat"],"numbers":["6-1096"]},{"key":"metaphor","display":"metaphor","variants":["metaphor"],"numbers":["6-1099"]},{"key":"regime","display":"regime","variants":["regime"],"numbers":["6-1101"]},{"key":"sovereign","display":"sovereign","variants":["sovereign"],"numbers":["6-1102"]},{"key":"paradise","display":"paradise","variants":["paradise"],"numbers":["6-1107"]},{"key":"parameter","display":"parameter","variants":["parameter"],"numbers":["6-1108"]},{"key":"mentor","display":"mentor","variants":["mentor"],"numbers":["6-1109"]},{"key":"displace","display":"displace","variants":["displace"],"numbers":["6-1121"]},{"key":"dispense","display":"dispense","variants":["dispense"],"numbers":["6-1123"]},{"key":"distil","display":"distil","variants":["distil"],"numbers":["6-1124"]},{"key":"amass","display":"amass","variants":["amass"],"numbers":["6-1131"]},{"key":"amend","display":"amend","variants":["amend"],"numbers":["6-1132"]},{"key":"acclaim","display":"acclaim","variants":["acclaim"],"numbers":["6-1135"]},{"key":"adhere","display":"adhere","variants":["adhere"],"numbers":["6-1139"]},{"key":"affix","display":"affix","variants":["affix"],"numbers":["6-1140"]},{"key":"aggravate","display":"aggravate","variants":["aggravate"],"numbers":["6-1142"]},{"key":"allure","display":"allure","variants":["allure"],"numbers":["6-1145"]},{"key":"assert","display":"assert","variants":["assert"],"numbers":["6-1149"]},{"key":"consecutive","display":"consecutive","variants":["consecutive"],"numbers":["6-1151"]},{"key":"naive","display":"naive","variants":["naive"],"numbers":["6-1152"]},{"key":"conducive","display":"conducive","variants":["conducive"],"numbers":["6-1153"]},{"key":"imperative","display":"imperative","variants":["imperative"],"numbers":["6-1154"]},{"key":"operative","display":"operative","variants":["operative"],"numbers":["6-1155"]},{"key":"augment","display":"augment","variants":["augment"],"numbers":["6-1160"]},{"key":"pending","display":"pending","variants":["pending"],"numbers":["6-1167"]},{"key":"pendulum","display":"pendulum","variants":["pendulum"],"numbers":["6-1168"]},{"key":"transcend","display":"transcend","variants":["transcend"],"numbers":["6-1171"]},{"key":"ascend","display":"ascend","variants":["ascend"],"numbers":["6-1172"]},{"key":"premise","display":"premise","variants":["premise"],"numbers":["6-1174"]},{"key":"premature","display":"premature","variants":["premature"],"numbers":["6-1175"]},{"key":"aggregate","display":"aggregate","variants":["aggregate"],"numbers":["6-1184"]},{"key":"suicide","display":"suicide","variants":["suicide"],"numbers":["6-1185"]},{"key":"concise","display":"concise","variants":["concise"],"numbers":["6-1187"]},{"key":"coincide","display":"coincide","variants":["coincide"],"numbers":["6-1188"]},{"key":"mortal","display":"mortal","variants":["mortal"],"numbers":["6-1198"]},{"key":"reconcile","display":"reconcile","variants":["reconcile"],"numbers":["6-1200"]},{"key":"renown","display":"renown","variants":["renown"],"numbers":["6-1201"]},{"key":"revive","display":"revive","variants":["revive"],"numbers":["6-1202"]},{"key":"retort","display":"retort","variants":["retort"],"numbers":["6-1211"]},{"key":"refute","display":"refute","variants":["refute"],"numbers":["6-1213"]},{"key":"refuge","display":"refuge","variants":["refuge"],"numbers":["6-1217"]},{"key":"rehearse","display":"rehearse","variants":["rehearse"],"numbers":["6-1225"]},{"key":"revolt","display":"revolt","variants":["revolt"],"numbers":["6-1228"]},{"key":"relentless","display":"relentless","variants":["relentless"],"numbers":["6-1229"]},{"key":"aesthetic","display":"aesthetic","variants":["aesthetic"],"numbers":["6-1233"]},{"key":"civic","display":"civic","variants":["civic"],"numbers":["6-1234"]},{"key":"toxic","display":"toxic","variants":["toxic"],"numbers":["6-1235"]},{"key":"rhetoric","display":"rhetoric","variants":["rhetoric"],"numbers":["6-1239"]},{"key":"tropic","display":"tropic","variants":["tropic"],"numbers":["6-1240"]},{"key":"peninsula","display":"peninsula","variants":["peninsula"],"numbers":["6-1243"]},{"key":"oppress","display":"oppress","variants":["oppress"],"numbers":["6-1245"]},{"key":"shepherd","display":"shepherd","variants":["shepherd"],"numbers":["6-1247"]},{"key":"symposium","display":"symposium","variants":["symposium"],"numbers":["6-1249"]},{"key":"malpractice","display":"malpractice","variants":["malpractice"],"numbers":["6-1252"]},{"key":"unfold","display":"unfold","variants":["unfold"],"numbers":["6-1261"]},{"key":"unleash","display":"unleash","variants":["unleash"],"numbers":["6-1264"]},{"key":"unprecedented","display":"unprecedented","variants":["unprecedented"],"numbers":["6-1265"]},{"key":"terrace","display":"terrace","variants":["terrace"],"numbers":["6-1267"]},{"key":"mandate","display":"mandate","variants":["mandate"],"numbers":["6-1271"]},{"key":"patron","display":"patron","variants":["patron"],"numbers":["6-1279"]},{"key":"subsistence","display":"subsistence","variants":["subsistence"],"numbers":["6-1282"]},{"key":"lavish","display":"lavish","variants":["lavish"],"numbers":["6-1284"]},{"key":"sanction","display":"sanction","variants":["sanction"],"numbers":["6-1285"]},{"key":"merchandise","display":"merchandise","variants":["merchandise"],"numbers":["6-1291"]},{"key":"jeopardize","display":"jeopardize","variants":["jeopardize"],"numbers":["6-1294"]},{"key":"entity","display":"entity","variants":["entity"],"numbers":["6-1295"]},{"key":"potent","display":"potent","variants":["potent"],"numbers":["6-1298"]},{"key":"turbulent","display":"turbulent","variants":["turbulent"],"numbers":["6-1299"]},{"key":"eminent","display":"eminent","variants":["eminent"],"numbers":["6-1303"]},{"key":"incumbent","display":"incumbent","variants":["incumbent"],"numbers":["6-1305"]},{"key":"detergent","display":"detergent","variants":["detergent"],"numbers":["6-1306"]},{"key":"notwithstanding","display":"notwithstanding","variants":["notwithstanding"],"numbers":["6-1307"]},{"key":"dressing","display":"dressing","variants":["dressing"],"numbers":["6-1308"]},{"key":"plumbing","display":"plumbing","variants":["plumbing"],"numbers":["6-1309"]},{"key":"clearing","display":"clearing","variants":["clearing"],"numbers":["6-1311"]},{"key":"lofty","display":"lofty","variants":["lofty"],"numbers":["6-1312"]},{"key":"warranty","display":"warranty","variants":["warranty"],"numbers":["6-1318"]},{"key":"scrutiny","display":"scrutiny","variants":["scrutiny"],"numbers":["6-1319"]},{"key":"hierarchy","display":"hierarchy","variants":["hierarchy"],"numbers":["6-1321"]},{"key":"agony","display":"agony","variants":["agony"],"numbers":["6-1324"]},{"key":"fury","display":"fury","variants":["fury"],"numbers":["6-1325"]},{"key":"align","display":"align","variants":["align"],"numbers":["6-1327"]},{"key":"eccentric","display":"eccentric","variants":["eccentric"],"numbers":["6-1335"]},{"key":"tribute","display":"tribute","variants":["tribute"],"numbers":["6-1337"]},{"key":"extravagant","display":"extravagant","variants":["extravagant"],"numbers":["6-1341"]},{"key":"dogma","display":"dogma","variants":["dogma"],"numbers":["6-1342"]},{"key":"eject","display":"eject","variants":["eject"],"numbers":["6-1348"]},{"key":"eradicate","display":"eradicate","variants":["eradicate"],"numbers":["6-1349"]},{"key":"evade","display":"evade","variants":["evade"],"numbers":["6-1350"]},{"key":"evoke","display":"evoke","variants":["evoke"],"numbers":["6-1351"]},{"key":"elicit","display":"elicit","variants":["elicit"],"numbers":["6-1354"]},{"key":"erect","display":"erect","variants":["erect"],"numbers":["6-1355"]},{"key":"expedition","display":"expedition","variants":["expedition"],"numbers":["6-1356"]},{"key":"coalition","display":"coalition","variants":["coalition"],"numbers":["6-1367"]},{"key":"collide","display":"collide","variants":["collide"],"numbers":["6-1368"]},{"key":"commend","display":"commend","variants":["commend"],"numbers":["6-1375"]},{"key":"converge","display":"converge","variants":["converge"],"numbers":["6-1383"]},{"key":"conspicuous","display":"conspicuous","variants":["conspicuous"],"numbers":["6-1388"]},{"key":"denounce","display":"denounce","variants":["denounce"],"numbers":["6-1396"]},{"key":"derail","display":"derail","variants":["derail"],"numbers":["6-1398"]},{"key":"debris","display":"debris","variants":["debris"],"numbers":["6-1400"]},{"key":"devour","display":"devour","variants":["devour"],"numbers":["6-1401"]},{"key":"devastate","display":"devastate","variants":["devastate"],"numbers":["6-1402"]},{"key":"depict","display":"depict","variants":["depict"],"numbers":["6-1403"]},{"key":"delicacy","display":"delicacy","variants":["delicacy"],"numbers":["6-1404"]},{"key":"denote","display":"denote","variants":["denote"],"numbers":["6-1408"]},{"key":"deploy","display":"deploy","variants":["deploy"],"numbers":["6-1409"]},{"key":"deter","display":"deter","variants":["deter"],"numbers":["6-1410"]},{"key":"secondhand","display":"secondhand","variants":["secondhand"],"numbers":["6-1415"]},{"key":"foretell","display":"foretell","variants":["foretell"],"numbers":["6-1419"]},{"key":"uphold","display":"uphold","variants":["uphold"],"numbers":["6-1420"]},{"key":"overstate","display":"overstate","variants":["overstate"],"numbers":["6-1428"]},{"key":"overlap","display":"overlap","variants":["overlap"],"numbers":["6-1430"]},{"key":"offspring","display":"offspring","variants":["offspring"],"numbers":["6-1431"]},{"key":"showcase","display":"showcase","variants":["showcase"],"numbers":["6-1433"]},{"key":"downgrade","display":"downgrade","variants":["downgrade"],"numbers":["6-1434"]},{"key":"blackmail","display":"blackmail","variants":["blackmail"],"numbers":["6-1445"]},{"key":"hitherto","display":"hitherto","variants":["hitherto"],"numbers":["6-1462"]},{"key":"dub","display":"dub","variants":["dub"],"numbers":["6-1465"]},{"key":"dwell","display":"dwell","variants":["dwell"],"numbers":["6-1466"]},{"key":"escort","display":"escort","variants":["escort"],"numbers":["6-1467"]},{"key":"grim","display":"grim","variants":["grim"],"numbers":["6-1468"]},{"key":"moan","display":"moan","variants":["moan"],"numbers":["6-1469"]},{"key":"shield","display":"shield","variants":["shield"],"numbers":["6-1470"]},{"key":"atlas","display":"atlas","variants":["atlas"],"numbers":["6-1471"]},{"key":"diesel","display":"diesel","variants":["diesel"],"numbers":["6-1473"]},{"key":"flip","display":"flip","variants":["flip"],"numbers":["6-1474"]},{"key":"frantic","display":"frantic","variants":["frantic"],"numbers":["6-1475"]},{"key":"hover","display":"hover","variants":["hover"],"numbers":["6-1476"]},{"key":"hybrid","display":"hybrid","variants":["hybrid"],"numbers":["6-1477"]},{"key":"grid","display":"grid","variants":["grid"],"numbers":["6-1482"]},{"key":"slash","display":"slash","variants":["slash"],"numbers":["6-1484"]},{"key":"snap","display":"snap","variants":["snap"],"numbers":["6-1485"]},{"key":"idol","display":"idol","variants":["idol"],"numbers":["6-1545"]},{"key":"olive","display":"olive","variants":["olive"],"numbers":["6-1546"]},{"key":"verge","display":"verge","variants":["verge"],"numbers":["6-1554"]},{"key":"patrol","display":"patrol","variants":["patrol"],"numbers":["6-1558"]},{"key":"butt","display":"butt","variants":["butt"],"numbers":["6-1611"]},{"key":"chamber","display":"chamber","variants":["chamber"],"numbers":["6-1612"]},{"key":"chapel","display":"chapel","variants":["chapel"],"numbers":["6-1613"]},{"key":"loop","display":"loop","variants":["loop"],"numbers":["6-1620"]},{"key":"plead","display":"plead","variants":["plead"],"numbers":["6-1622"]},{"key":"poise","display":"poise","variants":["poise"],"numbers":["6-1623"]},{"key":"prey","display":"prey","variants":["prey"],"numbers":["6-1624"]},{"key":"slump","display":"slump","variants":["slump"],"numbers":["6-1628"]},{"key":"wither","display":"wither","variants":["wither"],"numbers":["6-1633"]},{"key":"dazzle","display":"dazzle","variants":["dazzle"],"numbers":["6-1635"]},{"key":"dwarf","display":"dwarf","variants":["dwarf"],"numbers":["6-1636"]},{"key":"foe","display":"foe","variants":["foe"],"numbers":["6-1637"]},{"key":"foul","display":"foul","variants":["foul"],"numbers":["6-1638"]},{"key":"groan","display":"groan","variants":["groan"],"numbers":["6-1639"]},{"key":"grope","display":"grope","variants":["grope"],"numbers":["6-1640"]},{"key":"hamper","display":"hamper","variants":["hamper"],"numbers":["6-1641"]},{"key":"hop","display":"hop","variants":["hop"],"numbers":["6-1642"]},{"key":"hurl","display":"hurl","variants":["hurl"],"numbers":["6-1643"]},{"key":"loom","display":"loom","variants":["loom"],"numbers":["6-1645"]},{"key":"lure","display":"lure","variants":["lure"],"numbers":["6-1646"]},{"key":"mow","display":"mow","variants":["mow"],"numbers":["6-1647"]},{"key":"oath","display":"oath","variants":["oath"],"numbers":["6-1648"]},{"key":"ordeal","display":"ordeal","variants":["ordeal"],"numbers":["6-1649"]},{"key":"rein","display":"rein","variants":["rein"],"numbers":["6-1650"]},{"key":"shatter","display":"shatter","variants":["shatter"],"numbers":["6-1654"]},{"key":"skim","display":"skim","variants":["skim"],"numbers":["6-1655"]},{"key":"slack","display":"slack","variants":["slack"],"numbers":["6-1656"]},{"key":"sneak","display":"sneak","variants":["sneak"],"numbers":["6-1657"]},{"key":"tub","display":"tub","variants":["tub"],"numbers":["6-1658"]},{"key":"yearn","display":"yearn","variants":["yearn"],"numbers":["6-1659"]},{"key":"streak","display":"streak","variants":["streak"],"numbers":["6-1661"]},{"key":"swamp","display":"swamp","variants":["swamp"],"numbers":["6-1662"]},{"key":"thrift","display":"thrift","variants":["thrift"],"numbers":["6-1663"]},{"key":"throne","display":"throne","variants":["throne"],"numbers":["6-1665"]},{"key":"tilt","display":"tilt","variants":["tilt"],"numbers":["6-1666"]},{"key":"trek","display":"trek","variants":["trek"],"numbers":["6-1667"]},{"key":"barge","display":"barge","variants":["barge"],"numbers":["6-1668"]},{"key":"barren","display":"barren","variants":["barren"],"numbers":["6-1669"]},{"key":"chunk","display":"chunk","variants":["chunk"],"numbers":["6-1670"]},{"key":"crave","display":"crave","variants":["crave"],"numbers":["6-1671"]},{"key":"trickle","display":"trickle","variants":["trickle"],"numbers":["6-1672"]},{"key":"glamor","display":"glamor","variants":["glamor"],"numbers":["6-1673"]},{"key":"relic","display":"relic","variants":["relic"],"numbers":["6-1674"]},{"key":"scrap","display":"scrap","variants":["scrap"],"numbers":["6-1675"]},{"key":"scrape","display":"scrape","variants":["scrape"],"numbers":["6-1676"]},{"key":"graze","display":"graze","variants":["graze"],"numbers":["6-1710"]},{"key":"sue","display":"sue","variants":["sue"],"numbers":["6-1711"]},{"key":"icon","display":"icon","variants":["icon"],"numbers":["6-1712"]},{"key":"stumble","display":"stumble","variants":["stumble"],"numbers":["6-1716"]},{"key":"aide","display":"aide","variants":["aide"],"numbers":["6-1717"]},{"key":"arena","display":"arena","variants":["arena"],"numbers":["6-1718"]},{"key":"baffle","display":"baffle","variants":["baffle"],"numbers":["6-1719"]},{"key":"bald","display":"bald","variants":["bald"],"numbers":["6-1720"]},{"key":"bass","display":"bass","variants":["bass"],"numbers":["6-1721"]},{"key":"bleak","display":"bleak","variants":["bleak"],"numbers":["6-1722"]},{"key":"bolster","display":"bolster","variants":["bolster"],"numbers":["6-1723"]},{"key":"brisk","display":"brisk","variants":["brisk"],"numbers":["6-1724"]},{"key":"bruise","display":"bruise","variants":["bruise"],"numbers":["6-1725"]},{"key":"bust","display":"bust","variants":["bust"],"numbers":["6-1726"]},{"key":"canoe","display":"canoe","variants":["canoe"],"numbers":["6-1727"]},{"key":"cluster","display":"cluster","variants":["cluster"],"numbers":["6-1728"]},{"key":"cripple","display":"cripple","variants":["cripple"],"numbers":["6-1729"]},{"key":"dart","display":"dart","variants":["dart"],"numbers":["6-1730"]},{"key":"cocaine","display":"cocaine","variants":["cocaine"],"numbers":["6-1732"]},{"key":"chancellor","display":"chancellor","variants":["chancellor"],"numbers":["6-1733"]},{"key":"virgin","display":"virgin","variants":["virgin"],"numbers":["6-1735"]},{"key":"etiquette","display":"etiquette","variants":["etiquette"],"numbers":["6-1737"]},{"key":"spine","display":"spine","variants":["spine"],"numbers":["6-1745"]},{"key":"gland","display":"gland","variants":["gland"],"numbers":["6-1748"]},{"key":"kidney","display":"kidney","variants":["kidney"],"numbers":["6-1749"]},{"key":"thigh","display":"thigh","variants":["thigh"],"numbers":["6-1761"]},{"key":"vein","display":"vein","variants":["vein"],"numbers":["6-1762"]},{"key":"adversary","display":"adversary","variants":["adversary"],"numbers":["6-1766"]},{"key":"clan","display":"clan","variants":["clan"],"numbers":["6-1767"]},{"key":"apprentice","display":"apprentice","variants":["apprentice"],"numbers":["6-1770"]},{"key":"contemplate","display":"contemplate","variants":["contemplate"],"numbers":["6-1775"]},{"key":"preoccupy","display":"preoccupy","variants":["preoccupy"],"numbers":["6-1776"]},{"key":"abide","display":"abide","variants":["abide"],"numbers":["6-1778"]},{"key":"assault","display":"assault","variants":["assault"],"numbers":["6-1783"]},{"key":"repel","display":"repel","variants":["repel"],"numbers":["6-1784"]},{"key":"waive","display":"waive","variants":["waive"],"numbers":["6-1786"]},{"key":"harass","display":"harass","variants":["harass"],"numbers":["6-1787"]},{"key":"avenge","display":"avenge","variants":["avenge"],"numbers":["6-1789"]},{"key":"retaliate","display":"retaliate","variants":["retaliate"],"numbers":["6-1790"]},{"key":"revenge","display":"revenge","variants":["revenge"],"numbers":["6-1791"]},{"key":"mediate","display":"mediate","variants":["mediate"],"numbers":["6-1792"]},{"key":"appease","display":"appease","variants":["appease"],"numbers":["6-1793"]},{"key":"arbitrate","display":"arbitrate","variants":["arbitrate"],"numbers":["6-1797"]},{"key":"entrust","display":"entrust","variants":["entrust"],"numbers":["6-1798"]},{"key":"ascertain","display":"ascertain","variants":["ascertain"],"numbers":["6-1801"]},{"key":"endow","display":"endow","variants":["endow"],"numbers":["6-1802"]},{"key":"bluff","display":"bluff","variants":["bluff"],"numbers":["6-1804"]},{"key":"stun","display":"stun","variants":["stun"],"numbers":["6-1809"]},{"key":"quiver","display":"quiver","variants":["quiver"],"numbers":["6-1813"]},{"key":"tow","display":"tow","variants":["tow"],"numbers":["6-1819"]},{"key":"jerk","display":"jerk","variants":["jerk"],"numbers":["6-1820"]},{"key":"tug","display":"tug","variants":["tug"],"numbers":["6-1821"]},{"key":"shove","display":"shove","variants":["shove"],"numbers":["6-1823"]},{"key":"snatch","display":"snatch","variants":["snatch"],"numbers":["6-1824"]},{"key":"fling","display":"fling","variants":["fling"],"numbers":["6-1825"]},{"key":"heave","display":"heave","variants":["heave"],"numbers":["6-1826"]},{"key":"stab","display":"stab","variants":["stab"],"numbers":["6-1827"]},{"key":"whirl","display":"whirl","variants":["whirl"],"numbers":["6-1829"]},{"key":"enclose","display":"enclose","variants":["enclose"],"numbers":["6-1831"]},{"key":"stroll","display":"stroll","variants":["stroll"],"numbers":["6-1834"]},{"key":"stagger","display":"stagger","variants":["stagger"],"numbers":["6-1835"]},{"key":"scramble","display":"scramble","variants":["scramble"],"numbers":["6-1838"]},{"key":"crouch","display":"crouch","variants":["crouch"],"numbers":["6-1839"]},{"key":"stoop","display":"stoop","variants":["stoop"],"numbers":["6-1840"]},{"key":"blink","display":"blink","variants":["blink"],"numbers":["6-1842"]},{"key":"wink","display":"wink","variants":["wink"],"numbers":["6-1843"]},{"key":"doze","display":"doze","variants":["doze"],"numbers":["6-1844"]},{"key":"frown","display":"frown","variants":["frown"],"numbers":["6-1845"]},{"key":"gasp","display":"gasp","variants":["gasp"],"numbers":["6-1846"]},{"key":"pant","display":"pant","variants":["pant"],"numbers":["6-1847"]},{"key":"giggle","display":"giggle","variants":["giggle"],"numbers":["6-1849"]},{"key":"peel","display":"peel","variants":["peel"],"numbers":["6-1852"]},{"key":"tread","display":"tread","variants":["tread"],"numbers":["6-1853"]},{"key":"trim","display":"trim","variants":["trim"],"numbers":["6-1854"]},{"key":"sprinkle","display":"sprinkle","variants":["sprinkle"],"numbers":["6-1855"]},{"key":"array","display":"array","variants":["array"],"numbers":["6-1875"]},{"key":"allot","display":"allot","variants":["allot"],"numbers":["6-1878"]},{"key":"counteract","display":"counteract","variants":["counteract"],"numbers":["6-1879"]},{"key":"designate","display":"designate","variants":["designate"],"numbers":["6-1880"]},{"key":"disregard","display":"disregard","variants":["disregard"],"numbers":["6-1881"]},{"key":"emulate","display":"emulate","variants":["emulate"],"numbers":["6-1882"]},{"key":"contrive","display":"contrive","variants":["contrive"],"numbers":["6-1883"]},{"key":"evacuate","display":"evacuate","variants":["evacuate"],"numbers":["6-1884"]},{"key":"flirt","display":"flirt","variants":["flirt"],"numbers":["6-1885"]},{"key":"hibernate","display":"hibernate","variants":["hibernate"],"numbers":["6-1886"]},{"key":"huddle","display":"huddle","variants":["huddle"],"numbers":["6-1887"]},{"key":"hum","display":"hum","variants":["hum"],"numbers":["6-1888"]},{"key":"humiliate","display":"humiliate","variants":["humiliate"],"numbers":["6-1889"]},{"key":"inhibit","display":"inhibit","variants":["inhibit"],"numbers":["6-1890"]},{"key":"obstruct","display":"obstruct","variants":["obstruct"],"numbers":["6-1891"]},{"key":"mar","display":"mar","variants":["mar"],"numbers":["6-1892"]},{"key":"mobilize","display":"mobilize","variants":["mobilize"],"numbers":["6-1893"]},{"key":"nominate","display":"nominate","variants":["nominate"],"numbers":["6-1894"]},{"key":"override","display":"override","variants":["override"],"numbers":["6-1895"]},{"key":"paralyze","display":"paralyze","variants":["paralyze"],"numbers":["6-1896"]},{"key":"peddle","display":"peddle","variants":["peddle"],"numbers":["6-1897"]},{"key":"peep","display":"peep","variants":["peep"],"numbers":["6-1898"]},{"key":"persecute","display":"persecute","variants":["persecute"],"numbers":["6-1899"]},{"key":"poke","display":"poke","variants":["poke"],"numbers":["6-1900"]},{"key":"preside","display":"preside","variants":["preside"],"numbers":["6-1901"]},{"key":"proofread","display":"proofread","variants":["proofread"],"numbers":["6-1902"]},{"key":"propagate","display":"propagate","variants":["propagate"],"numbers":["6-1903"]},{"key":"quest","display":"quest","variants":["quest"],"numbers":["6-1904"]},{"key":"recede","display":"recede","variants":["recede"],"numbers":["6-1905"]},{"key":"repress","display":"repress","variants":["repress"],"numbers":["6-1907"]},{"key":"stifle","display":"stifle","variants":["stifle"],"numbers":["6-1908"]},{"key":"reshuffle","display":"reshuffle","variants":["reshuffle"],"numbers":["6-1909"]},{"key":"rig","display":"rig","variants":["rig"],"numbers":["6-1910"]},{"key":"scrub","display":"scrub","variants":["scrub"],"numbers":["6-1911"]},{"key":"sprawl","display":"sprawl","variants":["sprawl"],"numbers":["6-1912"]},{"key":"summon","display":"summon","variants":["summon"],"numbers":["6-1913"]},{"key":"tickle","display":"tickle","variants":["tickle"],"numbers":["6-1915"]},{"key":"toil","display":"toil","variants":["toil"],"numbers":["6-1916"]},{"key":"wrench","display":"wrench","variants":["wrench"],"numbers":["6-1919"]},{"key":"batter","display":"batter","variants":["batter"],"numbers":["6-1932"]},{"key":"annex","display":"annex","variants":["annex"],"numbers":["6-1933"]},{"key":"clamp","display":"clamp","variants":["clamp"],"numbers":["6-1935"]},{"key":"clasp","display":"clasp","variants":["clasp"],"numbers":["6-1936"]},{"key":"cleanse","display":"cleanse","variants":["cleanse"],"numbers":["6-1937"]},{"key":"clench","display":"clench","variants":["clench"],"numbers":["6-1938"]},{"key":"clutch","display":"clutch","variants":["clutch"],"numbers":["6-1939"]},{"key":"compress","display":"compress","variants":["compress"],"numbers":["6-1940"]},{"key":"congregate","display":"congregate","variants":["congregate"],"numbers":["6-1941"]},{"key":"convene","display":"convene","variants":["convene"],"numbers":["6-1942"]},{"key":"cram","display":"cram","variants":["cram"],"numbers":["6-1943"]},{"key":"dispatch","display":"dispatch","variants":["dispatch"],"numbers":["6-1944"]},{"key":"disperse","display":"disperse","variants":["disperse"],"numbers":["6-1945"]},{"key":"dodge","display":"dodge","variants":["dodge"],"numbers":["6-1946"]},{"key":"tuck","display":"tuck","variants":["tuck"],"numbers":["6-1947"]},{"key":"strangle","display":"strangle","variants":["strangle"],"numbers":["6-1948"]},{"key":"suppress","display":"suppress","variants":["suppress"],"numbers":["6-1950"]},{"key":"ratify","display":"ratify","variants":["ratify"],"numbers":["6-1951"]},{"key":"rattle","display":"rattle","variants":["rattle"],"numbers":["6-1952"]},{"key":"rotate","display":"rotate","variants":["rotate"],"numbers":["6-1953"]},{"key":"saturate","display":"saturate","variants":["saturate"],"numbers":["6-1954"]},{"key":"shred","display":"shred","variants":["shred"],"numbers":["6-1955"]},{"key":"invert","display":"invert","variants":["invert"],"numbers":["6-1956"]},{"key":"lash","display":"lash","variants":["lash"],"numbers":["6-1957"]},{"key":"lubricate","display":"lubricate","variants":["lubricate"],"numbers":["6-1958"]},{"key":"mingle","display":"mingle","variants":["mingle"],"numbers":["6-1959"]},{"key":"hoist","display":"hoist","variants":["hoist"],"numbers":["6-1960"]},{"key":"bewilder","display":"bewilder","variants":["bewilder"],"numbers":["6-1966"]},{"key":"defer","display":"defer","variants":["defer"],"numbers":["6-1968"]},{"key":"depreciate","display":"depreciate","variants":["depreciate"],"numbers":["6-1969"]},{"key":"deregulate","display":"deregulate","variants":["deregulate"],"numbers":["6-1970"]},{"key":"detach","display":"detach","variants":["detach"],"numbers":["6-1971"]},{"key":"detain","display":"detain","variants":["detain"],"numbers":["6-1972"]},{"key":"fabricate","display":"fabricate","variants":["fabricate"],"numbers":["6-1973"]},{"key":"flare","display":"flare","variants":["flare"],"numbers":["6-1974"]},{"key":"flutter","display":"flutter","variants":["flutter"],"numbers":["6-1975"]},{"key":"glide","display":"glide","variants":["glide"],"numbers":["6-1976"]},{"key":"limp","display":"limp","variants":["limp"],"numbers":["6-1977"]},{"key":"dismantle","display":"dismantle","variants":["dismantle"],"numbers":["6-1979"]},{"key":"slam","display":"slam","variants":["slam"],"numbers":["6-1982"]},{"key":"topple","display":"topple","variants":["topple"],"numbers":["6-1983"]},{"key":"tumble","display":"tumble","variants":["tumble"],"numbers":["6-1984"]},{"key":"emigrate","display":"emigrate","variants":["emigrate"],"numbers":["6-1987"]},{"key":"gleam","display":"gleam","variants":["gleam"],"numbers":["6-1988"]},{"key":"blaze","display":"blaze","variants":["blaze"],"numbers":["6-1993"]},{"key":"clog","display":"clog","variants":["clog"],"numbers":["6-1994"]},{"key":"conceive","display":"conceive","variants":["conceive"],"numbers":["6-1998"]},{"key":"deduct","display":"deduct","variants":["deduct"],"numbers":["6-1999"]},{"key":"antagonism","display":"antagonism","variants":["antagonism"],"numbers":["6-2000"]},{"key":"ardent","display":"ardent","variants":["ardent"],"numbers":["6-2003"]},{"key":"cult","display":"cult","variants":["cult"],"numbers":["6-2004"]},{"key":"jolly","display":"jolly","variants":["jolly"],"numbers":["6-2005"]},{"key":"lyric","display":"lyric","variants":["lyric"],"numbers":["6-2006"]},{"key":"rejoice","display":"rejoice","variants":["rejoice"],"numbers":["6-2007"]},{"key":"esteem","display":"esteem","variants":["esteem"],"numbers":["6-2011"]},{"key":"blush","display":"blush","variants":["blush"],"numbers":["6-2014"]},{"key":"trauma","display":"trauma","variants":["trauma"],"numbers":["6-2015"]},{"key":"turmoil","display":"turmoil","variants":["turmoil"],"numbers":["6-2016"]},{"key":"dread","display":"dread","variants":["dread"],"numbers":["6-2017"]},{"key":"appall","display":"appall","variants":["appall"],"numbers":["6-2018"]},{"key":"dismay","display":"dismay","variants":["dismay"],"numbers":["6-2020"]},{"key":"brood","display":"brood","variants":["brood"],"numbers":["6-2021"]},{"key":"ail","display":"ail","variants":["ail"],"numbers":["6-2025"]},{"key":"beset","display":"beset","variants":["beset"],"numbers":["6-2026"]},{"key":"anguish","display":"anguish","variants":["anguish"],"numbers":["6-2029"]},{"key":"weary","display":"weary","variants":["weary"],"numbers":["6-2030"]},{"key":"complacent","display":"complacent","variants":["complacent"],"numbers":["6-2033"]},{"key":"cynical","display":"cynical","variants":["cynical"],"numbers":["6-2034"]},{"key":"despise","display":"despise","variants":["despise"],"numbers":["6-2035"]},{"key":"scorn","display":"scorn","variants":["scorn"],"numbers":["6-2036"]},{"key":"indignant","display":"indignant","variants":["indignant"],"numbers":["6-2037"]},{"key":"outrage","display":"outrage","variants":["outrage"],"numbers":["6-2038"]},{"key":"malice","display":"malice","variants":["malice"],"numbers":["6-2040"]},{"key":"perplex","display":"perplex","variants":["perplex"],"numbers":["6-2042"]},{"key":"restless","display":"restless","variants":["restless"],"numbers":["6-2043"]},{"key":"amiable","display":"amiable","variants":["amiable"],"numbers":["6-2053"]},{"key":"cordial","display":"cordial","variants":["cordial"],"numbers":["6-2054"]},{"key":"animate","display":"animate","variants":["animate"],"numbers":["6-2055"]},{"key":"benevolent","display":"benevolent","variants":["benevolent"],"numbers":["6-2056"]},{"key":"humane","display":"humane","variants":["humane"],"numbers":["6-2057"]},{"key":"lenient","display":"lenient","variants":["lenient"],"numbers":["6-2058"]},{"key":"courtesy","display":"courtesy","variants":["courtesy"],"numbers":["6-2059"]},{"key":"hardy","display":"hardy","variants":["hardy"],"numbers":["6-2060"]},{"key":"zeal","display":"zeal","variants":["zeal"],"numbers":["6-2061"]},{"key":"timid","display":"timid","variants":["timid"],"numbers":["6-2063"]},{"key":"shrewd","display":"shrewd","variants":["shrewd"],"numbers":["6-2064"]},{"key":"discreet","display":"discreet","variants":["discreet"],"numbers":["6-2065"]},{"key":"stern","display":"stern","variants":["stern"],"numbers":["6-2067"]},{"key":"arrogant","display":"arrogant","variants":["arrogant"],"numbers":["6-2073"]},{"key":"conceit","display":"conceit","variants":["conceit"],"numbers":["6-2074"]},{"key":"cunning","display":"cunning","variants":["cunning"],"numbers":["6-2075"]},{"key":"disposition","display":"disposition","variants":["disposition"],"numbers":["6-2076"]},{"key":"greed","display":"greed","variants":["greed"],"numbers":["6-2077"]},{"key":"hypocrisy","display":"hypocrisy","variants":["hypocrisy"],"numbers":["6-2078"]},{"key":"meticulous","display":"meticulous","variants":["meticulous"],"numbers":["6-2079"]},{"key":"militant","display":"militant","variants":["militant"],"numbers":["6-2080"]},{"key":"rash","display":"rash","variants":["rash"],"numbers":["6-2081"]},{"key":"ruthless","display":"ruthless","variants":["ruthless"],"numbers":["6-2082"]},{"key":"temperament","display":"temperament","variants":["temperament"],"numbers":["6-2083"]},{"key":"mute","display":"mute","variants":["mute"],"numbers":["6-2087"]},{"key":"retarded","display":"retarded","variants":["retarded"],"numbers":["6-2088"]},{"key":"vulgar","display":"vulgar","variants":["vulgar"],"numbers":["6-2089"]},{"key":"wicked","display":"wicked","variants":["wicked"],"numbers":["6-2090"]},{"key":"fringe","display":"fringe","variants":["fringe"],"numbers":["6-2092"]},{"key":"complexion","display":"complexion","variants":["complexion"],"numbers":["6-2099"]},{"key":"flush","display":"flush","variants":["flush"],"numbers":["6-2100"]},{"key":"sturdy","display":"sturdy","variants":["sturdy"],"numbers":["6-2101"]},{"key":"affirm","display":"affirm","variants":["affirm"],"numbers":["6-2107"]},{"key":"agitate","display":"agitate","variants":["agitate"],"numbers":["6-2108"]},{"key":"allude","display":"allude","variants":["allude"],"numbers":["6-2109"]},{"key":"articulate","display":"articulate","variants":["articulate"],"numbers":["6-2110"]},{"key":"beckon","display":"beckon","variants":["beckon"],"numbers":["6-2111"]},{"key":"compliment","display":"compliment","variants":["compliment"],"numbers":["6-2112"]},{"key":"concede","display":"concede","variants":["concede"],"numbers":["6-2113"]},{"key":"confide","display":"confide","variants":["confide"],"numbers":["6-2114"]},{"key":"console","display":"console","variants":["console"],"numbers":["6-2115"]},{"key":"delude","display":"delude","variants":["delude"],"numbers":["6-2117"]},{"key":"deplore","display":"deplore","variants":["deplore"],"numbers":["6-2118"]},{"key":"eloquent","display":"eloquent","variants":["eloquent"],"numbers":["6-2119"]},{"key":"exposition","display":"exposition","variants":["exposition"],"numbers":["6-2120"]},{"key":"flatter","display":"flatter","variants":["flatter"],"numbers":["6-2121"]},{"key":"intercourse","display":"intercourse","variants":["intercourse"],"numbers":["6-2122"]},{"key":"mock","display":"mock","variants":["mock"],"numbers":["6-2123"]},{"key":"murmur","display":"murmur","variants":["murmur"],"numbers":["6-2124"]},{"key":"mutter","display":"mutter","variants":["mutter"],"numbers":["6-2125"]},{"key":"pretext","display":"pretext","variants":["pretext"],"numbers":["6-2126"]},{"key":"reproach","display":"reproach","variants":["reproach"],"numbers":["6-2127"]},{"key":"sarcasm","display":"sarcasm","variants":["sarcasm"],"numbers":["6-2128"]},{"key":"satire","display":"satire","variants":["satire"],"numbers":["6-2129"]},{"key":"seduce","display":"seduce","variants":["seduce"],"numbers":["6-2130"]},{"key":"soothe","display":"soothe","variants":["soothe"],"numbers":["6-2131"]},{"key":"stammer","display":"stammer","variants":["stammer"],"numbers":["6-2132"]},{"key":"vow","display":"vow","variants":["vow"],"numbers":["6-2134"]},{"key":"sponge","display":"sponge","variants":["sponge"],"numbers":["6-2149"]},{"key":"pesticide","display":"pesticide","variants":["pesticide"],"numbers":["6-2151"]},{"key":"fuse","display":"fuse","variants":["fuse"],"numbers":["6-2157"]},{"key":"elastic","display":"elastic","variants":["elastic"],"numbers":["6-2164"]},{"key":"hose","display":"hose","variants":["hose"],"numbers":["6-2165"]},{"key":"foam","display":"foam","variants":["foam"],"numbers":["6-2166"]},{"key":"cork","display":"cork","variants":["cork"],"numbers":["6-2167"]},{"key":"hinge","display":"hinge","variants":["hinge"],"numbers":["6-2168"]},{"key":"tile","display":"tile","variants":["tile"],"numbers":["6-2173"]},{"key":"wedge","display":"wedge","variants":["wedge"],"numbers":["6-2176"]},{"key":"peg","display":"peg","variants":["peg"],"numbers":["6-2177"]},{"key":"bead","display":"bead","variants":["bead"],"numbers":["6-2185"]},{"key":"portfolio","display":"portfolio","variants":["portfolio"],"numbers":["6-2186"]},{"key":"stationery","display":"stationery","variants":["stationery"],"numbers":["6-2188"]},{"key":"reel","display":"reel","variants":["reel"],"numbers":["6-2189"]},{"key":"cosmetic","display":"cosmetic","variants":["cosmetic"],"numbers":["6-2192"]},{"key":"makeup","display":"makeup","variants":["makeup"],"numbers":["6-2193"]},{"key":"lipstick","display":"lipstick","variants":["lipstick"],"numbers":["6-2194"]},{"key":"lotion","display":"lotion","variants":["lotion"],"numbers":["6-2195"]},{"key":"spotlight","display":"spotlight","variants":["spotlight"],"numbers":["6-2197"]},{"key":"cradle","display":"cradle","variants":["cradle"],"numbers":["6-2199"]},{"key":"crate","display":"crate","variants":["crate"],"numbers":["6-2201"]},{"key":"carbohydrate","display":"carbohydrate","variants":["carbohydrate"],"numbers":["6-2208"]},{"key":"cauliflower","display":"cauliflower","variants":["cauliflower"],"numbers":["6-2209"]},{"key":"coconut","display":"coconut","variants":["coconut"],"numbers":["6-2210"]},{"key":"crisp","display":"crisp","variants":["crisp"],"numbers":["6-2211"]},{"key":"crust","display":"crust","variants":["crust"],"numbers":["6-2212"]},{"key":"dough","display":"dough","variants":["dough"],"numbers":["6-2213"]},{"key":"jelly","display":"jelly","variants":["jelly"],"numbers":["6-2214"]},{"key":"lime","display":"lime","variants":["lime"],"numbers":["6-2215"]},{"key":"mint","display":"mint","variants":["mint"],"numbers":["6-2216"]},{"key":"pasta","display":"pasta","variants":["pasta"],"numbers":["6-2217"]},{"key":"pastry","display":"pastry","variants":["pastry"],"numbers":["6-2218"]},{"key":"pudding","display":"pudding","variants":["pudding"],"numbers":["6-2220"]},{"key":"pumpkin","display":"pumpkin","variants":["pumpkin"],"numbers":["6-2221"]},{"key":"spaghetti","display":"spaghetti","variants":["spaghetti"],"numbers":["6-2222"]},{"key":"spice","display":"spice","variants":["spice"],"numbers":["6-2225"]},{"key":"ale","display":"ale","variants":["ale"],"numbers":["6-2228"]},{"key":"cocktail","display":"cocktail","variants":["cocktail"],"numbers":["6-2230"]},{"key":"armor","display":"armor","variants":["armor"],"numbers":["6-2241"]},{"key":"cloak","display":"cloak","variants":["cloak"],"numbers":["6-2242"]},{"key":"linen","display":"linen","variants":["linen"],"numbers":["6-2244"]},{"key":"velvet","display":"velvet","variants":["velvet"],"numbers":["6-2249"]},{"key":"liner","display":"liner","variants":["liner"],"numbers":["6-2251"]},{"key":"yacht","display":"yacht","variants":["yacht"],"numbers":["6-2252"]},{"key":"caravan","display":"caravan","variants":["caravan"],"numbers":["6-2255"]},{"key":"cockpit","display":"cockpit","variants":["cockpit"],"numbers":["6-2259"]},{"key":"hike","display":"hike","variants":["hike"],"numbers":["6-2264"]},{"key":"panorama","display":"panorama","variants":["panorama"],"numbers":["6-2267"]},{"key":"gorge","display":"gorge","variants":["gorge"],"numbers":["6-2268"]},{"key":"ridge","display":"ridge","variants":["ridge"],"numbers":["6-2269"]},{"key":"hut","display":"hut","variants":["hut"],"numbers":["6-2272"]},{"key":"porch","display":"porch","variants":["porch"],"numbers":["6-2276"]},{"key":"archive","display":"archive","variants":["archive"],"numbers":["6-2288"]},{"key":"barn","display":"barn","variants":["barn"],"numbers":["6-2289"]},{"key":"cathedral","display":"cathedral","variants":["cathedral"],"numbers":["6-2290"]},{"key":"cemetery","display":"cemetery","variants":["cemetery"],"numbers":["6-2291"]},{"key":"consulate","display":"consulate","variants":["consulate"],"numbers":["6-2292"]},{"key":"depot","display":"depot","variants":["depot"],"numbers":["6-2293"]},{"key":"fort","display":"fort","variants":["fort"],"numbers":["6-2294"]},{"key":"isle","display":"isle","variants":["isle"],"numbers":["6-2295"]},{"key":"mansion","display":"mansion","variants":["mansion"],"numbers":["6-2296"]},{"key":"meadow","display":"meadow","variants":["meadow"],"numbers":["6-2297"]},{"key":"barracks","display":"barracks","variants":["barracks"],"numbers":["6-2298"]},{"key":"parish","display":"parish","variants":["parish"],"numbers":["6-2299"]},{"key":"plaza","display":"plaza","variants":["plaza"],"numbers":["6-2300"]},{"key":"ranch","display":"ranch","variants":["ranch"],"numbers":["6-2301"]},{"key":"reservoir","display":"reservoir","variants":["reservoir"],"numbers":["6-2302"]},{"key":"salon","display":"salon","variants":["salon"],"numbers":["6-2303"]},{"key":"shipyard","display":"shipyard","variants":["shipyard"],"numbers":["6-2304"]},{"key":"terrain","display":"terrain","variants":["terrain"],"numbers":["6-2306"]},{"key":"venue","display":"venue","variants":["venue"],"numbers":["6-2307"]},{"key":"wharf","display":"wharf","variants":["wharf"],"numbers":["6-2308"]},{"key":"censor","display":"censor","variants":["censor"],"numbers":["6-2317"]},{"key":"clergy","display":"clergy","variants":["clergy"],"numbers":["6-2318"]},{"key":"jargon","display":"jargon","variants":["jargon"],"numbers":["6-2319"]},{"key":"jockey","display":"jockey","variants":["jockey"],"numbers":["6-2320"]},{"key":"midwife","display":"midwife","variants":["midwife"],"numbers":["6-2321"]},{"key":"missionary","display":"missionary","variants":["missionary"],"numbers":["6-2322"]},{"key":"plumber","display":"plumber","variants":["plumber"],"numbers":["6-2323"]},{"key":"commonwealth","display":"commonwealth","variants":["commonwealth"],"numbers":["6-2334"]},{"key":"treasury","display":"treasury","variants":["treasury"],"numbers":["6-2335"]},{"key":"confederation","display":"confederation","variants":["confederation"],"numbers":["6-2336"]},{"key":"referendum","display":"referendum","variants":["referendum"],"numbers":["6-2341"]},{"key":"constituent","display":"constituent","variants":["constituent"],"numbers":["6-2342"]},{"key":"ultra","display":"ultra","variants":["ultra"],"numbers":["6-2344"]},{"key":"coup","display":"coup","variants":["coup"],"numbers":["6-2347"]},{"key":"uprising","display":"uprising","variants":["uprising"],"numbers":["6-2348"]},{"key":"asylum","display":"asylum","variants":["asylum"],"numbers":["6-2356"]},{"key":"auction","display":"auction","variants":["auction"],"numbers":["6-2357"]},{"key":"bloc","display":"bloc","variants":["bloc"],"numbers":["6-2358"]},{"key":"bureaucrat","display":"bureaucrat","variants":["bureaucrat"],"numbers":["6-2359"]},{"key":"deport","display":"deport","variants":["deport"],"numbers":["6-2360"]},{"key":"dissident","display":"dissident","variants":["dissident"],"numbers":["6-2361"]},{"key":"dividend","display":"dividend","variants":["dividend"],"numbers":["6-2362"]},{"key":"dole","display":"dole","variants":["dole"],"numbers":["6-2364"]},{"key":"electoral","display":"electoral","variants":["electoral"],"numbers":["6-2365"]},{"key":"envoy","display":"envoy","variants":["envoy"],"numbers":["6-2366"]},{"key":"fascist","display":"fascist","variants":["fascist"],"numbers":["6-2367"]},{"key":"monarchy","display":"monarchy","variants":["monarchy"],"numbers":["6-2368"]},{"key":"reign","display":"reign","variants":["reign"],"numbers":["6-2369"]},{"key":"knight","display":"knight","variants":["knight"],"numbers":["6-2370"]},{"key":"lucrative","display":"lucrative","variants":["lucrative"],"numbers":["6-2371"]},{"key":"majesty","display":"majesty","variants":["majesty"],"numbers":["6-2372"]},{"key":"patriot","display":"patriot","variants":["patriot"],"numbers":["6-2373"]},{"key":"tariff","display":"tariff","variants":["tariff"],"numbers":["6-2375"]},{"key":"tenure","display":"tenure","variants":["tenure"],"numbers":["6-2376"]},{"key":"tribune","display":"tribune","variants":["tribune"],"numbers":["6-2377"]},{"key":"voucher","display":"voucher","variants":["voucher"],"numbers":["6-2378"]},{"key":"pact","display":"pact","variants":["pact"],"numbers":["6-2379"]},{"key":"casino","display":"casino","variants":["casino"],"numbers":["6-2392"]},{"key":"comic","display":"comic","variants":["comic"],"numbers":["6-2393"]},{"key":"rap","display":"rap","variants":["rap"],"numbers":["6-2395"]},{"key":"solo","display":"solo","variants":["solo"],"numbers":["6-2396"]},{"key":"stall","display":"stall","variants":["stall"],"numbers":["6-2397"]},{"key":"serial","display":"serial","variants":["serial"],"numbers":["6-2398"]},{"key":"brigade","display":"brigade","variants":["brigade"],"numbers":["6-2400"]},{"key":"regiment","display":"regiment","variants":["regiment"],"numbers":["6-2403"]},{"key":"militia","display":"militia","variants":["militia"],"numbers":["6-2404"]},{"key":"lieutenant","display":"lieutenant","variants":["lieutenant"],"numbers":["6-2406"]},{"key":"colonel","display":"colonel","variants":["colonel"],"numbers":["6-2407"]},{"key":"sergeant","display":"sergeant","variants":["sergeant"],"numbers":["6-2408"]},{"key":"corporal","display":"corporal","variants":["corporal"],"numbers":["6-2409"]},{"key":"magistrate","display":"magistrate","variants":["magistrate"],"numbers":["6-2410"]},{"key":"martyr","display":"martyr","variants":["martyr"],"numbers":["6-2411"]},{"key":"convoy","display":"convoy","variants":["convoy"],"numbers":["6-2413"]},{"key":"statute","display":"statute","variants":["statute"],"numbers":["6-2415"]},{"key":"decree","display":"decree","variants":["decree"],"numbers":["6-2416"]},{"key":"judicial","display":"judicial","variants":["judicial"],"numbers":["6-2419"]},{"key":"judiciary","display":"judiciary","variants":["judiciary"],"numbers":["6-2420"]},{"key":"interrogate","display":"interrogate","variants":["interrogate"],"numbers":["6-2421"]},{"key":"indict","display":"indict","variants":["indict"],"numbers":["6-2422"]},{"key":"plaintiff","display":"plaintiff","variants":["plaintiff"],"numbers":["6-2423"]},{"key":"prosecute","display":"prosecute","variants":["prosecute"],"numbers":["6-2424"]},{"key":"enact","display":"enact","variants":["enact"],"numbers":["6-2425"]},{"key":"outlaw","display":"outlaw","variants":["outlaw"],"numbers":["6-2426"]},{"key":"infringe","display":"infringe","variants":["infringe"],"numbers":["6-2427"]},{"key":"illicit","display":"illicit","variants":["illicit"],"numbers":["6-2428"]},{"key":"verdict","display":"verdict","variants":["verdict"],"numbers":["6-2430"]},{"key":"imprison","display":"imprison","variants":["imprison"],"numbers":["6-2431"]},{"key":"custody","display":"custody","variants":["custody"],"numbers":["6-2432"]},{"key":"forfeit","display":"forfeit","variants":["forfeit"],"numbers":["6-2434"]},{"key":"convict","display":"convict","variants":["convict"],"numbers":["6-2435"]},{"key":"parole","display":"parole","variants":["parole"],"numbers":["6-2436"]},{"key":"jurisdiction","display":"jurisdiction","variants":["jurisdiction"],"numbers":["6-2437"]},{"key":"cannon","display":"cannon","variants":["cannon"],"numbers":["6-2441"]},{"key":"artillery","display":"artillery","variants":["artillery"],"numbers":["6-2442"]},{"key":"loot","display":"loot","variants":["loot"],"numbers":["6-2451"]},{"key":"assassinate","display":"assassinate","variants":["assassinate"],"numbers":["6-2452"]},{"key":"disarm","display":"disarm","variants":["disarm"],"numbers":["6-2453"]},{"key":"breach","display":"breach","variants":["breach"],"numbers":["6-2454"]},{"key":"crackdown","display":"crackdown","variants":["crackdown"],"numbers":["6-2456"]},{"key":"atrocity","display":"atrocity","variants":["atrocity"],"numbers":["6-2457"]},{"key":"massacre","display":"massacre","variants":["massacre"],"numbers":["6-2458"]},{"key":"kidnap","display":"kidnap","variants":["kidnap"],"numbers":["6-2459"]},{"key":"smuggle","display":"smuggle","variants":["smuggle"],"numbers":["6-2460"]},{"key":"rape","display":"rape","variants":["rape"],"numbers":["6-2461"]},{"key":"heroin","display":"heroin","variants":["heroin"],"numbers":["6-2462"]},{"key":"calcium","display":"calcium","variants":["calcium"],"numbers":["6-2466"]},{"key":"fracture","display":"fracture","variants":["fracture"],"numbers":["6-2470"]},{"key":"pharmacy","display":"pharmacy","variants":["pharmacy"],"numbers":["6-2474"]},{"key":"salvage","display":"salvage","variants":["salvage"],"numbers":["6-2475"]},{"key":"inject","display":"inject","variants":["inject"],"numbers":["6-2477"]},{"key":"psychiatry","display":"psychiatry","variants":["psychiatry"],"numbers":["6-2482"]},{"key":"rehabilitate","display":"rehabilitate","variants":["rehabilitate"],"numbers":["6-2483"]},{"key":"feeble","display":"feeble","variants":["feeble"],"numbers":["6-2485"]},{"key":"tan","display":"tan","variants":["tan"],"numbers":["6-2486"]},{"key":"cylinder","display":"cylinder","variants":["cylinder"],"numbers":["6-2489"]},{"key":"arc","display":"arc","variants":["arc"],"numbers":["6-2490"]},{"key":"innumerable","display":"innumerable","variants":["innumerable"],"numbers":["6-2497"]},{"key":"quart","display":"quart","variants":["quart"],"numbers":["6-2501"]},{"key":"sodium","display":"sodium","variants":["sodium"],"numbers":["6-2503"]},{"key":"aluminum","display":"aluminum","variants":["aluminum"],"numbers":["6-2504"]},{"key":"mercury","display":"mercury","variants":["mercury"],"numbers":["6-2505"]},{"key":"uranium","display":"uranium","variants":["uranium"],"numbers":["6-2506"]},{"key":"bronze","display":"bronze","variants":["bronze"],"numbers":["6-2508"]},{"key":"foil","display":"foil","variants":["foil"],"numbers":["6-2510"]},{"key":"alloy","display":"alloy","variants":["alloy"],"numbers":["6-2511"]},{"key":"sulfur","display":"sulfur","variants":["sulfur"],"numbers":["6-2512"]},{"key":"nitrogen","display":"nitrogen","variants":["nitrogen"],"numbers":["6-2513"]},{"key":"plateau","display":"plateau","variants":["plateau"],"numbers":["6-2517"]},{"key":"coral","display":"coral","variants":["coral"],"numbers":["6-2524"]},{"key":"eclipse","display":"eclipse","variants":["eclipse"],"numbers":["6-2530"]},{"key":"humid","display":"humid","variants":["humid"],"numbers":["6-2534"]},{"key":"barometer","display":"barometer","variants":["barometer"],"numbers":["6-2539"]},{"key":"observatory","display":"observatory","variants":["observatory"],"numbers":["6-2541"]},{"key":"tornado","display":"tornado","variants":["tornado"],"numbers":["6-2542"]},{"key":"intermittent","display":"intermittent","variants":["intermittent"],"numbers":["6-2550"]},{"key":"elapse","display":"elapse","variants":["elapse"],"numbers":["6-2551"]},{"key":"aloft","display":"aloft","variants":["aloft"],"numbers":["6-2554"]},{"key":"epoch","display":"epoch","variants":["epoch"],"numbers":["6-2555"]},{"key":"precede","display":"precede","variants":["precede"],"numbers":["6-2556"]},{"key":"proximate","display":"proximate","variants":["proximate"],"numbers":["6-2557"]},{"key":"perpetual","display":"perpetual","variants":["perpetual"],"numbers":["6-2558"]},{"key":"interim","display":"interim","variants":["interim"],"numbers":["6-2559"]},{"key":"transient","display":"transient","variants":["transient"],"numbers":["6-2560"]},{"key":"adjacent","display":"adjacent","variants":["adjacent"],"numbers":["6-2567"]},{"key":"flank","display":"flank","variants":["flank"],"numbers":["6-2568"]},{"key":"junction","display":"junction","variants":["junction"],"numbers":["6-2569"]},{"key":"latitude","display":"latitude","variants":["latitude"],"numbers":["6-2570"]},{"key":"longitude","display":"longitude","variants":["longitude"],"numbers":["6-2571"]},{"key":"poultry","display":"poultry","variants":["poultry"],"numbers":["6-2574"]},{"key":"turtle","display":"turtle","variants":["turtle"],"numbers":["6-2576"]},{"key":"buffalo","display":"buffalo","variants":["buffalo"],"numbers":["6-2577"]},{"key":"penguin","display":"penguin","variants":["penguin"],"numbers":["6-2578"]},{"key":"salmon","display":"salmon","variants":["salmon"],"numbers":["6-2579"]},{"key":"snail","display":"snail","variants":["snail"],"numbers":["6-2581"]},{"key":"spider","display":"spider","variants":["spider"],"numbers":["6-2582"]},{"key":"hound","display":"hound","variants":["hound"],"numbers":["6-2584"]},{"key":"beetle","display":"beetle","variants":["beetle"],"numbers":["6-2587"]},{"key":"hawk","display":"hawk","variants":["hawk"],"numbers":["6-2588"]},{"key":"crow","display":"crow","variants":["crow"],"numbers":["6-2590"]},{"key":"cub","display":"cub","variants":["cub"],"numbers":["6-2592"]},{"key":"ivory","display":"ivory","variants":["ivory"],"numbers":["6-2593"]},{"key":"antenna","display":"antenna","variants":["antenna"],"numbers":["6-2594"]},{"key":"beak","display":"beak","variants":["beak"],"numbers":["6-2595"]},{"key":"peck","display":"peck","variants":["peck"],"numbers":["6-2598"]},{"key":"flap","display":"flap","variants":["flap"],"numbers":["6-2599"]},{"key":"perch","display":"perch","variants":["perch"],"numbers":["6-2601"]},{"key":"parasite","display":"parasite","variants":["parasite"],"numbers":["6-2602"]},{"key":"vegetation","display":"vegetation","variants":["vegetation"],"numbers":["6-2603"]},{"key":"shrub","display":"shrub","variants":["shrub"],"numbers":["6-2607"]},{"key":"oak","display":"oak","variants":["oak"],"numbers":["6-2609"]},{"key":"thorn","display":"thorn","variants":["thorn"],"numbers":["6-2617"]},{"key":"bouquet","display":"bouquet","variants":["bouquet"],"numbers":["6-2619"]},{"key":"corrode","display":"corrode","variants":["corrode"],"numbers":["6-2622"]},{"key":"erode","display":"erode","variants":["erode"],"numbers":["6-2624"]},{"key":"molecule","display":"molecule","variants":["molecule"],"numbers":["6-2625"]},{"key":"binoculars","display":"binoculars","variants":["binoculars"],"numbers":["6-2634"]},{"key":"galaxy","display":"galaxy","variants":["galaxy"],"numbers":["6-2635"]},{"key":"comet","display":"comet","variants":["comet"],"numbers":["6-2636"]},{"key":"equator","display":"equator","variants":["equator"],"numbers":["6-2637"]},{"key":"petrochemical","display":"petrochemical","variants":["petrochemical"],"numbers":["6-2639"]},{"key":"spectrum","display":"spectrum","variants":["spectrum"],"numbers":["6-2640"]},{"key":"transistor","display":"transistor","variants":["transistor"],"numbers":["6-2642"]},{"key":"synonym","display":"synonym","variants":["synonym"],"numbers":["6-2656"]},{"key":"antonym","display":"antonym","variants":["antonym"],"numbers":["6-2657"]},{"key":"glossary","display":"glossary","variants":["glossary"],"numbers":["6-2658"]},{"key":"assimilate","display":"assimilate","variants":["assimilate"],"numbers":["6-2663"]},{"key":"manuscript","display":"manuscript","variants":["manuscript"],"numbers":["6-2664"]},{"key":"polytechnic","display":"polytechnic","variants":["polytechnic"],"numbers":["6-2665"]},{"key":"shorthand","display":"shorthand","variants":["shorthand"],"numbers":["6-2666"]},{"key":"dissertation","display":"dissertation","variants":["dissertation"],"numbers":["6-2667"]},{"key":"abbreviation","display":"abbreviation","variants":["abbreviation"],"numbers":["6-2668"]},{"key":"cricket","display":"cricket","variants":["cricket"],"numbers":["6-2676"]},{"key":"hockey","display":"hockey","variants":["hockey"],"numbers":["6-2677"]},{"key":"nil","display":"nil","variants":["nil"],"numbers":["6-2678"]},{"key":"chord","display":"chord","variants":["chord"],"numbers":["6-2680"]},{"key":"melody","display":"melody","variants":["melody"],"numbers":["6-2686"]},{"key":"tempo","display":"tempo","variants":["tempo"],"numbers":["6-2687"]},{"key":"witch","display":"witch","variants":["witch"],"numbers":["6-2693"]},{"key":"compile","display":"compile","variants":["compile"],"numbers":["6-2695"]},{"key":"folklore","display":"folklore","variants":["folklore"],"numbers":["6-2696"]},{"key":"verse","display":"verse","variants":["verse"],"numbers":["6-2697"]},{"key":"epic","display":"epic","variants":["epic"],"numbers":["6-2698"]},{"key":"autobiography","display":"autobiography","variants":["autobiography"],"numbers":["6-2700"]},{"key":"genre","display":"genre","variants":["genre"],"numbers":["6-2702"]},{"key":"excerpt","display":"excerpt","variants":["excerpt"],"numbers":["6-2704"]},{"key":"analogy","display":"analogy","variants":["analogy"],"numbers":["6-2707"]},{"key":"porcelain","display":"porcelain","variants":["porcelain"],"numbers":["6-2708"]},{"key":"pottery","display":"pottery","variants":["pottery"],"numbers":["6-2709"]},{"key":"ceramic","display":"ceramic","variants":["ceramic"],"numbers":["6-2710"]},{"key":"gospel","display":"gospel","variants":["gospel"],"numbers":["6-2714"]},{"key":"doctrine","display":"doctrine","variants":["doctrine"],"numbers":["6-2715"]},{"key":"pilgrim","display":"pilgrim","variants":["pilgrim"],"numbers":["6-2720"]},{"key":"protocol","display":"protocol","variants":["protocol"],"numbers":["6-2722"]},{"key":"canvas","display":"canvas","variants":["canvas"],"numbers":["6-2727"]},{"key":"embroidery","display":"embroidery","variants":["embroidery"],"numbers":["6-2728"]},{"key":"encyclopedia","display":"encyclopedia","variants":["encyclopedia"],"numbers":["6-2729"]},{"key":"airborne","display":"airborne","variants":["airborne"],"numbers":["6-2774"]},{"key":"akin","display":"akin","variants":["akin"],"numbers":["6-2775"]},{"key":"almighty","display":"almighty","variants":["almighty"],"numbers":["6-2776"]},{"key":"alternate","display":"alternate","variants":["alternate"],"numbers":["6-2777"]},{"key":"analogue","display":"analogue","variants":["analogue"],"numbers":["6-2778"]},{"key":"anonymous","display":"anonymous","variants":["anonymous"],"numbers":["6-2779"]},{"key":"assorted","display":"assorted","variants":["assorted"],"numbers":["6-2780"]},{"key":"auxiliary","display":"auxiliary","variants":["auxiliary"],"numbers":["6-2781"]},{"key":"bilateral","display":"bilateral","variants":["bilateral"],"numbers":["6-2782"]},{"key":"blunt","display":"blunt","variants":["blunt"],"numbers":["6-2783"]},{"key":"captive","display":"captive","variants":["captive"],"numbers":["6-2784"]},{"key":"composite","display":"composite","variants":["composite"],"numbers":["6-2785"]},{"key":"concurrent","display":"concurrent","variants":["concurrent"],"numbers":["6-2786"]},{"key":"cosmopolitan","display":"cosmopolitan","variants":["cosmopolitan"],"numbers":["6-2787"]},{"key":"counterfeit","display":"counterfeit","variants":["counterfeit"],"numbers":["6-2788"]},{"key":"desolate","display":"desolate","variants":["desolate"],"numbers":["6-2789"]},{"key":"diffuse","display":"diffuse","variants":["diffuse"],"numbers":["6-2790"]},{"key":"divine","display":"divine","variants":["divine"],"numbers":["6-2791"]},{"key":"dubious","display":"dubious","variants":["dubious"],"numbers":["6-2792"]},{"key":"exquisite","display":"exquisite","variants":["exquisite"],"numbers":["6-2793"]},{"key":"fabulous","display":"fabulous","variants":["fabulous"],"numbers":["6-2794"]},{"key":"feminine","display":"feminine","variants":["feminine"],"numbers":["6-2795"]},{"key":"formidable","display":"formidable","variants":["formidable"],"numbers":["6-2796"]},{"key":"futile","display":"futile","variants":["futile"],"numbers":["6-2798"]},{"key":"hysterical","display":"hysterical","variants":["hysterical"],"numbers":["6-2799"]},{"key":"imminent","display":"imminent","variants":["imminent"],"numbers":["6-2801"]},{"key":"ingenious","display":"ingenious","variants":["ingenious"],"numbers":["6-2803"]},{"key":"irrespective","display":"irrespective","variants":["irrespective"],"numbers":["6-2806"]},{"key":"luminous","display":"luminous","variants":["luminous"],"numbers":["6-2807"]},{"key":"malignant","display":"malignant","variants":["malignant"],"numbers":["6-2808"]},{"key":"masculine","display":"masculine","variants":["masculine"],"numbers":["6-2809"]},{"key":"maternal","display":"maternal","variants":["maternal"],"numbers":["6-2810"]},{"key":"multilateral","display":"multilateral","variants":["multilateral"],"numbers":["6-2811"]},{"key":"noteworthy","display":"noteworthy","variants":["noteworthy"],"numbers":["6-2812"]},{"key":"obscene","display":"obscene","variants":["obscene"],"numbers":["6-2813"]},{"key":"opaque","display":"opaque","variants":["opaque"],"numbers":["6-2814"]},{"key":"optic","display":"optic","variants":["optic"],"numbers":["6-2815"]},{"key":"overt","display":"overt","variants":["overt"],"numbers":["6-2817"]},{"key":"partisan","display":"partisan","variants":["partisan"],"numbers":["6-2818"]},{"key":"pathetic","display":"pathetic","variants":["pathetic"],"numbers":["6-2819"]},{"key":"plausible","display":"plausible","variants":["plausible"],"numbers":["6-2820"]},{"key":"reciprocal","display":"reciprocal","variants":["reciprocal"],"numbers":["6-2823"]},{"key":"reminiscent","display":"reminiscent","variants":["reminiscent"],"numbers":["6-2824"]},{"key":"savage","display":"savage","variants":["savage"],"numbers":["6-2825"]},{"key":"secular","display":"secular","variants":["secular"],"numbers":["6-2826"]},{"key":"sober","display":"sober","variants":["sober"],"numbers":["6-2828"]},{"key":"solitary","display":"solitary","variants":["solitary"],"numbers":["6-2829"]},{"key":"stark","display":"stark","variants":["stark"],"numbers":["6-2830"]},{"key":"static","display":"static","variants":["static"],"numbers":["6-2831"]},{"key":"tertiary","display":"tertiary","variants":["tertiary"],"numbers":["6-2832"]},{"key":"tranquil","display":"tranquil","variants":["tranquil"],"numbers":["6-2833"]},{"key":"unanimous","display":"unanimous","variants":["unanimous"],"numbers":["6-2834"]},{"key":"unilateral","display":"unilateral","variants":["unilateral"],"numbers":["6-2835"]},{"key":"volatile","display":"volatile","variants":["volatile"],"numbers":["6-2836"]},{"key":"wholesale","display":"wholesale","variants":["wholesale"],"numbers":["6-2837"]},{"key":"wholesome","display":"wholesome","variants":["wholesome"],"numbers":["6-2838"]},{"key":"wretched","display":"wretched","variants":["wretched"],"numbers":["6-2839"]},{"key":"degrade","display":"degrade","variants":["degrade"],"numbers":["6-2840"]},{"key":"bleach","display":"bleach","variants":["bleach"],"numbers":["6-2845"]},{"key":"reunite","display":"reunite","variants":["reunite"],"numbers":["6-2858"]},{"key":"amplify","display":"amplify","variants":["amplify"],"numbers":["6-2862"]},{"key":"ascribe","display":"ascribe","variants":["ascribe"],"numbers":["6-2863"]},{"key":"avail","display":"avail","variants":["avail"],"numbers":["6-2864"]},{"key":"avert","display":"avert","variants":["avert"],"numbers":["6-2865"]},{"key":"besiege","display":"besiege","variants":["besiege"],"numbers":["6-2866"]},{"key":"beware","display":"beware","variants":["beware"],"numbers":["6-2867"]},{"key":"coexist","display":"coexist","variants":["coexist"],"numbers":["6-2868"]},{"key":"commemorate","display":"commemorate","variants":["commemorate"],"numbers":["6-2869"]},{"key":"crumble","display":"crumble","variants":["crumble"],"numbers":["6-2870"]},{"key":"curtail","display":"curtail","variants":["curtail"],"numbers":["6-2871"]},{"key":"deduce","display":"deduce","variants":["deduce"],"numbers":["6-2872"]},{"key":"differentiate","display":"differentiate","variants":["differentiate"],"numbers":["6-2874"]},{"key":"discern","display":"discern","variants":["discern"],"numbers":["6-2875"]},{"key":"emancipate","display":"emancipate","variants":["emancipate"],"numbers":["6-2876"]},{"key":"ensue","display":"ensue","variants":["ensue"],"numbers":["6-2877"]},{"key":"equate","display":"equate","variants":["equate"],"numbers":["6-2878"]},{"key":"escalate","display":"escalate","variants":["escalate"],"numbers":["6-2879"]},{"key":"exempt","display":"exempt","variants":["exempt"],"numbers":["6-2880"]},{"key":"fortify","display":"fortify","variants":["fortify"],"numbers":["6-2881"]},{"key":"glitter","display":"glitter","variants":["glitter"],"numbers":["6-2883"]},{"key":"herald","display":"herald","variants":["herald"],"numbers":["6-2884"]},{"key":"intrigue","display":"intrigue","variants":["intrigue"],"numbers":["6-2885"]},{"key":"predominate","display":"predominate","variants":["predominate"],"numbers":["6-2886"]},{"key":"recur","display":"recur","variants":["recur"],"numbers":["6-2887"]},{"key":"solicit","display":"solicit","variants":["solicit"],"numbers":["6-2888"]},{"key":"stipulate","display":"stipulate","variants":["stipulate"],"numbers":["6-2890"]},{"key":"streamline","display":"streamline","variants":["streamline"],"numbers":["6-2892"]},{"key":"terminate","display":"terminate","variants":["terminate"],"numbers":["6-2894"]},{"key":"unify","display":"unify","variants":["unify"],"numbers":["6-2896"]},{"key":"unveil","display":"unveil","variants":["unveil"],"numbers":["6-2897"]},{"key":"vibrate","display":"vibrate","variants":["vibrate"],"numbers":["6-2898"]},{"key":"withhold","display":"withhold","variants":["withhold"],"numbers":["6-2901"]},{"key":"affiliate","display":"affiliate","variants":["affiliate"],"numbers":["6-2904"]},{"key":"appraise","display":"appraise","variants":["appraise"],"numbers":["6-2905"]},{"key":"credential","display":"credential","variants":["credential"],"numbers":["6-2906"]},{"key":"degenerate","display":"degenerate","variants":["degenerate"],"numbers":["6-2907"]},{"key":"wield","display":"wield","variants":["wield"],"numbers":["6-2908"]},{"key":"inaugurate","display":"inaugurate","variants":["inaugurate"],"numbers":["6-2909"]},{"key":"inflict","display":"inflict","variants":["inflict"],"numbers":["6-2910"]},{"key":"overflow","display":"overflow","variants":["overflow"],"numbers":["6-2913"]},{"key":"permeate","display":"permeate","variants":["permeate"],"numbers":["6-2914"]},{"key":"layman","display":"layman","variants":["layman"],"numbers":["6-2916"]},{"key":"passerby","display":"passerby","variants":["passerby"],"numbers":["6-2918"]},{"key":"exponent","display":"exponent","variants":["exponent"],"numbers":["6-2919"]},{"key":"snob","display":"snob","variants":["snob"],"numbers":["6-2920"]},{"key":"idiot","display":"idiot","variants":["idiot"],"numbers":["6-2921"]},{"key":"inmate","display":"inmate","variants":["inmate"],"numbers":["6-2922"]},{"key":"lad","display":"lad","variants":["lad"],"numbers":["6-2923"]},{"key":"lesbian","display":"lesbian","variants":["lesbian"],"numbers":["6-2925"]},{"key":"hostage","display":"hostage","variants":["hostage"],"numbers":["6-2927"]},{"key":"casualty","display":"casualty","variants":["casualty"],"numbers":["6-2928"]},{"key":"corpse","display":"corpse","variants":["corpse"],"numbers":["6-2929"]},{"key":"intellect","display":"intellect","variants":["intellect"],"numbers":["6-2931"]},{"key":"plea","display":"plea","variants":["plea"],"numbers":["6-2945"]},{"key":"propaganda","display":"propaganda","variants":["propaganda"],"numbers":["6-2946"]},{"key":"whereabouts","display":"whereabouts","variants":["whereabouts"],"numbers":["6-2947"]},{"key":"bout","display":"bout","variants":["bout"],"numbers":["6-2953"]},{"key":"vogue","display":"vogue","variants":["vogue"],"numbers":["6-2954"]},{"key":"refreshment","display":"refreshment","variants":["refreshment"],"numbers":["6-2989"]},{"key":"vapor","display":"vapor","variants":["vapor"],"numbers":["6-2996"]},{"key":"accessory","display":"accessory","variants":["accessory"],"numbers":["6-2998"]},{"key":"aftermath","display":"aftermath","variants":["aftermath"],"numbers":["6-2999"]},{"key":"ammunition","display":"ammunition","variants":["ammunition"],"numbers":["6-3000"]},{"key":"ape","display":"ape","variants":["ape"],"numbers":["6-3001"]},{"key":"assortment","display":"assortment","variants":["assortment"],"numbers":["6-3004"]},{"key":"blunder","display":"blunder","variants":["blunder"],"numbers":["6-3005"]},{"key":"brace","display":"brace","variants":["brace"],"numbers":["6-3006"]},{"key":"brink","display":"brink","variants":["brink"],"numbers":["6-3007"]},{"key":"buffer","display":"buffer","variants":["buffer"],"numbers":["6-3008"]},{"key":"cavity","display":"cavity","variants":["cavity"],"numbers":["6-3010"]},{"key":"clearance","display":"clearance","variants":["clearance"],"numbers":["6-3011"]},{"key":"compartment","display":"compartment","variants":["compartment"],"numbers":["6-3012"]},{"key":"condolence","display":"condolence","variants":["condolence"],"numbers":["6-3013"]},{"key":"contingent","display":"contingent","variants":["contingent"],"numbers":["6-3014"]},{"key":"crunch","display":"crunch","variants":["crunch"],"numbers":["6-3015"]},{"key":"curfew","display":"curfew","variants":["curfew"],"numbers":["6-3016"]},{"key":"deadlock","display":"deadlock","variants":["deadlock"],"numbers":["6-3017"]},{"key":"debut","display":"debut","variants":["debut"],"numbers":["6-3018"]},{"key":"destiny","display":"destiny","variants":["destiny"],"numbers":["6-3019"]},{"key":"detriment","display":"detriment","variants":["detriment"],"numbers":["6-3020"]},{"key":"discord","display":"discord","variants":["discord"],"numbers":["6-3022"]},{"key":"discrepancy","display":"discrepancy","variants":["discrepancy"],"numbers":["6-3023"]},{"key":"dissent","display":"dissent","variants":["dissent"],"numbers":["6-3024"]},{"key":"ego","display":"ego","variants":["ego"],"numbers":["6-3026"]},{"key":"embargo","display":"embargo","variants":["embargo"],"numbers":["6-3027"]},{"key":"errand","display":"errand","variants":["errand"],"numbers":["6-3028"]},{"key":"facet","display":"facet","variants":["facet"],"numbers":["6-3029"]},{"key":"faction","display":"faction","variants":["faction"],"numbers":["6-3030"]},{"key":"franchise","display":"franchise","variants":["franchise"],"numbers":["6-3031"]},{"key":"fusion","display":"fusion","variants":["fusion"],"numbers":["6-3033"]},{"key":"gauge","display":"gauge","variants":["gauge"],"numbers":["6-3034"]},{"key":"grease","display":"grease","variants":["grease"],"numbers":["6-3035"]},{"key":"groove","display":"groove","variants":["groove"],"numbers":["6-3036"]},{"key":"cliche","display":"cliche","variants":["cliche"],"numbers":["6-3038"]},{"key":"wardrobe","display":"wardrobe","variants":["wardrobe"],"numbers":["6-3039"]},{"key":"havoc","display":"havoc","variants":["havoc"],"numbers":["6-3040"]},{"key":"hive","display":"hive","variants":["hive"],"numbers":["6-3041"]},{"key":"hurdle","display":"hurdle","variants":["hurdle"],"numbers":["6-3042"]},{"key":"impetus","display":"impetus","variants":["impetus"],"numbers":["6-3043"]},{"key":"inventory","display":"inventory","variants":["inventory"],"numbers":["6-3044"]},{"key":"jack","display":"jack","variants":["jack"],"numbers":["6-3045"]},{"key":"knob","display":"knob","variants":["knob"],"numbers":["6-3046"]},{"key":"limelight","display":"limelight","variants":["limelight"],"numbers":["6-3047"]},{"key":"lottery","display":"lottery","variants":["lottery"],"numbers":["6-3049"]},{"key":"maneuver","display":"maneuver","variants":["maneuver"],"numbers":["6-3050"]},{"key":"menace","display":"menace","variants":["menace"],"numbers":["6-3051"]},{"key":"monotony","display":"monotony","variants":["monotony"],"numbers":["6-3053"]},{"key":"nickname","display":"nickname","variants":["nickname"],"numbers":["6-3054"]},{"key":"oar","display":"oar","variants":["oar"],"numbers":["6-3055"]},{"key":"onset","display":"onset","variants":["onset"],"numbers":["6-3056"]},{"key":"pamphlet","display":"pamphlet","variants":["pamphlet"],"numbers":["6-3057"]},{"key":"parachute","display":"parachute","variants":["parachute"],"numbers":["6-3058"]},{"key":"paradigm","display":"paradigm","variants":["paradigm"],"numbers":["6-3059"]},{"key":"partition","display":"partition","variants":["partition"],"numbers":["6-3060"]},{"key":"petition","display":"petition","variants":["petition"],"numbers":["6-3062"]},{"key":"plight","display":"plight","variants":["plight"],"numbers":["6-3063"]},{"key":"predecessor","display":"predecessor","variants":["predecessor"],"numbers":["6-3064"]},{"key":"prerequisite","display":"prerequisite","variants":["prerequisite"],"numbers":["6-3065"]},{"key":"prop","display":"prop","variants":["prop"],"numbers":["6-3066"]},{"key":"prototype","display":"prototype","variants":["prototype"],"numbers":["6-3067"]},{"key":"ration","display":"ration","variants":["ration"],"numbers":["6-3068"]},{"key":"repertoire","display":"repertoire","variants":["repertoire"],"numbers":["6-3069"]},{"key":"repute","display":"repute","variants":["repute"],"numbers":["6-3070"]},{"key":"retrospect","display":"retrospect","variants":["retrospect"],"numbers":["6-3071"]},{"key":"rim","display":"rim","variants":["rim"],"numbers":["6-3072"]},{"key":"rust","display":"rust","variants":["rust"],"numbers":["6-3073"]},{"key":"saddle","display":"saddle","variants":["saddle"],"numbers":["6-3074"]},{"key":"salvation","display":"salvation","variants":["salvation"],"numbers":["6-3075"]},{"key":"shaft","display":"shaft","variants":["shaft"],"numbers":["6-3076"]},{"key":"slaughter","display":"slaughter","variants":["slaughter"],"numbers":["6-3077"]},{"key":"slot","display":"slot","variants":["slot"],"numbers":["6-3078"]},{"key":"spectacle","display":"spectacle","variants":["spectacle"],"numbers":["6-3079"]},{"key":"spiral","display":"spiral","variants":["spiral"],"numbers":["6-3080"]},{"key":"squad","display":"squad","variants":["squad"],"numbers":["6-3081"]},{"key":"standby","display":"standby","variants":["standby"],"numbers":["6-3082"]},{"key":"strand","display":"strand","variants":["strand"],"numbers":["6-3083"]},{"key":"superstition","display":"superstition","variants":["superstition"],"numbers":["6-3084"]},{"key":"symmetry","display":"symmetry","variants":["symmetry"],"numbers":["6-3085"]},{"key":"syndicate","display":"syndicate","variants":["syndicate"],"numbers":["6-3086"]},{"key":"synthesis","display":"synthesis","variants":["synthesis"],"numbers":["6-3087"]},{"key":"tack","display":"tack","variants":["tack"],"numbers":["6-3089"]},{"key":"tangle","display":"tangle","variants":["tangle"],"numbers":["6-3090"]},{"key":"tanker","display":"tanker","variants":["tanker"],"numbers":["6-3091"]},{"key":"tract","display":"tract","variants":["tract"],"numbers":["6-3092"]},{"key":"trench","display":"trench","variants":["trench"],"numbers":["6-3093"]},{"key":"trophy","display":"trophy","variants":["trophy"],"numbers":["6-3094"]},{"key":"turnout","display":"turnout","variants":["turnout"],"numbers":["6-3095"]},{"key":"urine","display":"urine","variants":["urine"],"numbers":["6-3096"]},{"key":"valve","display":"valve","variants":["valve"],"numbers":["6-3097"]},{"key":"vent","display":"vent","variants":["vent"],"numbers":["6-3098"]},{"key":"void","display":"void","variants":["void"],"numbers":["6-3099"]},{"key":"zigzag","display":"zigzag","variants":["zigzag"],"numbers":["6-3100"]},{"key":"abreast","display":"abreast","variants":["abreast"],"numbers":["6-3108"]},{"key":"astray","display":"astray","variants":["astray"],"numbers":["6-3109"]},{"key":"henceforth","display":"henceforth","variants":["henceforth"],"numbers":["6-3110"]},{"key":"carton","display":"carton","variants":["carton"],"numbers":["6-3570"]},{"key":"burger","display":"burger","variants":["burger"],"numbers":["6-3683"]},{"key":"takeoff","display":"takeoff","variants":["takeoff"],"numbers":["6-3775"]},{"key":"tm","display":"TM","variants":["TM"],"numbers":["6-3962"]},{"key":"blond","display":"blond","variants":["blond"],"numbers":["6-4043"]},{"key":"trillion","display":"trillion","variants":["trillion"],"numbers":["6-4097"]},{"key":"iceberg","display":"iceberg","variants":["iceberg"],"numbers":["6-4179"]},{"key":"temp","display":"temp","variants":["temp"],"numbers":["6-4192"]},{"key":"owl","display":"owl","variants":["owl"],"numbers":["6-4336"]},{"key":"buzz","display":"buzz","variants":["buzz"],"numbers":["6-4671"]},{"key":"vigor","display":"vigor","variants":["vigor"],"numbers":["6-5074"]},{"key":"nonetheless","display":"nonetheless","variants":["nonetheless"],"numbers":["6-5143"]},{"key":"app","display":"app","variants":["app"],"numbers":["6-5285"]}];
+    const STORAGE_KEY = "cipian-cet6-review:" + DATASET_VERSION;
+    const grid = document.getElementById("grid");
+    const searchInput = document.getElementById("search");
+    const clearSearch = document.getElementById("clear-search");
+    const saveState = document.getElementById("save-state");
+    const visibleCount = document.getElementById("visible-count");
+    const exportButton = document.getElementById("export");
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    const toast = document.getElementById("toast");
+    const filterButtons = [...document.querySelectorAll(".filter")];
+    const wordByKey = new Map(WORDS.map((item) => [item.key, item]));
+    let activeFilter = "all";
+    let marked = new Set(loadMarked());
+    let toastTimer;
+
+    function loadMarked() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter((key) => wordByKey.has(key));
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function applyTheme(theme, persist = false) {
+      const resolved = theme === "warm" ? "warm" : "mono";
+      document.documentElement.dataset.theme = resolved;
+      themeToggle.textContent = resolved === "mono" ? "白底" : "纸色";
+      themeToggle.setAttribute(
+        "aria-label",
+        resolved === "mono" ? "当前白底黑字，切换到暖纸色" : "当前暖纸色，切换到白底黑字"
+      );
+      themeToggle.title = themeToggle.getAttribute("aria-label");
+      themeColor.content = resolved === "mono" ? "#ffffff" : "#f4f1e8";
+      if (persist) {
+        try {
+          localStorage.setItem(THEME_KEY, resolved);
+        } catch (_) {}
+      }
+    }
+
+    function saveMarked(showFeedback = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...marked]));
+        saveState.textContent = "已保存 " + new Date().toLocaleTimeString("zh-CN", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        });
+        saveState.className = "saved";
+      } catch (_) {
+        saveState.textContent = "保存失败";
+        saveState.className = "error";
+        if (showFeedback) showToast("本机存储不可用，请勿关闭页面");
+      }
+    }
+
+    function render() {
+      const fragment = document.createDocumentFragment();
+      for (const item of WORDS) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "word";
+        button.dataset.key = item.key;
+        button.dataset.search = (item.display + " " + item.numbers.join(" ") + " " + (item.scope || "")).toLowerCase();
+        button.textContent = item.display;
+        button.title = "\u516d\u7ea7\u7f16\u53f7 " + item.numbers.join(", ");
+        if (item.scope) button.title += " · " + item.scope;
+        const isMarked = marked.has(item.key);
+        button.setAttribute("aria-pressed", String(isMarked));
+        button.setAttribute("aria-label", item.display + (isMarked ? "，已高亮" : "，未高亮"));
+        fragment.appendChild(button);
+      }
+      grid.replaceChildren(fragment);
+      updateCounts();
+      applyFilter();
+      saveMarked(false);
+    }
+
+    function updateCounts() {
+      const counts = {
+        all: WORDS.length,
+        marked: marked.size,
+        unmarked: WORDS.length - marked.size
+      };
+      for (const [name, count] of Object.entries(counts)) {
+        document.querySelector(`[data-count="${name}"]`).textContent = count;
+      }
+    }
+
+    function applyFilter() {
+      const query = searchInput.value.trim().toLowerCase();
+      clearSearch.classList.toggle("visible", Boolean(query));
+      let visible = 0;
+      for (const button of grid.children) {
+        const isMarked = marked.has(button.dataset.key);
+        const matchesFilter =
+          activeFilter === "all" ||
+          (activeFilter === "marked" && isMarked) ||
+          (activeFilter === "unmarked" && !isMarked);
+        const matchesSearch = !query || button.dataset.search.includes(query);
+        const shouldShow = matchesFilter && matchesSearch;
+        button.classList.toggle("hidden", !shouldShow);
+        if (shouldShow) visible += 1;
+      }
+      visibleCount.textContent = "当前显示 " + visible + " 个";
+    }
+
+    function toggleWord(button) {
+      const key = button.dataset.key;
+      if (!wordByKey.has(key)) return;
+      if (marked.has(key)) {
+        marked.delete(key);
+        button.setAttribute("aria-pressed", "false");
+        button.setAttribute("aria-label", wordByKey.get(key).display + "，未高亮");
+      } else {
+        marked.add(key);
+        button.setAttribute("aria-pressed", "true");
+        button.setAttribute("aria-label", wordByKey.get(key).display + "，已高亮");
+      }
+      saveMarked();
+      updateCounts();
+      applyFilter();
+      if (navigator.vibrate) navigator.vibrate(8);
+    }
+
+    function exportMarked() {
+      if (marked.size === 0) {
+        showToast("还没有高亮词");
+        return;
+      }
+      const lines = ["word\tsource_numbers\tstatus"];
+      for (const item of WORDS) {
+        if (marked.has(item.key)) {
+          lines.push(item.display + "\t" + item.numbers.join(",") + "\t" + "uncertain");
+        }
+      }
+      const blob = new Blob([lines.join("\n") + "\n"], { type: "text/tab-separated-values;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "cet6_incremental_uncertain_" + new Date().toISOString().slice(0, 10) + ".tsv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      showToast("已导出 " + marked.size + " 个高亮词");
+    }
+
+    function showToast(message) {
+      clearTimeout(toastTimer);
+      toast.textContent = message;
+      toast.classList.add("show");
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    grid.addEventListener("click", (event) => {
+      const button = event.target.closest(".word");
+      if (button) toggleWord(button);
+    });
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filterButtons.forEach((entry) => {
+          entry.setAttribute("aria-selected", String(entry === button));
+        });
+        applyFilter();
+      });
+    });
+
+    let searchFrame = 0;
+    searchInput.addEventListener("input", () => {
+      cancelAnimationFrame(searchFrame);
+      searchFrame = requestAnimationFrame(applyFilter);
+    });
+
+    clearSearch.addEventListener("click", () => {
+      searchInput.value = "";
+      searchInput.focus();
+      applyFilter();
+    });
+
+    exportButton.addEventListener("click", exportMarked);
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "warm" ? "mono" : "warm";
+      applyTheme(next, true);
+    });
+
+    window.addEventListener("pageshow", () => {
+      marked = new Set(loadMarked());
+      for (const button of grid.children) {
+        const isMarked = marked.has(button.dataset.key);
+        button.setAttribute("aria-pressed", String(isMarked));
+      }
+      updateCounts();
+      applyFilter();
+    });
+
+    applyTheme(document.documentElement.dataset.theme);
+    render();
+  </script>
+</body>
+</html>

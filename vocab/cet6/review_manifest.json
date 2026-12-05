@@ -1,0 +1,44 @@
+{
+  "version": "cet6-incremental-review-20261205-v1",
+  "scopeVersion": "vocab-scope-20261205-v3",
+  "generatedAt": "2026-12-05T14:52:05+08:00",
+  "counts": {
+    "juniorBase": 1541,
+    "cet4Unique": 5048,
+    "juniorMatched": 1431,
+    "highIncremental": 2212,
+    "cet4Only": 1985,
+    "highMissingCet4": 646,
+    "juniorMissingCet4": 110,
+    "highMissingAndJunior": 66,
+    "cet6Entries": 5301,
+    "cet6Unique": 5296,
+    "cet6Cet4Overlap": 4107,
+    "cet6HighOverlap": 2714,
+    "cet6JuniorOverlap": 1305,
+    "cet6UnionOverlap": 4204,
+    "cet6Incremental": 1092,
+    "highStageCumulative": 3753,
+    "cet4StageCumulative": 5738,
+    "cet6StageCumulative": 6830,
+    "fourLayerTotal": 6830
+  },
+  "forbiddenMainEntryTotals": [
+    2675,
+    2858
+  ],
+  "source": {
+    "url": "https://static.beingfine.cn/pdf/bbdc_CET6CHSG_uY5C.pdf",
+    "entries": 5301,
+    "uniqueWords": 5296,
+    "sha256": "6e1aaceccd394dba98d8406fac131bb0f8dddc541b381d0830f5c2b3514b0ecd",
+    "metadata": {
+      "title": "{{title}}",
+      "author": "",
+      "pages": 266,
+      "entries": 5301
+    }
+  },
+  "uniqueReviewWords": 1092,
+  "datasetSha256": "149013e5d113ceb18b43a491cb8d760b3de8222c29cb4fffd35b4bf1efa14573"
+}

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "sourceRepository": "https://github.com/arunguptan/cipian-vocab-review",
+  "sourceCommit": "85ae762a94c0eeeddd33dafa43d5497a247c1185",
+  "pages": [
+    {
+      "id": "zhongkao",
+      "title": "中考基础摸底",
+      "path": "vocab/zhongkao/index.html",
+      "manifestPath": "vocab/zhongkao/review_manifest.json",
+      "bytes": 138764,
+      "sha256": "3d60168bdb0485677e96a11fd9c02df5ee79b227ae8d52e7008019f8d4534bba",
+      "manifestBytes": 1504,
+      "manifestSha256": "4efbb8a41f3738d5dbaf63b8533da071e46be80ec1f6d6449e488806680bbf66",
+      "version": "junior-review-20261204-v1",
+      "uniqueWords": 1541
+    },
+    {
+      "id": "gaokao",
+      "title": "高考增量摸底",
+      "path": "vocab/gaokao/index.html",
+      "manifestPath": "vocab/gaokao/review_manifest.json",
+      "bytes": 192099,
+      "sha256": "f971d33ee8d17b00d3964bba0b6d833876b936d920c1114d6756e8895ae5c814",
+      "manifestBytes": 7221,
+      "manifestSha256": "828dd81e0955af7bc2cf449e275a4779a8cb077334071817aa14ca4b30d2d7cd",
+      "version": "gaokao-review-20261204-v1",
+      "uniqueWords": 2212
+    },
+    {
+      "id": "cet4",
+      "title": "四级增量摸底",
+      "path": "vocab/cet4/index.html",
+      "manifestPath": "vocab/cet4/review_manifest.json",
+      "bytes": 183766,
+      "sha256": "26b67336b6286814a9c4821a0f16692be56faddea6fa188d158faeb5f38f0e8d",
+      "manifestBytes": 1261,
+      "manifestSha256": "489e15f802a16338f5e68f22b9e4641dd47f3e59b01bfff2d898d44d601056a0",
+      "version": "cet4-incremental-review-20261204-v1",
+      "uniqueWords": 1985
+    },
+    {
+      "id": "cet6",
+      "title": "六级增量摸底",
+      "path": "vocab/cet6/index.html",
+      "manifestPath": "vocab/cet6/review_manifest.json",
+      "bytes": 110903,
+      "sha256": "5631714471d87c4cbe1cf6d639f24396adce965c63d8ddfb3085bc06809f6081",
+      "manifestBytes": 1206,
+      "manifestSha256": "2b696ae1263a4066886fe05079adeb66d7017fc655ea0ba727b584e80f6e6e46",
+      "version": "cet6-incremental-review-20261205-v1",
+      "uniqueWords": 1092
+    }
+  ]
+}

@@ -1,0 +1,444 @@
+{
+  "version": "gaokao-review-20261204-v1",
+  "generatedAt": "2026-12-05T14:51:37+08:00",
+  "sources": {
+    "highSchool": {
+      "url": "https://raw.githubusercontent.com/lilinji/English/main/2.%E9%AB%98%E8%80%83/%E9%AB%98%E8%80%83%E8%8B%B1%E8%AF%AD%E5%A4%A7%E7%BA%B2%E8%AF%8D%E6%B1%87%E8%A1%A8.xlsx",
+      "upstream": "https://github.com/lilinji/English",
+      "license": "CC BY-NC-SA 4.0",
+      "sha256": "5c29c4b367ceadd65a9aaf78e83f372c30609a6267d9b3009f1cdfff281ed942",
+      "bytes": 267515,
+      "entries": 3709
+    },
+    "juniorVocabulary": {
+      "url": "https://raw.githubusercontent.com/lilinji/English/main/2.%E4%B8%AD%E8%80%83/%E5%88%9D%E4%B8%AD%E8%8B%B1%E8%AF%AD%E5%A4%A7%E7%BA%B2%E8%AF%8D%E6%B1%87.xlsx",
+      "upstream": "https://github.com/lilinji/English",
+      "license": "CC BY-NC-SA 4.0",
+      "sha256": "51fa28d22d890429b91fd708bf74bb333301ca0dd88a7523447476f9a9a8988c",
+      "bytes": 122240,
+      "entries": 1544
+    }
+  },
+  "excludedJuniorOverlapRows": 1455,
+  "remainingHighSchoolRows": 2254,
+  "uniqueReviewWords": 2212,
+  "groupedDuplicates": [
+    {
+      "key": "ad",
+      "display": "ad / AD",
+      "variants": [
+        "ad",
+        "AD"
+      ],
+      "numbers": [
+        59,
+        61
+      ]
+    },
+    {
+      "key": "advertisement",
+      "display": "advertisement",
+      "variants": [
+        "advertisement"
+      ],
+      "numbers": [
+        60,
+        85
+      ]
+    },
+    {
+      "key": "a.m.",
+      "display": "a.m. / A.M.",
+      "variants": [
+        "a.m.",
+        "A.M."
+      ],
+      "numbers": [
+        152,
+        153
+      ]
+    },
+    {
+      "key": "being",
+      "display": "being",
+      "variants": [
+        "being"
+      ],
+      "numbers": [
+        368,
+        401
+      ]
+    },
+    {
+      "key": "bent",
+      "display": "bent",
+      "variants": [
+        "bent"
+      ],
+      "numbers": [
+        414,
+        415,
+        416
+      ]
+    },
+    {
+      "key": "broken",
+      "display": "broken",
+      "variants": [
+        "broken"
+      ],
+      "numbers": [
+        500,
+        520
+      ]
+    },
+    {
+      "key": "built",
+      "display": "built",
+      "variants": [
+        "built"
+      ],
+      "numbers": [
+        530,
+        531
+      ]
+    },
+    {
+      "key": "burned",
+      "display": "burned",
+      "variants": [
+        "burned"
+      ],
+      "numbers": [
+        539,
+        540
+      ]
+    },
+    {
+      "key": "burnt",
+      "display": "burnt",
+      "variants": [
+        "burnt"
+      ],
+      "numbers": [
+        541,
+        542
+      ]
+    },
+    {
+      "key": "cast",
+      "display": "cast",
+      "variants": [
+        "cast"
+      ],
+      "numbers": [
+        603,
+        604,
+        605
+      ]
+    },
+    {
+      "key": "caught",
+      "display": "caught",
+      "variants": [
+        "caught"
+      ],
+      "numbers": [
+        613,
+        614
+      ]
+    },
+    {
+      "key": "drunk",
+      "display": "drunk",
+      "variants": [
+        "drunk"
+      ],
+      "numbers": [
+        1088,
+        1096
+      ]
+    },
+    {
+      "key": "fancied",
+      "display": "fancied",
+      "variants": [
+        "fancied"
+      ],
+      "numbers": [
+        1261,
+        1262
+      ]
+    },
+    {
+      "key": "fought",
+      "display": "fought",
+      "variants": [
+        "fought"
+      ],
+      "numbers": [
+        1305,
+        1306
+      ]
+    },
+    {
+      "key": "found",
+      "display": "found",
+      "variants": [
+        "found"
+      ],
+      "numbers": [
+        1314,
+        1391
+      ]
+    },
+    {
+      "key": "got",
+      "display": "got",
+      "variants": [
+        "got"
+      ],
+      "numbers": [
+        1453,
+        1454
+      ]
+    },
+    {
+      "key": "hanged",
+      "display": "hanged",
+      "variants": [
+        "hanged"
+      ],
+      "numbers": [
+        1555,
+        1556
+      ]
+    },
+    {
+      "key": "meant",
+      "display": "meant",
+      "variants": [
+        "meant"
+      ],
+      "numbers": [
+        1960,
+        1961
+      ]
+    },
+    {
+      "key": "media",
+      "display": "media",
+      "variants": [
+        "media"
+      ],
+      "numbers": [
+        1968,
+        1972
+      ]
+    },
+    {
+      "key": "p.m.",
+      "display": "p.m. / P.M.",
+      "variants": [
+        "p.m.",
+        "P.M."
+      ],
+      "numbers": [
+        2399,
+        2401
+      ]
+    },
+    {
+      "key": "pm",
+      "display": "pm / PM",
+      "variants": [
+        "pm",
+        "PM"
+      ],
+      "numbers": [
+        2400,
+        2402
+      ]
+    },
+    {
+      "key": "rebuilt",
+      "display": "rebuilt",
+      "variants": [
+        "rebuilt"
+      ],
+      "numbers": [
+        2598,
+        2599
+      ]
+    },
+    {
+      "key": "rid",
+      "display": "rid",
+      "variants": [
+        "rid"
+      ],
+      "numbers": [
+        2692,
+        2693,
+        2695
+      ]
+    },
+    {
+      "key": "ridded",
+      "display": "ridded",
+      "variants": [
+        "ridded"
+      ],
+      "numbers": [
+        2694,
+        2696
+      ]
+    },
+    {
+      "key": "sought",
+      "display": "sought",
+      "variants": [
+        "sought"
+      ],
+      "numbers": [
+        2818,
+        2819
+      ]
+    },
+    {
+      "key": "sold",
+      "display": "sold",
+      "variants": [
+        "sold"
+      ],
+      "numbers": [
+        2828,
+        2829
+      ]
+    },
+    {
+      "key": "sent",
+      "display": "sent",
+      "variants": [
+        "sent"
+      ],
+      "numbers": [
+        2833,
+        2834
+      ]
+    },
+    {
+      "key": "shone",
+      "display": "shone",
+      "variants": [
+        "shone"
+      ],
+      "numbers": [
+        2882,
+        2883
+      ]
+    },
+    {
+      "key": "shot",
+      "display": "shot",
+      "variants": [
+        "shot"
+      ],
+      "numbers": [
+        2889,
+        2890,
+        2899
+      ]
+    },
+    {
+      "key": "shrunk",
+      "display": "shrunk",
+      "variants": [
+        "shrunk"
+      ],
+      "numbers": [
+        2909,
+        2910
+      ]
+    },
+    {
+      "key": "sat",
+      "display": "sat",
+      "variants": [
+        "sat"
+      ],
+      "numbers": [
+        2948,
+        2949
+      ]
+    },
+    {
+      "key": "slept",
+      "display": "slept",
+      "variants": [
+        "slept"
+      ],
+      "numbers": [
+        2966,
+        2967
+      ]
+    },
+    {
+      "key": "slid",
+      "display": "slid",
+      "variants": [
+        "slid"
+      ],
+      "numbers": [
+        2972,
+        2973
+      ]
+    },
+    {
+      "key": "spoken",
+      "display": "spoken",
+      "variants": [
+        "spoken"
+      ],
+      "numbers": [
+        3043,
+        3063
+      ]
+    },
+    {
+      "key": "split",
+      "display": "split",
+      "variants": [
+        "split"
+      ],
+      "numbers": [
+        3060,
+        3061,
+        3062
+      ]
+    },
+    {
+      "key": "tire",
+      "display": "tire",
+      "variants": [
+        "tire"
+      ],
+      "numbers": [
+        3340,
+        3437
+      ]
+    },
+    {
+      "key": "worn",
+      "display": "worn",
+      "variants": [
+        "worn"
+      ],
+      "numbers": [
+        3582,
+        3670
+      ]
+    }
+  ],
+  "datasetSha256": "d06813352041ae3b4d98c3a30d20980f5000e7b8e3bba31e12168f7d1cf2df97"
+}

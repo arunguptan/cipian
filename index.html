@@ -177,65 +177,81 @@
             <h1 id="vocabHeading">先摸底，再捡词。</h1>
             <p>先用几分钟找出真正不熟的词。每个审查页都在本机实时保存，不会改动原始词表。</p>
           </div>
-          <div class="vocab-grid">
-            <a
-              class="vocab-card"
-              href="https://arunguptan.github.io/cipian-vocab-review/"
-              target="_blank"
-              rel="noopener"
-            >
-              <span class="vocab-level vocab-level-zhongkao">中考</span>
-              <div>
-                <span class="eyebrow">ZHONGKAO · BASE SCAN</span>
-                <h2>中考基础摸底</h2>
-                <p>1541 个中考基础词，作为四层互斥累计的起点。先找出遗忘的基础词。</p>
-              </div>
-              <span class="vocab-open">开始摸底 <b aria-hidden="true">↗</b></span>
-            </a>
-            <a
-              class="vocab-card"
-              href="https://arunguptan.github.io/cipian-vocab-review/gaokao/"
-              target="_blank"
-              rel="noopener"
-            >
-              <span class="vocab-level vocab-level-gaokao">高考</span>
-              <div>
-                <span class="eyebrow">GAOKAO · INCREMENTAL</span>
-                <h2>高考增量摸底</h2>
-                <p>2212 个高中增量词，剔除了中考已有词汇。点一下标出模糊或不熟的词。</p>
-              </div>
-              <span class="vocab-open">开始摸底 <b aria-hidden="true">↗</b></span>
-            </a>
-            <a
-              class="vocab-card"
-              href="https://arunguptan.github.io/cipian-vocab-review/cet4/"
-              target="_blank"
-              rel="noopener"
-            >
-              <span class="vocab-level vocab-level-cet4">四级</span>
-              <div>
-                <span class="eyebrow">CET4 · INCREMENTAL</span>
-                <h2>四级增量摸底</h2>
-                <p>1985 个四级独有词，已排除中考命中词与高考增量词。点词实时保存。</p>
-              </div>
-              <span class="vocab-open">开始摸底 <b aria-hidden="true">↗</b></span>
-            </a>
-            <a
-              class="vocab-card"
-              href="https://arunguptan.github.io/cipian-vocab-review/cet6/"
-              target="_blank"
-              rel="noopener"
-            >
-              <span class="vocab-level vocab-level-cet6">六级</span>
-              <div>
-                <span class="eyebrow">CET6 · INCREMENTAL</span>
-                <h2>六级增量摸底</h2>
-                <p>1092 个六级增量词，六级阶段累计覆盖 6830。已按三套词表并集精确去重。</p>
-              </div>
-              <span class="vocab-open">开始摸底 <b aria-hidden="true">↗</b></span>
-            </a>
+          <div class="vocab-hub" id="vocabHub">
+            <div class="vocab-grid">
+              <a
+                class="vocab-card"
+                href="./vocab/zhongkao/index.html"
+                data-vocab-target="zhongkao"
+                aria-controls="vocabReviewPane"
+              >
+                <span class="vocab-level vocab-level-zhongkao">中考</span>
+                <div>
+                  <span class="eyebrow">ZHONGKAO · BASE SCAN</span>
+                  <h2>中考基础摸底</h2>
+                  <p>1541 个中考基础词，作为四层互斥累计的起点。先找出遗忘的基础词。</p>
+                </div>
+                <span class="vocab-open">开始摸底 <b aria-hidden="true">↗</b></span>
+              </a>
+              <a
+                class="vocab-card"
+                href="./vocab/gaokao/index.html"
+                data-vocab-target="gaokao"
+                aria-controls="vocabReviewPane"
+              >
+                <span class="vocab-level vocab-level-gaokao">高考</span>
+                <div>
+                  <span class="eyebrow">GAOKAO · INCREMENTAL</span>
+                  <h2>高考增量摸底</h2>
+                  <p>2212 个高中增量词，剔除了中考已有词汇。点一下标出模糊或不熟的词。</p>
+                </div>
+                <span class="vocab-open">开始摸底 <b aria-hidden="true">↗</b></span>
+              </a>
+              <a
+                class="vocab-card"
+                href="./vocab/cet4/index.html"
+                data-vocab-target="cet4"
+                aria-controls="vocabReviewPane"
+              >
+                <span class="vocab-level vocab-level-cet4">四级</span>
+                <div>
+                  <span class="eyebrow">CET4 · INCREMENTAL</span>
+                  <h2>四级增量摸底</h2>
+                  <p>1985 个四级独有词，已排除中考命中词与高考增量词。点词实时保存。</p>
+                </div>
+                <span class="vocab-open">开始摸底 <b aria-hidden="true">↗</b></span>
+              </a>
+              <a
+                class="vocab-card"
+                href="./vocab/cet6/index.html"
+                data-vocab-target="cet6"
+                aria-controls="vocabReviewPane"
+              >
+                <span class="vocab-level vocab-level-cet6">六级</span>
+                <div>
+                  <span class="eyebrow">CET6 · INCREMENTAL</span>
+                  <h2>六级增量摸底</h2>
+                  <p>1092 个六级增量词，六级阶段累计覆盖 6830。已按三套词表并集精确去重。</p>
+                </div>
+                <span class="vocab-open">开始摸底 <b aria-hidden="true">↗</b></span>
+              </a>
+            </div>
+            <p class="vocab-hint">四套摸底都在词篇内打开，高亮会保存在当前设备的浏览器里。</p>
           </div>
-          <p class="vocab-hint">审查页顶部的“← 词篇”会带你回到这里。</p>
+
+          <article class="vocab-review-pane" id="vocabReviewPane" hidden>
+            <div class="vocab-review-bar">
+              <a class="vocab-back" id="vocabBackButton" href="#vocab">← 全部词库</a>
+              <strong id="vocabReviewTitle">词库摸底</strong>
+              <span class="vocab-review-status">本机保存</span>
+            </div>
+            <iframe
+              class="vocab-review-frame"
+              id="vocabReviewFrame"
+              title="词库摸底"
+              loading="eager"
+            ></iframe>
+          </article>
         </section>
 
         <section class="view" data-view="notes" aria-labelledby="notesHeading" hidden>
@@ -322,13 +338,13 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4v-9.5Z" /><path d="M9.5 20v-5h5v5" /></svg>
         <span>今天</span>
       </button>
-      <button class="nav-item" data-view-target="library" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h5v15H5zM14 4.5h5v15h-5z" /><path d="M7.5 8h0M16.5 8h0M7.5 11h0M16.5 11h0" /></svg>
-        <span>文库</span>
-      </button>
       <button class="nav-item" data-view-target="vocab" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5A2.5 2.5 0 0 1 18 7v13H7.5A2.5 2.5 0 0 1 5 17.5v-13Z" /><path d="M7.5 17.5H18M8.5 8h6M8.5 11h4.5" /></svg>
         <span>词库</span>
+      </button>
+      <button class="nav-item" data-view-target="library" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h5v15H5zM14 4.5h5v15h-5z" /><path d="M7.5 8h0M16.5 8h0M7.5 11h0M16.5 11h0" /></svg>
+        <span>文库</span>
       </button>
       <button class="nav-item" data-view-target="notes" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z" /><path d="M8 9h8M8 12.5h5M8 16h7" /></svg>

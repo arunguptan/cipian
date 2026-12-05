@@ -2,7 +2,7 @@
 
 把每天背的单词，变成当天能读完的文章、长难句和复习节奏。
 
-当前生产版本：`v0.2.7`。
+当前生产版本：`v0.3.0`。
 
 ## 先跑起来
 
@@ -24,8 +24,8 @@ node tools\build-site.mjs
 node tools\serve.mjs --dir dist --port 4174
 ```
 
-`build-site.mjs` 只复制公开 PWA 和内容包，不会把工具、截图、任务状态或生成器
-源码发布到静态站。
+`build-site.mjs` 只复制公开 PWA、内容包和内置词库，不会把工具、截图、任务状态或
+生成器源码发布到静态站。
 
 ## 导入每日学习包
 
@@ -46,6 +46,25 @@ node tools\ingest-pack.mjs `
 5. 更新 `content/manifest.json` 的日期列表。
 
 需要覆盖同一日期时加 `--force`。内容包导入后，手机上点右上角同步按钮即可看到新内容；已经打开过的阅读器会进入离线缓存。
+
+## 同步内置词库
+
+`cipian-vocab-review` 仍是四套摸底页的生成源；词篇保存一份同源发布副本，
+因此从词库卡进入时不会跳出应用，也可以被 Service Worker 离线缓存。
+
+词库源更新并重新生成后，在 `词篇` 下运行：
+
+```powershell
+node tools\sync-vocab-review.mjs
+node tools\verify.mjs
+```
+
+同步脚本会：
+
+1. 复制中考、高考、四级、六级四个页面及对应 manifest 到 `vocab/`；
+2. 断言词数仍为 1541 / 2212 / 1985 / 1092；
+3. 生成 `vocab/manifest.json`，记录来源 commit、字节数和 SHA-256；
+4. 让 `verify.mjs` 校验内置副本没有漂移。
 
 ## 每日自动流水线
 
@@ -82,10 +101,12 @@ py -3.13 tools\smoke_test.py
 当前原型在 390×844 手机视口下通过：
 
 - 首页 645 词、23 篇文章、123 条长难句；
-- 今天、文库、词库、标记和设置五项主导航；
-- 词库页恰好提供四个入口：中考基础 1541、高考增量 2212、四级增量 1985、六级增量 1092，并可凭 `#vocab` 直达；
+- 底栏顺序为今天、词库、文库、标记、设置；
+- 词库页恰好提供四个应用内入口：中考基础 1541、高考增量 2212、四级增量 1985、六级增量 1092；
+- `#vocab` 打开四张卡总览，`#vocab/zhongkao|gaokao|cet4|cet6` 可直接打开对应摸底页；
+- 摸底页在词篇内嵌工作区打开，保留底部导航，不再跳到独立站点；
+- 四个内置摸底页加入 Service Worker 预缓存，断网也可打开；
 - 四层互斥累计：高考阶段 3753、四级阶段 5738、六级阶段 6830；
-- 四个词汇审查页顶部均提供“← 词篇”返回入口；
 - 文库和设置切换；
 - 阅读器 23 篇文章与统一选区面板；
 - Service Worker 注册；
@@ -154,9 +175,16 @@ node tools\release.mjs --version 0.1.1
     <date>-<count>/
       manifest.json
       reader.html
+  vocab/
+    manifest.json
+    zhongkao/
+    gaokao/
+    cet4/
+    cet6/
   tools/
     serve.mjs
     ingest-pack.mjs
+    sync-vocab-review.mjs
     pipeline.mjs
     verify.mjs
     build-site.mjs

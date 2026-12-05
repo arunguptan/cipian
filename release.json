@@ -1,28 +1,28 @@
 {
   "product": "词篇",
-  "version": "0.2.7",
+  "version": "0.3.0",
   "channel": "stable",
-  "generatedAt": "2026-12-05T06:37:36.265Z",
+  "generatedAt": "2026-12-05T07:03:43.034Z",
   "files": [
     {
       "path": "index.html",
-      "bytes": 17123,
-      "sha256": "345e9db14913f664d56abcaa3ef84a5b7dcf65046f702ba154e7cfc352ed2074"
+      "bytes": 17896,
+      "sha256": "6d38d1dd69d1d9e1e9b2e6ace0a476357a42d0bae03f5546a1e8927c153ed3f4"
     },
     {
       "path": "styles.css",
-      "bytes": 23072,
-      "sha256": "e71c954876f0773afaabfe545a58fbe51faa198a60e244866816636084711251"
+      "bytes": 24579,
+      "sha256": "2dc659abd0bfd230876e1fe3c6ef8e99b89506ffbdcc069fa7386608127283a8"
     },
     {
       "path": "app.js",
-      "bytes": 16326,
-      "sha256": "47b9418437a7b92341907edb7cacbc500836ac5389cfc2b42eef9c38c652ff8a"
+      "bytes": 18521,
+      "sha256": "4cedd0ef78fb10cee2e9f983e4d5636e865a66a9ca26ea484baabe2cc544c497"
     },
     {
       "path": "sw.js",
-      "bytes": 2946,
-      "sha256": "e098fb4901a1aa7b56883690124598ca0b151f2a7fa9db18a95d766c5617fb42"
+      "bytes": 3127,
+      "sha256": "809f2b575aae3047d3ca41b087ba3535158fca65735dcb83dcb5bf02c0699a8d"
     },
     {
       "path": "manifest.webmanifest",
@@ -32,7 +32,7 @@
     {
       "path": "version.json",
       "bytes": 73,
-      "sha256": "c784358da4c4925daa4255a67f7fe1929fed9e00bf6603bb9396e5f8e207c364"
+      "sha256": "cd61b51d02d059b58d3e33f4c105baa92bb69bcbb8fcff7cad770e9c33266593"
     },
     {
       "path": "assets/icon.svg",

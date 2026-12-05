@@ -892,6 +892,77 @@ a {
   font-size: 0.68rem;
 }
 
+.vocab-hub[hidden],
+.vocab-review-pane[hidden] {
+  display: none;
+}
+
+.vocab-review-pane {
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+body.is-reviewing-vocab .view[data-view="vocab"] .page-heading {
+  display: none;
+}
+
+.vocab-review-bar {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  background: rgba(251, 248, 241, 0.88);
+  border-bottom: 1px solid var(--line);
+}
+
+.vocab-back {
+  display: inline-flex;
+  min-height: 32px;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 0 11px;
+  color: var(--navy);
+  background: var(--navy-soft);
+  border-radius: 999px;
+  font-size: 0.67rem;
+  font-weight: 750;
+}
+
+.vocab-back:hover,
+.vocab-back:focus-visible {
+  background: #ccdee6;
+  outline: none;
+}
+
+.vocab-review-bar strong {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vocab-review-status {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 0.62rem;
+}
+
+.vocab-review-frame {
+  display: block;
+  width: 100%;
+  height: clamp(520px, calc(100dvh - 220px), 900px);
+  background: #fff;
+  border: 0;
+}
+
 .notes-layout,
 .settings-grid {
   display: grid;
@@ -1251,6 +1322,20 @@ a {
   .vocab-card {
     min-height: 205px;
     padding: 18px;
+  }
+
+  .vocab-review-bar {
+    min-height: 45px;
+    padding: 6px 8px;
+  }
+
+  .vocab-review-status {
+    display: none;
+  }
+
+  .vocab-review-frame {
+    height: calc(100dvh - 205px);
+    min-height: 500px;
   }
 
   .notes-card-main {

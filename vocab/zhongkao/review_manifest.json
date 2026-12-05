@@ -1,0 +1,67 @@
+{
+  "version": "junior-review-20261204-v1",
+  "generatedAt": "2026-12-05T14:51:34+08:00",
+  "sources": {
+    "juniorVocabulary": {
+      "url": "https://raw.githubusercontent.com/C3H3-AI/vocab-wordbank/main/sources/lilinji/%E5%88%9D%E4%B8%AD%E8%8B%B1%E8%AF%AD%E5%A4%A7%E7%BA%B2%E8%AF%8D%E6%B1%87.xlsx",
+      "upstream": "https://github.com/lilinji/English",
+      "license": "CC BY-NC-SA 4.0",
+      "sha256": "51fa28d22d890429b91fd708bf74bb333301ca0dd88a7523447476f9a9a8988c",
+      "bytes": 122240,
+      "entries": 1544,
+      "uniqueWords": 1541
+    }
+  },
+  "layerCounts": {
+    "juniorBase": 1541,
+    "highIncremental": 2212,
+    "cet4Incremental": 1985,
+    "cet6Incremental": 1092
+  },
+  "cumulativeCounts": {
+    "highStage": 3753,
+    "cet4Stage": 5738,
+    "cet6Stage": 6830
+  },
+  "fourLayerTotal": 6830,
+  "uniqueReviewWords": 1541,
+  "groupedDuplicates": [
+    {
+      "key": "may",
+      "display": "may / May",
+      "variants": [
+        "may",
+        "May"
+      ],
+      "numbers": [
+        "J790",
+        "J791"
+      ]
+    },
+    {
+      "key": "miss",
+      "display": "Miss / miss",
+      "variants": [
+        "Miss",
+        "miss"
+      ],
+      "numbers": [
+        "J817",
+        "J818"
+      ]
+    },
+    {
+      "key": "us",
+      "display": "us / US",
+      "variants": [
+        "us",
+        "US"
+      ],
+      "numbers": [
+        "J1431",
+        "J1432"
+      ]
+    }
+  ],
+  "datasetSha256": "4369aac530dc4abf88498c384b40becec6198969d89dfe32bf124c2cc8b8e394"
+}

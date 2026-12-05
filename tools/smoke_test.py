@@ -67,7 +67,7 @@ def main() -> int:
             failures.append("word chips missing")
         if "/content/2026-12-04-645/reader.html" not in state["startHref"]:
             failures.append(f"reader href={state['startHref']}")
-        if len(state["nav"]) != 5 or "词库" not in state["nav"]:
+        if state["nav"] != ["今天", "词库", "文库", "标记", "设置"]:
             failures.append(f"bottom navigation={state['nav']}")
         home_typography = page.evaluate(
             """() => {
@@ -113,6 +113,7 @@ def main() -> int:
         today_shot = SHOTS / f"{screenshot_prefix}_today.png"
         library_shot = SHOTS / f"{screenshot_prefix}_library.png"
         vocab_shot = SHOTS / f"{screenshot_prefix}_vocab.png"
+        vocab_detail_shot = SHOTS / f"{screenshot_prefix}_vocab_detail.png"
         settings_shot = SHOTS / f"{screenshot_prefix}_settings.png"
         reader_shot = SHOTS / f"{screenshot_prefix}_reader.png"
 
@@ -140,6 +141,8 @@ def main() -> int:
               cards: [...document.querySelectorAll('.vocab-card')].map(card => ({
                 title: card.querySelector('h2')?.textContent || '',
                 href: card.href,
+                target: card.getAttribute('target') || '',
+                vocabTarget: card.dataset.vocabTarget || '',
                 text: card.textContent.trim()
               }))
             })"""
@@ -147,19 +150,28 @@ def main() -> int:
         if not vocab["visible"] or vocab["hash"] != "#vocab":
             failures.append(f"vocab view={vocab}")
         expected_vocab_cards = [
-            ("中考基础摸底", "https://arunguptan.github.io/cipian-vocab-review/"),
-            ("高考增量摸底", "https://arunguptan.github.io/cipian-vocab-review/gaokao/"),
-            ("四级增量摸底", "https://arunguptan.github.io/cipian-vocab-review/cet4/"),
-            ("六级增量摸底", "https://arunguptan.github.io/cipian-vocab-review/cet6/"),
+            ("中考基础摸底", "zhongkao"),
+            ("高考增量摸底", "gaokao"),
+            ("四级增量摸底", "cet4"),
+            ("六级增量摸底", "cet6"),
         ]
         if [card["title"] for card in vocab["cards"]] != [
             title for title, _ in expected_vocab_cards
         ]:
             failures.append(f"vocab cards={vocab['cards']}")
-        if [card["href"] for card in vocab["cards"]] != [
-            href for _, href in expected_vocab_cards
-        ]:
+        if any(
+            card["target"] or card["vocabTarget"] != vocab_id
+            for card, (_, vocab_id) in zip(vocab["cards"], expected_vocab_cards)
+        ):
             failures.append(f"vocab links={vocab['cards']}")
+        expected_vocab_urls = [
+            f"{url}vocab/{vocab_id}/index.html"
+            for _, vocab_id in expected_vocab_cards
+        ]
+        if [card["href"] for card in vocab["cards"]] != expected_vocab_urls:
+            failures.append(
+                f"vocab hrefs={[card['href'] for card in vocab['cards']]}"
+            )
         if (
             len(vocab["cards"]) != 4
             or "1541" not in vocab["cards"][0]["text"]
@@ -173,6 +185,79 @@ def main() -> int:
         ):
             failures.append("stale vocabulary review entry remains")
         page.screenshot(path=str(vocab_shot), full_page=False)
+
+        page.locator('.vocab-card[data-vocab-target="zhongkao"]').click()
+        page.wait_for_function(
+            "() => location.hash === '#vocab/zhongkao'",
+            timeout=5000,
+        )
+        frame = page.frame_locator("#vocabReviewFrame")
+        frame.locator(".word").first.wait_for(timeout=10000)
+        vocab_detail = page.evaluate(
+            """() => {
+              const frame = document.querySelector('#vocabReviewFrame');
+              return {
+                hash: location.hash,
+                hubHidden: document.querySelector('#vocabHub')?.hidden,
+                paneVisible: !document.querySelector('#vocabReviewPane')?.hidden,
+                title: document.querySelector('#vocabReviewTitle')?.textContent || '',
+                framePath: new URL(frame.src).pathname,
+                frameEmbed: new URL(frame.src).searchParams.get('embed'),
+                frameWidth: frame.getBoundingClientRect().width,
+                mainWidth: document.querySelector('main').getBoundingClientRect().width,
+                activeNav: document.querySelector('.nav-item.is-active span')?.textContent || '',
+                navVisible: getComputedStyle(document.querySelector('.bottom-nav')).display !== 'none',
+                overflow: document.documentElement.scrollWidth - window.innerWidth
+              };
+            }"""
+        )
+        frame_state = frame.locator("html").evaluate(
+            "(node) => ({ embedded: node.classList.contains('is-embedded'), "
+            "backDisplay: getComputedStyle(node.querySelector('.back-home')).display, "
+            "words: node.querySelectorAll('.word').length })"
+        )
+        if (
+            vocab_detail["hash"] != "#vocab/zhongkao"
+            or not vocab_detail["hubHidden"]
+            or not vocab_detail["paneVisible"]
+            or vocab_detail["title"] != "中考基础摸底"
+            or not vocab_detail["framePath"].endswith(
+                "/vocab/zhongkao/index.html"
+            )
+            or vocab_detail["frameEmbed"] != "1"
+            or vocab_detail["activeNav"] != "词库"
+            or not vocab_detail["navVisible"]
+            or vocab_detail["overflow"] > 1
+        ):
+            failures.append(f"vocab detail={vocab_detail}")
+        if vocab_detail["frameWidth"] > vocab_detail["mainWidth"] + 1:
+            failures.append(f"vocab frame overflow={vocab_detail}")
+        if (
+            not frame_state["embedded"]
+            or frame_state["backDisplay"] != "none"
+            or frame_state["words"] != 1541
+        ):
+            failures.append(f"vocab embedded page={frame_state}")
+        page.screenshot(path=str(vocab_detail_shot), full_page=False)
+
+        page.locator("#vocabBackButton").click()
+        page.wait_for_function(
+            "() => location.hash === '#vocab'",
+            timeout=5000,
+        )
+        vocab_back = page.evaluate(
+            """() => ({
+              hubVisible: !document.querySelector('#vocabHub')?.hidden,
+              paneHidden: document.querySelector('#vocabReviewPane')?.hidden,
+              activeNav: document.querySelector('.nav-item.is-active span')?.textContent || ''
+            })"""
+        )
+        if (
+            not vocab_back["hubVisible"]
+            or not vocab_back["paneHidden"]
+            or vocab_back["activeNav"] != "词库"
+        ):
+            failures.append(f"vocab back={vocab_back}")
 
         page.locator('.nav-item[data-view-target="settings"]').click()
         page.wait_for_timeout(120)
@@ -208,13 +293,19 @@ def main() -> int:
               if (!('serviceWorker' in navigator)) return { supported: false };
               const registration = await navigator.serviceWorker.ready;
               const readerUrl = document.querySelector('#startReading')?.href || '';
+              const vocabUrl = new URL(
+                './vocab/cet6/index.html?embed=1',
+                location.href
+              ).href;
               const cacheNames = await caches.keys();
               let cachedReader = false;
               let cachedManifest = false;
+              let cachedVocabPage = false;
               for (const name of cacheNames) {
                 const cache = await caches.open(name);
                 if (await cache.match(readerUrl)) cachedReader = true;
                 if (await cache.match('./content/manifest.json')) cachedManifest = true;
+                if (await cache.match(vocabUrl)) cachedVocabPage = true;
               }
               return {
                 supported: true,
@@ -222,14 +313,45 @@ def main() -> int:
                 active: Boolean(registration?.active),
                 controller: Boolean(navigator.serviceWorker.controller),
                 cachedReader,
-                cachedManifest
+                cachedManifest,
+                cachedVocabPage
               };
             }"""
         )
         if not sw["supported"] or not sw["registered"]:
             failures.append(f"service worker={sw}")
-        if not sw["active"] or not sw["cachedReader"] or not sw["cachedManifest"]:
+        if (
+            not sw["active"]
+            or not sw["cachedReader"]
+            or not sw["cachedManifest"]
+            or not sw["cachedVocabPage"]
+        ):
             failures.append(f"service worker precache={sw}")
+
+        page.context.set_offline(True)
+        page.goto(f"{url}#vocab/cet6", wait_until="domcontentloaded")
+        offline_vocab_frame = page.frame_locator("#vocabReviewFrame")
+        offline_vocab_frame.locator(".word").first.wait_for(timeout=10000)
+        offline_vocab = page.evaluate(
+            """() => ({
+              hash: location.hash,
+              title: document.querySelector('#vocabReviewTitle')?.textContent || '',
+              paneVisible: !document.querySelector('#vocabReviewPane')?.hidden,
+              activeNav: document.querySelector('.nav-item.is-active span')?.textContent || ''
+            })"""
+        )
+        offline_vocab_words = offline_vocab_frame.locator(".word").count()
+        page.context.set_offline(False)
+        if (
+            offline_vocab["hash"] != "#vocab/cet6"
+            or offline_vocab["title"] != "六级增量摸底"
+            or not offline_vocab["paneVisible"]
+            or offline_vocab["activeNav"] != "词库"
+            or offline_vocab_words != 1092
+        ):
+            failures.append(
+                f"offline vocab={offline_vocab} words={offline_vocab_words}"
+            )
 
         page.context.set_offline(True)
         page.goto(state["startHref"], wait_until="domcontentloaded")
@@ -325,18 +447,26 @@ def main() -> int:
             failures.append(f"offline state={offline}")
         page.context.set_offline(False)
 
-        page.goto(f"{url}#vocab", wait_until="networkidle")
+        page.goto(f"{url}#vocab/cet6", wait_until="networkidle")
+        cet6_frame = page.frame_locator("#vocabReviewFrame")
+        cet6_frame.locator(".word").first.wait_for(timeout=10000)
         direct_vocab = page.evaluate(
             """() => ({
               hash: location.hash,
               visible: !document.querySelector('[data-view="vocab"]').hidden,
-              cards: document.querySelectorAll('.vocab-card').length
+              cards: document.querySelectorAll('.vocab-card').length,
+              title: document.querySelector('#vocabReviewTitle')?.textContent || '',
+              framePath: new URL(document.querySelector('#vocabReviewFrame').src).pathname
             })"""
         )
         if (
-            direct_vocab["hash"] != "#vocab"
+            direct_vocab["hash"] != "#vocab/cet6"
             or not direct_vocab["visible"]
             or direct_vocab["cards"] != 4
+            or direct_vocab["title"] != "六级增量摸底"
+            or not direct_vocab["framePath"].endswith(
+                "/vocab/cet6/index.html"
+            )
         ):
             failures.append(f"direct vocab hash={direct_vocab}")
 
@@ -351,6 +481,9 @@ def main() -> int:
         "homeTypography": home_typography,
         "library": library,
         "vocab": vocab,
+        "vocabDetail": vocab_detail,
+        "vocabEmbeddedPage": frame_state,
+        "vocabBack": vocab_back,
         "settings": settings,
         "reader": reader,
         "serviceWorker": sw,
@@ -358,12 +491,17 @@ def main() -> int:
         "updateCheck": update_check,
         "homeNavigation": home_navigation,
         "freshOfflineReader": fresh_offline_reader,
+        "offlineVocab": {
+            **offline_vocab,
+            "words": offline_vocab_words,
+        },
         "directVocab": direct_vocab,
         "offline": offline,
         "screenshots": [
             str(today_shot),
             str(library_shot),
             str(vocab_shot),
+            str(vocab_detail_shot),
             str(settings_shot),
             str(reader_shot),
         ],

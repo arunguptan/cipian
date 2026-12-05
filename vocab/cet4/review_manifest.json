@@ -1,0 +1,44 @@
+{
+  "version": "cet4-incremental-review-20261204-v1",
+  "scopeVersion": "vocab-scope-20261205-v3",
+  "generatedAt": "2026-12-05T14:52:04+08:00",
+  "counts": {
+    "juniorBase": 1541,
+    "cet4Unique": 5048,
+    "juniorMatched": 1431,
+    "highIncremental": 2212,
+    "cet4Only": 1985,
+    "highMissingCet4": 646,
+    "juniorMissingCet4": 110,
+    "highMissingAndJunior": 66,
+    "cet6Entries": 5301,
+    "cet6Unique": 5296,
+    "cet6Cet4Overlap": 4107,
+    "cet6HighOverlap": 2714,
+    "cet6JuniorOverlap": 1305,
+    "cet6UnionOverlap": 4204,
+    "cet6Incremental": 1092,
+    "highStageCumulative": 3753,
+    "cet4StageCumulative": 5738,
+    "cet6StageCumulative": 6830,
+    "fourLayerTotal": 6830
+  },
+  "forbiddenMainEntryTotals": [
+    2675,
+    2858
+  ],
+  "source": {
+    "url": "https://static.beingfine.cn/pdf/bbdc_118518321_20261204170825.pdf",
+    "entries": 5050,
+    "uniqueWords": 5048,
+    "sha256": "122441523ecfd05868eeff62f299c91d44c19784451f148de2168d6c82c8531b",
+    "metadata": {
+      "title": "2026四级词汇闪过",
+      "author": "不背单词App https://bbdc.cn",
+      "pages": 253,
+      "entries": 5050
+    }
+  },
+  "uniqueReviewWords": 1985,
+  "datasetSha256": "7b0712a3902bb22299fa0b97e223786097d2c735277ba1f1d80d59605a3f4bfc"
+}

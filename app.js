@@ -1,16 +1,23 @@
-const APP_VERSION = "0.2.7";
+const APP_VERSION = "0.3.0";
 const CONTENT_SOURCE_KEY = "cipian:content-source";
 const PROGRESS_KEY = "cipian:progress";
 const LAST_PACK_KEY = "cipian:last-pack";
 const LAST_SYNC_KEY = "cipian:last-sync";
 const MARK_STORAGE_PREFIX = "vocab-reader:";
-const VIEW_NAMES = ["today", "library", "vocab", "notes", "settings"];
+const VIEW_NAMES = ["today", "vocab", "library", "notes", "settings"];
+const VOCAB_REVIEWS = {
+  zhongkao: { title: "中考基础摸底", path: "./vocab/zhongkao/index.html" },
+  gaokao: { title: "高考增量摸底", path: "./vocab/gaokao/index.html" },
+  cet4: { title: "四级增量摸底", path: "./vocab/cet4/index.html" },
+  cet6: { title: "六级增量摸底", path: "./vocab/cet6/index.html" },
+};
 
 const state = {
   manifest: null,
   packs: [],
   contentSource: "./content",
   currentView: "today",
+  vocabPage: null,
   installPrompt: null,
   toastTimer: null,
   marks: 0,
@@ -130,14 +137,47 @@ function setConnectionUi() {
     : "当前离线，已缓存内容仍可阅读。";
 }
 
-function viewFromHash() {
-  const view = location.hash.replace(/^#\/?/, "").split("?")[0];
-  return VIEW_NAMES.includes(view) ? view : "today";
+function routeFromHash() {
+  const [viewName, pageName = ""] = location.hash
+    .replace(/^#\/?/, "")
+    .split("?")[0]
+    .split("/");
+  const view = VIEW_NAMES.includes(viewName) ? viewName : "today";
+  const vocabPage =
+    view === "vocab" && Object.hasOwn(VOCAB_REVIEWS, pageName) ? pageName : null;
+  return { view, vocabPage };
 }
 
-function setView(view, { syncHash = true } = {}) {
+function renderVocabReview(pageName) {
+  const review = VOCAB_REVIEWS[pageName] || null;
+  const hub = $("#vocabHub");
+  const pane = $("#vocabReviewPane");
+  if (!hub || !pane) return;
+
+  hub.hidden = Boolean(review);
+  pane.hidden = !review;
+  document.body.classList.toggle("is-reviewing-vocab", Boolean(review));
+  if (!review) return;
+
+  const frame = $("#vocabReviewFrame");
+  $("#vocabReviewTitle").textContent = review.title;
+  const reviewUrl = new URL(review.path, document.baseURI);
+  reviewUrl.searchParams.set("embed", "1");
+  if (frame.dataset.page !== pageName || frame.src !== reviewUrl.href) {
+    frame.dataset.page = pageName;
+    frame.src = reviewUrl.href;
+  }
+  frame.title = `${review.title} · 词篇内嵌版本`;
+}
+
+function setView(view, { syncHash = true, vocabPage = null } = {}) {
   const target = VIEW_NAMES.includes(view) ? view : "today";
+  const activeVocabPage =
+    target === "vocab" && Object.hasOwn(VOCAB_REVIEWS, vocabPage)
+      ? vocabPage
+      : null;
   state.currentView = target;
+  state.vocabPage = activeVocabPage;
   $$(".view").forEach((node) => {
     node.hidden = node.dataset.view !== target;
   });
@@ -147,10 +187,15 @@ function setView(view, { syncHash = true } = {}) {
     if (active) node.setAttribute("aria-current", "page");
     else node.removeAttribute("aria-current");
   });
+  if (target === "vocab") renderVocabReview(activeVocabPage);
   if (target === "library") renderAllPacks();
   if (target === "notes") renderNotes();
-  if (syncHash && location.hash !== `#${target}`) {
-    history.replaceState(null, "", `#${target}`);
+  const nextHash =
+    target === "vocab" && activeVocabPage
+      ? `#vocab/${activeVocabPage}`
+      : `#${target}`;
+  if (syncHash && location.hash !== nextHash) {
+    history.replaceState(null, "", nextHash);
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -362,7 +407,23 @@ function initNavigation() {
   $$("[data-view-target]").forEach((button) => {
     button.addEventListener("click", () => setView(button.dataset.viewTarget));
   });
-  window.addEventListener("hashchange", () => setView(viewFromHash(), { syncHash: false }));
+  $$("[data-vocab-target]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      event.preventDefault();
+      setView("vocab", { vocabPage: link.dataset.vocabTarget });
+    });
+  });
+  $("#vocabBackButton").addEventListener("click", (event) => {
+    event.preventDefault();
+    setView("vocab");
+  });
+  window.addEventListener("hashchange", () => {
+    const route = routeFromHash();
+    setView(route.view, { syncHash: false, vocabPage: route.vocabPage });
+  });
 }
 
 function initSettings() {
@@ -436,7 +497,8 @@ async function initServiceWorker() {
 }
 
 async function init() {
-  setView(viewFromHash(), { syncHash: false });
+  const route = routeFromHash();
+  setView(route.view, { syncHash: false, vocabPage: route.vocabPage });
   initNavigation();
   initSettings();
   initInstallPrompt();

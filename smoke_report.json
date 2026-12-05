@@ -20,12 +20,12 @@
       "affiliate待读",
       "textbook待读"
     ],
-    "startHref": "http://127.0.0.1:4174/content/2026-12-04-645/reader.html",
+    "startHref": "http://127.0.0.1:4173/content/2026-12-04-645/reader.html",
     "manifestCount": null,
     "nav": [
       "今天",
-      "文库",
       "词库",
+      "文库",
       "标记",
       "设置"
     ]
@@ -46,37 +46,68 @@
     "cards": [
       {
         "title": "中考基础摸底",
-        "href": "https://arunguptan.github.io/cipian-vocab-review/",
-        "text": "中考\n              \n                ZHONGKAO · BASE SCAN\n                中考基础摸底\n                1541 个中考基础词，作为四层互斥累计的起点。先找出遗忘的基础词。\n              \n              开始摸底 ↗"
+        "href": "http://127.0.0.1:4173/vocab/zhongkao/index.html",
+        "target": "",
+        "vocabTarget": "zhongkao",
+        "text": "中考\n                \n                  ZHONGKAO · BASE SCAN\n                  中考基础摸底\n                  1541 个中考基础词，作为四层互斥累计的起点。先找出遗忘的基础词。\n                \n                开始摸底 ↗"
       },
       {
         "title": "高考增量摸底",
-        "href": "https://arunguptan.github.io/cipian-vocab-review/gaokao/",
-        "text": "高考\n              \n                GAOKAO · INCREMENTAL\n                高考增量摸底\n                2212 个高中增量词，剔除了中考已有词汇。点一下标出模糊或不熟的词。\n              \n              开始摸底 ↗"
+        "href": "http://127.0.0.1:4173/vocab/gaokao/index.html",
+        "target": "",
+        "vocabTarget": "gaokao",
+        "text": "高考\n                \n                  GAOKAO · INCREMENTAL\n                  高考增量摸底\n                  2212 个高中增量词，剔除了中考已有词汇。点一下标出模糊或不熟的词。\n                \n                开始摸底 ↗"
       },
       {
         "title": "四级增量摸底",
-        "href": "https://arunguptan.github.io/cipian-vocab-review/cet4/",
-        "text": "四级\n              \n                CET4 · INCREMENTAL\n                四级增量摸底\n                1985 个四级独有词，已排除中考命中词与高考增量词。点词实时保存。\n              \n              开始摸底 ↗"
+        "href": "http://127.0.0.1:4173/vocab/cet4/index.html",
+        "target": "",
+        "vocabTarget": "cet4",
+        "text": "四级\n                \n                  CET4 · INCREMENTAL\n                  四级增量摸底\n                  1985 个四级独有词，已排除中考命中词与高考增量词。点词实时保存。\n                \n                开始摸底 ↗"
       },
       {
         "title": "六级增量摸底",
-        "href": "https://arunguptan.github.io/cipian-vocab-review/cet6/",
-        "text": "六级\n              \n                CET6 · INCREMENTAL\n                六级增量摸底\n                1092 个六级增量词，六级阶段累计覆盖 6830。已按三套词表并集精确去重。\n              \n              开始摸底 ↗"
+        "href": "http://127.0.0.1:4173/vocab/cet6/index.html",
+        "target": "",
+        "vocabTarget": "cet6",
+        "text": "六级\n                \n                  CET6 · INCREMENTAL\n                  六级增量摸底\n                  1092 个六级增量词，六级阶段累计覆盖 6830。已按三套词表并集精确去重。\n                \n                开始摸底 ↗"
       }
     ]
+  },
+  "vocabDetail": {
+    "hash": "#vocab/zhongkao",
+    "hubHidden": true,
+    "paneVisible": true,
+    "title": "中考基础摸底",
+    "framePath": "/vocab/zhongkao/index.html",
+    "frameEmbed": "1",
+    "frameWidth": 360,
+    "mainWidth": 362,
+    "activeNav": "词库",
+    "navVisible": true,
+    "overflow": 0
+  },
+  "vocabEmbeddedPage": {
+    "embedded": true,
+    "backDisplay": "none",
+    "words": 1541
+  },
+  "vocabBack": {
+    "hubVisible": true,
+    "paneHidden": true,
+    "activeNav": "词库"
   },
   "settings": {
     "visible": true,
     "source": "当前：./content",
-    "version": "当前 v0.2.7 · 2026-12-05"
+    "version": "当前 v0.3.0 · 2026-12-05"
   },
   "reader": {
     "title": "Daily Reading · _vocab_20261129_645_v3",
     "hasSentence": true,
     "hasSelectionPanel": true,
     "hasHomeLink": true,
-    "homeHref": "http://127.0.0.1:4174/",
+    "homeHref": "http://127.0.0.1:4173/",
     "articleCount": 23,
     "heroTitleSize": 30.42,
     "articleTitleSize": 21.84,
@@ -89,7 +120,8 @@
     "active": true,
     "controller": true,
     "cachedReader": true,
-    "cachedManifest": true
+    "cachedManifest": true,
+    "cachedVocabPage": true
   },
   "pwaManifest": {
     "name": "词篇",
@@ -115,11 +147,11 @@
     ]
   },
   "updateCheck": {
-    "hint": "当前 v0.2.7 · 2026-12-05 · 10 项哈希通过",
+    "hint": "当前 v0.3.0 · 2026-12-05 · 10 项哈希通过",
     "toast": "已经是最新版本 · 10 项哈希通过"
   },
   "homeNavigation": {
-    "url": "http://127.0.0.1:4174/",
+    "url": "http://127.0.0.1:4173/",
     "title": "Who Should Pay for Public Memory?"
   },
   "freshOfflineReader": {
@@ -129,10 +161,19 @@
     "hasHomeLink": true,
     "articleCount": 23
   },
+  "offlineVocab": {
+    "hash": "#vocab/cet6",
+    "title": "六级增量摸底",
+    "paneVisible": true,
+    "activeNav": "词库",
+    "words": 1092
+  },
   "directVocab": {
-    "hash": "#vocab",
+    "hash": "#vocab/cet6",
     "visible": true,
-    "cards": 4
+    "cards": 4,
+    "title": "六级增量摸底",
+    "framePath": "/vocab/cet6/index.html"
   },
   "offline": {
     "online": false,
@@ -140,10 +181,11 @@
     "connection": "离线阅读"
   },
   "screenshots": [
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v027_today.png",
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v027_library.png",
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v027_vocab.png",
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v027_settings.png",
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v027_reader.png"
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v030_today.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v030_library.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v030_vocab.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v030_vocab_detail.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v030_settings.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v030_reader.png"
   ]
 }
