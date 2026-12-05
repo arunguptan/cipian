@@ -149,6 +149,9 @@ async function main() {
   let vocabChecked = 0;
   let vocabCatalogWords = 0;
   let personalSeedWords = 0;
+  let wordDetailWords = 0;
+  let wordDetailDefinitions = 0;
+  let wordDetailCollocations = 0;
   try {
     const vocabManifest = await readJson(path.join(ROOT, "vocab", "manifest.json"));
     if (!/^[0-9a-f]{40}$/i.test(String(vocabManifest.sourceCommit || ""))) {
@@ -315,6 +318,58 @@ async function main() {
         failures.push(`personal seed: ${seedKeys.size}/855 unique keys`);
       }
     }
+
+    const detailsPath = path.join(ROOT, "personal", "word-details.json");
+    const detailsBytes = await fs.readFile(detailsPath);
+    const details = JSON.parse(detailsBytes.toString("utf8"));
+    if (
+      details.schema !== 1 ||
+      details.wordCount !== 6830 ||
+      !details.words ||
+      typeof details.words !== "object" ||
+      Array.isArray(details.words)
+    ) {
+      failures.push("word details: metadata or words object mismatch");
+    } else {
+      const detailKeys = Object.keys(details.words);
+      wordDetailWords = detailKeys.length;
+      if (wordDetailWords !== 6830) {
+        failures.push(`word details: ${wordDetailWords}/6830 words`);
+      }
+      const catalogKeys = new Set((catalog.words || []).map((word) => word.key));
+      for (const key of catalogKeys) {
+        if (!details.words[key]) {
+          failures.push(`word details: missing catalog key ${key}`);
+          break;
+        }
+      }
+      for (const [key, detail] of Object.entries(details.words)) {
+        if (!detail || !String(detail.meaning || "").trim()) {
+          failures.push(`word details: ${key} has no meaning`);
+          break;
+        }
+        if (
+          !Array.isArray(detail.collocations) ||
+          detail.collocations.length > 4 ||
+          detail.collocations.some(
+            (item) =>
+              !item ||
+              typeof item.phrase !== "string" ||
+              !item.phrase.trim()
+          )
+        ) {
+          failures.push(`word details: ${key} has invalid collocations`);
+          break;
+        }
+        wordDetailDefinitions += 1;
+        wordDetailCollocations += detail.collocations.length;
+      }
+      if (wordDetailDefinitions !== 6830) {
+        failures.push(
+          `word details: ${wordDetailDefinitions}/6830 definitions`
+        );
+      }
+    }
   } catch (error) {
     failures.push(`vocab: ${error?.message || error}`);
   }
@@ -327,6 +382,9 @@ async function main() {
     vocabPages: vocabChecked,
     vocabCatalogWords,
     personalSeedWords,
+    wordDetailWords,
+    wordDetailDefinitions,
+    wordDetailCollocations,
     failures,
   };
   console.log(JSON.stringify(report, null, 2));

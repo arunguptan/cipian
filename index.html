@@ -291,7 +291,7 @@
                   </label>
                   <div class="wordbook-export-actions">
                     <button class="wordbook-export" id="exportWordbookCsv" type="button">导出 CSV</button>
-                    <button class="wordbook-export wordbook-export-quiet" id="exportWordbookTxt" type="button">TXT</button>
+                    <button class="wordbook-export wordbook-export-quiet" id="exportWordbookTxt" type="button">空格 TXT</button>
                   </div>
                 </div>
                 <div class="wordbook-list" id="wordbookList"></div>
@@ -307,6 +307,20 @@
                   <h2 id="wordDetailWord">word</h2>
                   <p id="wordDetailCategory">来源摸底</p>
                 </header>
+                <section class="word-detail-definition" aria-labelledby="wordDetailMeaningLabel">
+                  <div class="word-detail-section-head">
+                    <span id="wordDetailMeaningLabel">释义</span>
+                    <small id="wordDetailPhonetic"></small>
+                  </div>
+                  <p id="wordDetailMeaning">正在加载释义…</p>
+                  <small class="word-detail-note" id="wordDetailDataNote">词条数据加载中</small>
+                </section>
+                <section class="word-detail-collocation-section" aria-labelledby="wordDetailCollocationsLabel">
+                  <div class="word-detail-section-head">
+                    <span id="wordDetailCollocationsLabel">搭配 / 词组</span>
+                  </div>
+                  <ul class="word-detail-collocations" id="wordDetailCollocations"></ul>
+                </section>
                 <dl class="word-detail-grid">
                   <div>
                     <dt>来源分类</dt>

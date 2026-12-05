@@ -446,14 +446,17 @@ def main() -> int:
             page.locator("#exportWordbookTxt").click()
         txt_download = txt_download_info.value
         txt_path = Path(txt_download.path())
-        txt_words = txt_path.read_text(encoding="utf-8").splitlines()
+        txt_text = txt_path.read_text(encoding="utf-8")
+        txt_words = txt_text.rstrip("\r\n").split(" ")
         if (
             not txt_download.suggested_filename.startswith("cipian-wordbook-")
             or not txt_download.suggested_filename.endswith(".txt")
+            or txt_text.rstrip("\r\n") != " ".join(txt_words)
+            or len(txt_words) != len(set(txt_words))
             or sorted(txt_words) != sorted(marked_words)
         ):
             failures.append(
-                f"wordbook txt={txt_download.suggested_filename} words={txt_words}"
+                f"wordbook txt={txt_download.suggested_filename} text={txt_text!r}"
             )
         exports = {
             "csv": {
@@ -475,10 +478,17 @@ def main() -> int:
             "() => location.hash.startsWith('#vocab/wordbook/zhongkao/')",
             timeout=5000,
         )
+        page.wait_for_function(
+            "() => !document.querySelector('#wordDetailMeaning')?.textContent.includes('正在加载')",
+            timeout=5000,
+        )
         word_detail = page.evaluate(
             """() => ({
               hash: location.hash,
               word: document.querySelector('#wordDetailWord')?.textContent || '',
+              meaning: document.querySelector('#wordDetailMeaning')?.textContent?.trim() || '',
+              collocations: [...document.querySelectorAll('.word-detail-collocation strong')]
+                .map(node => node.textContent.trim()),
               category: document.querySelector('#wordDetailCategoryValue')?.textContent || '',
               level: document.querySelector('#wordDetailLevel')?.textContent || '',
               numbers: document.querySelector('#wordDetailNumbers')?.textContent || '',
@@ -491,6 +501,9 @@ def main() -> int:
         )
         if (
             word_detail["word"] != detail_word
+            or not word_detail["meaning"]
+            or word_detail["meaning"] == "释义暂缺"
+            or not word_detail["collocations"]
             or word_detail["category"] != "中考基础摸底"
             or word_detail["level"] != "中考"
             or not word_detail["numbers"]
@@ -502,6 +515,31 @@ def main() -> int:
         ):
             failures.append(f"word detail={word_detail}")
         page.screenshot(path=str(word_detail_shot), full_page=False)
+
+        page.evaluate("() => { location.hash = '#vocab/wordbook/gaokao/abrupt'; }")
+        page.wait_for_function(
+            "() => location.hash === '#vocab/wordbook/gaokao/abrupt'",
+            timeout=5000,
+        )
+        page.wait_for_function(
+            "() => !document.querySelector('#wordDetailMeaning')?.textContent.includes('正在加载')",
+            timeout=5000,
+        )
+        seeded_detail = page.evaluate(
+            """() => ({
+              word: document.querySelector('#wordDetailWord')?.textContent || '',
+              meaning: document.querySelector('#wordDetailMeaning')?.textContent?.trim() || '',
+              collocations: [...document.querySelectorAll('.word-detail-collocation strong')]
+                .map(node => node.textContent.trim())
+            })"""
+        )
+        if (
+            seeded_detail["word"] != "abrupt"
+            or "突然" not in seeded_detail["meaning"]
+            or "abrupt change" not in seeded_detail["collocations"]
+        ):
+            failures.append(f"seeded word detail={seeded_detail}")
+
         page.locator("#backToWordbook").click()
         page.wait_for_function(
             "() => location.hash === '#vocab/wordbook'",
@@ -577,7 +615,7 @@ def main() -> int:
               toast: document.querySelector('#toast')?.textContent || ''
             })"""
         )
-        if "11 项哈希通过" not in update_check["hint"]:
+        if "12 项哈希通过" not in update_check["hint"]:
             failures.append(f"update check={update_check}")
 
         sw = page.evaluate(
@@ -597,12 +635,17 @@ def main() -> int:
                 './personal/seed-gaokao-855.json',
                 location.href
               ).href;
+              const wordDetailsUrl = new URL(
+                './personal/word-details.json',
+                location.href
+              ).href;
               const cacheNames = await caches.keys();
               let cachedReader = false;
               let cachedManifest = false;
               let cachedVocabPage = false;
               let cachedVocabCatalog = false;
               let cachedPersonalSeed = false;
+              let cachedWordDetails = false;
               for (const name of cacheNames) {
                 const cache = await caches.open(name);
                 if (await cache.match(readerUrl)) cachedReader = true;
@@ -610,6 +653,7 @@ def main() -> int:
                 if (await cache.match(vocabUrl)) cachedVocabPage = true;
                 if (await cache.match(vocabCatalogUrl)) cachedVocabCatalog = true;
                 if (await cache.match(personalSeedUrl)) cachedPersonalSeed = true;
+                if (await cache.match(wordDetailsUrl)) cachedWordDetails = true;
               }
               return {
                 supported: true,
@@ -620,7 +664,8 @@ def main() -> int:
                 cachedManifest,
                 cachedVocabPage,
                 cachedVocabCatalog,
-                cachedPersonalSeed
+                cachedPersonalSeed,
+                cachedWordDetails
               };
             }"""
         )
@@ -633,6 +678,7 @@ def main() -> int:
             or not sw["cachedVocabPage"]
             or not sw["cachedVocabCatalog"]
             or not sw["cachedPersonalSeed"]
+            or not sw["cachedWordDetails"]
         ):
             failures.append(f"service worker precache={sw}")
 
@@ -682,10 +728,17 @@ def main() -> int:
             "() => location.hash.startsWith('#vocab/wordbook/')",
             timeout=5000,
         )
+        page.wait_for_function(
+            "() => !document.querySelector('#wordDetailMeaning')?.textContent.includes('正在加载')",
+            timeout=5000,
+        )
         offline_word_detail = page.evaluate(
             """() => ({
               hash: location.hash,
               word: document.querySelector('#wordDetailWord')?.textContent || '',
+              meaning: document.querySelector('#wordDetailMeaning')?.textContent?.trim() || '',
+              collocations: [...document.querySelectorAll('.word-detail-collocation strong')]
+                .map(node => node.textContent.trim()),
               category: document.querySelector('#wordDetailCategoryValue')?.textContent || '',
               visible: !document.querySelector('#wordbookDetail')?.hidden
             })"""
@@ -698,6 +751,9 @@ def main() -> int:
             or offline_word_detail["word"] not in offline_wordbook["words"]
             or offline_word_detail["category"]
             not in ("高考增量摸底", "中考基础摸底")
+            or not offline_word_detail["meaning"]
+            or offline_word_detail["meaning"] == "释义暂缺"
+            or not offline_word_detail["collocations"]
             or not offline_word_detail["visible"]
         ):
             failures.append(

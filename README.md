@@ -2,7 +2,7 @@
 
 把每天背的单词，变成当天能读完的文章、长难句和复习节奏。
 
-当前生产版本：`v0.5.0`。
+当前生产版本：`v0.6.0`。
 
 ## 个人静态版
 
@@ -88,10 +88,14 @@ node tools\verify.mjs
 
 - 按中考、高考、四级、六级分类；
 - 支持全部/来源筛选、搜索和按首次加入日期分组；
-- 点击单词进入详情，可看到来源分类、来源编号、加入时间和状态；
+- 点击单词进入详情，可看到中文释义、音标、常用搭配、来源分类、来源编号、加入时间和状态；
 - 可从详情移出单词本，并同步取消对应摸底高亮；
-- 支持 UTF-8 CSV 和一行一词 TXT 导出；
+- 支持 UTF-8 CSV 和空格分隔 TXT 导出（单词去重）；
 - 统一目录和四套摸底页都会进入 Service Worker 缓存，断网也能查看。
+
+详情数据由 `personal/word-details.json` 静态提供，覆盖统一目录的全部
+6830 个词；释义来自 MIT 许可的 ECDICT，搭配优先使用 ECDICT 词典短语，
+缺失时使用语料频率邻居兜底。数据在构建时固化，不在用户打开详情时联网。
 
 旧的高亮词会在升级后首次打开词篇时自动迁入；首次发现时间不是历史高亮时间，
 只表示词篇第一次建立该单词本记录的时间。
@@ -137,8 +141,8 @@ py -3.13 tools\smoke_test.py
 - `#vocab` 打开四张卡总览，`#vocab/zhongkao|gaokao|cet4|cet6` 可直接打开对应摸底页；
 - 摸底页在词篇内嵌工作区打开，保留底部导航，不再跳到独立站点；
 - 摸底高亮自动进入单词本，支持四类来源筛选、搜索、日期分组和单词详情；
-- 单词详情支持返回来源摸底和移出单词本；
-- 单词本 CSV/TXT 导出内容与当前筛选一致；
+- 单词详情支持中文释义、音标、常用搭配、返回来源摸底和移出单词本；
+- 单词本 CSV/TXT 导出内容与当前筛选一致，TXT 用单个空格分隔并去重；
 - `#vocab/wordbook` 和 `#vocab/wordbook/<source>/<word>` 支持直接打开；
 - 四个内置摸底页加入 Service Worker 预缓存，断网也可打开；
 - 四层互斥累计：高考阶段 3753、四级阶段 5738、六级阶段 6830；
@@ -212,6 +216,7 @@ node tools\release.mjs --version 0.5.0
       reader.html
   personal/
     seed-gaokao-855.json
+    word-details.json
   vocab/
     manifest.json
     catalog.json
@@ -226,6 +231,7 @@ node tools\release.mjs --version 0.5.0
     pipeline.mjs
     verify.mjs
     build-site.mjs
+    build-word-details.py
     release.mjs
   pipeline/
     prompts/generate-pack.md

@@ -1,4 +1,4 @@
-const APP_VERSION = "0.5.0";
+const APP_VERSION = "0.6.0";
 const CONTENT_SOURCE_KEY = "cipian:content-source";
 const PROGRESS_KEY = "cipian:progress";
 const LAST_PACK_KEY = "cipian:last-pack";
@@ -7,6 +7,7 @@ const WORDBOOK_KEY = "cipian:wordbook-v1";
 const VOCAB_CATALOG_CACHE_KEY = "cipian:vocab-catalog-v1";
 const PERSONAL_SEED_KEY = "cipian:personal-seed-v1";
 const PERSONAL_SEED_PATH = "./personal/seed-gaokao-855.json";
+const WORD_DETAILS_PATH = "./personal/word-details.json";
 const VIEW_NAMES = ["today", "vocab", "library", "settings"];
 const VOCAB_SOURCE_IDS = ["zhongkao", "gaokao", "cet4", "cet6"];
 const VOCAB_REVIEWS = {
@@ -29,6 +30,8 @@ const state = {
   wordbookQuery: "",
   vocabCatalog: null,
   wordbook: null,
+  wordDetails: null,
+  wordDetailsPromise: null,
   installPrompt: null,
   toastTimer: null,
 };
@@ -132,6 +135,100 @@ function vocabCatalogWord(categoryId, wordKey) {
 
 function wordbookEntry(categoryId, wordKey) {
   return state.wordbook?.entries?.[`${categoryId}:${wordKey}`] || null;
+}
+
+async function loadWordDetails() {
+  if (state.wordDetails) return state.wordDetails;
+  if (!state.wordDetailsPromise) {
+    state.wordDetailsPromise = fetch(WORD_DETAILS_PATH, { cache: "no-cache" })
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then((payload) => {
+        if (
+          payload?.schema !== 1 ||
+          !payload.words ||
+          typeof payload.words !== "object"
+        ) {
+          throw new Error("词条数据格式错误");
+        }
+        state.wordDetails = payload;
+        return payload;
+      })
+      .catch(() => {
+        state.wordDetailsPromise = null;
+        return null;
+      });
+  }
+  return state.wordDetailsPromise;
+}
+
+function wordDetailData(entry) {
+  return state.wordDetails?.words?.[entry.key] ||
+    state.wordDetails?.words?.[String(entry.word || "").toLowerCase()] ||
+    null;
+}
+
+function renderCollocations(collocations) {
+  const list = $("#wordDetailCollocations");
+  if (!list) return;
+  if (!Array.isArray(collocations) || !collocations.length) {
+    list.innerHTML = '<li class="word-detail-empty">暂无可靠搭配，先结合释义和阅读语境记忆。</li>';
+    return;
+  }
+  list.innerHTML = collocations.slice(0, 4).map((item) => {
+    const phrase = escapeHtml(item?.phrase || "");
+    const meaning = escapeHtml(item?.meaning || "");
+    return `
+      <li class="word-detail-collocation">
+        <strong>${phrase}</strong>
+        ${meaning ? `<span>${meaning}</span>` : ""}
+      </li>
+    `;
+  }).join("");
+}
+
+function updateWordDetailData(entry, { failed = false } = {}) {
+  const detail = wordDetailData(entry);
+  const meaning = $("#wordDetailMeaning");
+  const phonetic = $("#wordDetailPhonetic");
+  const note = $("#wordDetailDataNote");
+  if (meaning) {
+    meaning.textContent = detail?.meaning ||
+      (failed
+        ? "词条数据暂不可用；阅读和标记功能不受影响。"
+        : state.wordDetails
+          ? "该词暂无可用的静态释义。"
+          : "正在加载释义…");
+  }
+  if (phonetic) {
+    phonetic.textContent = detail?.phonetic ? `/ ${detail.phonetic} /` : "";
+  }
+  renderCollocations(detail?.collocations || []);
+  if (note) {
+    note.textContent = detail
+      ? "离线词条：ECDICT 释义 + 语料/词典搭配"
+      : failed
+        ? "词条数据加载失败，可继续使用单词本和阅读功能"
+        : state.wordDetails
+          ? "静态词条数据中没有这个单词"
+          : "词条数据加载中";
+  }
+}
+
+function hydrateWordDetail(entry) {
+  updateWordDetailData(entry);
+  loadWordDetails().then((payload) => {
+    if (
+      state.currentView === "vocab" &&
+      state.vocabSection === "wordbook" &&
+      state.vocabWordCategory === entry.categoryId &&
+      state.vocabWordKey === entry.key
+    ) {
+      updateWordDetailData(entry, { failed: !payload });
+    }
+  });
 }
 
 function readReviewKeys(storageKey) {
@@ -340,7 +437,16 @@ function downloadWordbook(format) {
     content = `\uFEFF${rows.map((row) => row.map(csvCell).join(",")).join("\r\n")}\r\n`;
     mime = "text/csv;charset=utf-8";
   } else {
-    content = `${entries.map((entry) => entry.word).join("\n")}\n`;
+    const seen = new Set();
+    const words = [];
+    for (const entry of entries) {
+      const word = String(entry.word || "").trim();
+      const key = word.toLocaleLowerCase();
+      if (!word || seen.has(key)) continue;
+      seen.add(key);
+      words.push(word);
+    }
+    content = `${words.join(" ")}\n`;
     mime = "text/plain;charset=utf-8";
   }
 
@@ -521,6 +627,7 @@ function renderWordDetail(entry) {
   $("#wordDetailSourceLink").href = `#vocab/${category.id}`;
   $("#removeWordButton").dataset.wordCategory = entry.categoryId;
   $("#removeWordButton").dataset.wordKey = entry.key;
+  hydrateWordDetail(entry);
 }
 
 function renderVocabWorkspace(
