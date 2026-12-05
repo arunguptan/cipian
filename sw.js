@@ -1,4 +1,4 @@
-const CACHE_VERSION = "cipian-shell-v0.3.0";
+const CACHE_VERSION = "cipian-shell-v0.4.0";
 const SHELL = [
   "./",
   "./index.html",
@@ -12,6 +12,7 @@ const SHELL = [
   "./version.json",
   "./release.json",
   "./vocab/manifest.json",
+  "./vocab/catalog.json",
   "./vocab/zhongkao/index.html?embed=1",
   "./vocab/gaokao/index.html?embed=1",
   "./vocab/cet4/index.html?embed=1",
@@ -81,6 +82,22 @@ self.addEventListener("fetch", (event) => {
           return response;
         })
         .catch(() => caches.match(request).then((hit) => hit || caches.match(canonicalUrl)))
+    );
+    return;
+  }
+
+  if (url.pathname.endsWith("/vocab/catalog.json")) {
+    const canonicalUrl = `${url.origin}${url.pathname}`;
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_VERSION).then((cache) => cache.put(canonicalUrl, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(canonicalUrl))
     );
     return;
   }

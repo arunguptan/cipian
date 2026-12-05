@@ -20,13 +20,12 @@
       "affiliate待读",
       "textbook待读"
     ],
-    "startHref": "http://127.0.0.1:4173/content/2026-12-04-645/reader.html",
+    "startHref": "http://127.0.0.1:4273/content/2026-12-04-645/reader.html",
     "manifestCount": null,
     "nav": [
       "今天",
       "词库",
       "文库",
-      "标记",
       "设置"
     ]
   },
@@ -43,31 +42,45 @@
   "vocab": {
     "visible": true,
     "hash": "#vocab",
+    "tabs": [
+      {
+        "id": "review",
+        "label": "摸底",
+        "active": true
+      },
+      {
+        "id": "wordbook",
+        "label": "单词本 0",
+        "active": false
+      }
+    ],
+    "reviewVisible": true,
+    "wordbookHidden": true,
     "cards": [
       {
         "title": "中考基础摸底",
-        "href": "http://127.0.0.1:4173/vocab/zhongkao/index.html",
+        "href": "http://127.0.0.1:4273/vocab/zhongkao/index.html",
         "target": "",
         "vocabTarget": "zhongkao",
         "text": "中考\n                \n                  ZHONGKAO · BASE SCAN\n                  中考基础摸底\n                  1541 个中考基础词，作为四层互斥累计的起点。先找出遗忘的基础词。\n                \n                开始摸底 ↗"
       },
       {
         "title": "高考增量摸底",
-        "href": "http://127.0.0.1:4173/vocab/gaokao/index.html",
+        "href": "http://127.0.0.1:4273/vocab/gaokao/index.html",
         "target": "",
         "vocabTarget": "gaokao",
         "text": "高考\n                \n                  GAOKAO · INCREMENTAL\n                  高考增量摸底\n                  2212 个高中增量词，剔除了中考已有词汇。点一下标出模糊或不熟的词。\n                \n                开始摸底 ↗"
       },
       {
         "title": "四级增量摸底",
-        "href": "http://127.0.0.1:4173/vocab/cet4/index.html",
+        "href": "http://127.0.0.1:4273/vocab/cet4/index.html",
         "target": "",
         "vocabTarget": "cet4",
         "text": "四级\n                \n                  CET4 · INCREMENTAL\n                  四级增量摸底\n                  1985 个四级独有词，已排除中考命中词与高考增量词。点词实时保存。\n                \n                开始摸底 ↗"
       },
       {
         "title": "六级增量摸底",
-        "href": "http://127.0.0.1:4173/vocab/cet6/index.html",
+        "href": "http://127.0.0.1:4273/vocab/cet6/index.html",
         "target": "",
         "vocabTarget": "cet6",
         "text": "六级\n                \n                  CET6 · INCREMENTAL\n                  六级增量摸底\n                  1092 个六级增量词，六级阶段累计覆盖 6830。已按三套词表并集精确去重。\n                \n                开始摸底 ↗"
@@ -95,19 +108,98 @@
   "vocabBack": {
     "hubVisible": true,
     "paneHidden": true,
-    "activeNav": "词库"
+    "activeNav": "词库",
+    "wordbookCount": "2"
+  },
+  "wordbook": {
+    "hash": "#vocab/wordbook",
+    "total": "2 词",
+    "words": [
+      "an",
+      "a"
+    ],
+    "filters": [
+      {
+        "id": "all",
+        "label": "全部\n      2",
+        "active": true
+      },
+      {
+        "id": "zhongkao",
+        "label": "中考\n      2",
+        "active": false
+      },
+      {
+        "id": "gaokao",
+        "label": "高考\n      0",
+        "active": false
+      },
+      {
+        "id": "cet4",
+        "label": "四级\n      0",
+        "active": false
+      },
+      {
+        "id": "cet6",
+        "label": "六级\n      0",
+        "active": false
+      }
+    ],
+    "shellRgb": [
+      255,
+      255,
+      255
+    ],
+    "overflow": 0
+  },
+  "wordDetail": {
+    "hash": "#vocab/wordbook/zhongkao/an",
+    "word": "an",
+    "category": "中考基础摸底",
+    "level": "中考",
+    "numbers": "J3",
+    "status": "待复习",
+    "sourceHref": "#vocab/zhongkao",
+    "cardRgb": [
+      255,
+      255,
+      255
+    ],
+    "overflow": 0
+  },
+  "wordbookFiltered": {
+    "total": "0 词",
+    "active": "gaokao",
+    "empty": "\n      \n        没有匹配的词。\n        换个来源或关键词试试。\n        \n          查看全部单词\n        \n      \n    "
+  },
+  "wordbookAfterRemove": {
+    "total": "1 词",
+    "words": [
+      "a"
+    ],
+    "badge": "1"
+  },
+  "wordbookExports": {
+    "csv": {
+      "filename": "cipian-wordbook-2026-12-05.csv",
+      "rows": 2
+    },
+    "txt": {
+      "filename": "cipian-wordbook-2026-12-05.txt",
+      "rows": 2
+    }
   },
   "settings": {
     "visible": true,
     "source": "当前：./content",
-    "version": "当前 v0.3.0 · 2026-12-05"
+    "version": "当前 v0.4.0 · 2026-12-05"
   },
   "reader": {
     "title": "Daily Reading · _vocab_20261129_645_v3",
     "hasSentence": true,
     "hasSelectionPanel": true,
     "hasHomeLink": true,
-    "homeHref": "http://127.0.0.1:4173/",
+    "homeHref": "http://127.0.0.1:4273/",
     "articleCount": 23,
     "heroTitleSize": 30.42,
     "articleTitleSize": 21.84,
@@ -121,7 +213,8 @@
     "controller": true,
     "cachedReader": true,
     "cachedManifest": true,
-    "cachedVocabPage": true
+    "cachedVocabPage": true,
+    "cachedVocabCatalog": true
   },
   "pwaManifest": {
     "name": "词篇",
@@ -147,11 +240,11 @@
     ]
   },
   "updateCheck": {
-    "hint": "当前 v0.3.0 · 2026-12-05 · 10 项哈希通过",
+    "hint": "当前 v0.4.0 · 2026-12-05 · 10 项哈希通过",
     "toast": "已经是最新版本 · 10 项哈希通过"
   },
   "homeNavigation": {
-    "url": "http://127.0.0.1:4173/",
+    "url": "http://127.0.0.1:4273/",
     "title": "Who Should Pay for Public Memory?"
   },
   "freshOfflineReader": {
@@ -168,6 +261,19 @@
     "activeNav": "词库",
     "words": 1092
   },
+  "offlineWordbook": {
+    "hash": "#vocab/wordbook",
+    "total": "1 词",
+    "words": [
+      "a"
+    ],
+    "activeNav": "词库"
+  },
+  "offlineWordDetail": {
+    "word": "a",
+    "category": "中考基础摸底",
+    "visible": true
+  },
   "directVocab": {
     "hash": "#vocab/cet6",
     "visible": true,
@@ -175,17 +281,52 @@
     "title": "六级增量摸底",
     "framePath": "/vocab/cet6/index.html"
   },
+  "crossCategoryWordbook": {
+    "total": "1 词",
+    "filters": [
+      {
+        "id": "all",
+        "active": false,
+        "text": "全部\n      2"
+      },
+      {
+        "id": "zhongkao",
+        "active": false,
+        "text": "中考\n      1"
+      },
+      {
+        "id": "gaokao",
+        "active": false,
+        "text": "高考\n      0"
+      },
+      {
+        "id": "cet4",
+        "active": false,
+        "text": "四级\n      0"
+      },
+      {
+        "id": "cet6",
+        "active": true,
+        "text": "六级\n      1"
+      }
+    ],
+    "words": [
+      "hemisphere"
+    ]
+  },
   "offline": {
     "online": false,
     "title": "Who Should Pay for Public Memory?",
     "connection": "离线阅读"
   },
   "screenshots": [
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v030_today.png",
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v030_library.png",
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v030_vocab.png",
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v030_vocab_detail.png",
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v030_settings.png",
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v030_reader.png"
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v040_today.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v040_library.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v040_vocab.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v040_vocab_detail.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v040_wordbook.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v040_word_detail.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v040_settings.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v040_reader.png"
   ]
 }

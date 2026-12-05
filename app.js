@@ -1,10 +1,12 @@
-const APP_VERSION = "0.3.0";
+const APP_VERSION = "0.4.0";
 const CONTENT_SOURCE_KEY = "cipian:content-source";
 const PROGRESS_KEY = "cipian:progress";
 const LAST_PACK_KEY = "cipian:last-pack";
 const LAST_SYNC_KEY = "cipian:last-sync";
-const MARK_STORAGE_PREFIX = "vocab-reader:";
-const VIEW_NAMES = ["today", "vocab", "library", "notes", "settings"];
+const WORDBOOK_KEY = "cipian:wordbook-v1";
+const VOCAB_CATALOG_CACHE_KEY = "cipian:vocab-catalog-v1";
+const VIEW_NAMES = ["today", "vocab", "library", "settings"];
+const VOCAB_SOURCE_IDS = ["zhongkao", "gaokao", "cet4", "cet6"];
 const VOCAB_REVIEWS = {
   zhongkao: { title: "中考基础摸底", path: "./vocab/zhongkao/index.html" },
   gaokao: { title: "高考增量摸底", path: "./vocab/gaokao/index.html" },
@@ -17,10 +19,16 @@ const state = {
   packs: [],
   contentSource: "./content",
   currentView: "today",
+  vocabSection: "review",
   vocabPage: null,
+  vocabWordCategory: null,
+  vocabWordKey: null,
+  vocabFilter: "all",
+  wordbookQuery: "",
+  vocabCatalog: null,
+  wordbook: null,
   installPrompt: null,
   toastTimer: null,
-  marks: 0,
 };
 
 const $ = (selector) => document.querySelector(selector);
@@ -86,6 +94,219 @@ function escapeHtml(value) {
   }[char]));
 }
 
+function emptyWordbook() {
+  return { schema: 1, entries: {} };
+}
+
+function readWordbook() {
+  const stored = readJson(WORDBOOK_KEY, emptyWordbook());
+  if (!stored || typeof stored !== "object" || Array.isArray(stored.entries)) {
+    return emptyWordbook();
+  }
+  if (!stored.entries || typeof stored.entries !== "object") {
+    stored.entries = {};
+  }
+  stored.schema = 1;
+  return stored;
+}
+
+function writeWordbook(wordbook) {
+  state.wordbook = wordbook;
+  writeJson(WORDBOOK_KEY, wordbook);
+  updateWordbookCount();
+}
+
+function vocabCategory(categoryId) {
+  return state.vocabCatalog?.categories?.find(
+    (category) => category.id === categoryId
+  ) || null;
+}
+
+function vocabCatalogWord(categoryId, wordKey) {
+  return state.vocabCatalog?.words?.find(
+    (word) => word.categoryId === categoryId && word.key === wordKey
+  ) || null;
+}
+
+function wordbookEntry(categoryId, wordKey) {
+  return state.wordbook?.entries?.[`${categoryId}:${wordKey}`] || null;
+}
+
+function readReviewKeys(storageKey) {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    return Array.isArray(parsed) ? parsed.filter((key) => typeof key === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function updateWordbookCount() {
+  const count = Object.keys(state.wordbook?.entries || {}).length;
+  const badge = $("#wordbookTabCount");
+  if (!badge) return;
+  badge.textContent = String(count);
+  badge.hidden = count === 0;
+}
+
+function syncWordbook({ announce = false } = {}) {
+  if (!state.vocabCatalog?.categories?.length) return 0;
+
+  const previous = readWordbook();
+  const next = { schema: 1, entries: { ...(previous.entries || {}) } };
+  const catalogWords = new Map(
+    (state.vocabCatalog.words || []).map((word) => [
+      `${word.categoryId}:${word.key}`,
+      word,
+    ])
+  );
+  const activeIds = new Set();
+  const now = new Date().toISOString();
+  let added = 0;
+
+  for (const category of state.vocabCatalog.categories) {
+    for (const wordKey of readReviewKeys(category.storageKey)) {
+      const id = `${category.id}:${wordKey}`;
+      const catalogWord = catalogWords.get(id);
+      if (!catalogWord) continue;
+      activeIds.add(id);
+      const existing = next.entries[id];
+      next.entries[id] = {
+        id,
+        word: catalogWord.word,
+        key: catalogWord.key,
+        categoryId: category.id,
+        sourceNumbers: [...catalogWord.sourceNumbers],
+        status: existing?.status || "待复习",
+        addedAt: existing?.addedAt || now,
+        addedAtSource: existing?.addedAtSource || "detected",
+      };
+      if (!existing) added += 1;
+    }
+  }
+
+  let removed = 0;
+  for (const id of Object.keys(next.entries)) {
+    if (!activeIds.has(id)) {
+      delete next.entries[id];
+      removed += 1;
+    }
+  }
+
+  writeWordbook(next);
+  if (state.currentView === "vocab" && state.vocabSection === "wordbook") {
+    renderVocabWorkspace(
+      state.vocabSection,
+      state.vocabPage,
+      state.vocabWordCategory,
+      state.vocabWordKey
+    );
+  }
+  if (announce && (added || removed)) {
+    const delta = added ? `新增 ${added} 词` : `移除 ${removed} 词`;
+    toast(`单词本已同步：${delta}`);
+  }
+  return Object.keys(next.entries).length;
+}
+
+function wordbookCategories() {
+  return state.vocabCatalog?.categories || [];
+}
+
+function formatWordbookDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "日期未知";
+  const today = new Date();
+  const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const target = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const days = Math.round((start - target) / 86_400_000);
+  if (days === 0) return "今天";
+  if (days === 1) return "昨天";
+  return new Intl.DateTimeFormat("zh-CN", {
+    month: "long",
+    day: "numeric",
+  }).format(date);
+}
+
+function formatWordbookDetailDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "未知";
+  return new Intl.DateTimeFormat("zh-CN", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}
+
+function filteredWordbookEntries() {
+  const query = state.wordbookQuery.trim().toLowerCase();
+  return Object.values(state.wordbook?.entries || {})
+    .filter((entry) => state.vocabFilter === "all" || entry.categoryId === state.vocabFilter)
+    .filter((entry) => {
+      if (!query) return true;
+      const category = vocabCategory(entry.categoryId);
+      return [
+        entry.word,
+        category?.title,
+        category?.label,
+        ...(entry.sourceNumbers || []),
+      ].join(" ").toLowerCase().includes(query);
+    })
+    .sort((left, right) => {
+      const dateOrder = new Date(right.addedAt) - new Date(left.addedAt);
+      if (dateOrder) return dateOrder;
+      return left.word.localeCompare(right.word);
+    });
+}
+
+function csvCell(value) {
+  return `"${String(value ?? "").replaceAll('"', '""')}"`;
+}
+
+function downloadWordbook(format) {
+  const entries = filteredWordbookEntries();
+  if (!entries.length) {
+    toast("当前没有可导出的单词");
+    return;
+  }
+
+  const date = new Date().toISOString().slice(0, 10);
+  let content;
+  let mime;
+  if (format === "csv") {
+    const rows = [
+      ["word", "category", "source_numbers", "status", "added_at"],
+      ...entries.map((entry) => {
+        const category = vocabCategory(entry.categoryId);
+        return [
+          entry.word,
+          category?.label || category?.title || entry.categoryId,
+          (entry.sourceNumbers || []).join("|"),
+          entry.status || "待复习",
+          entry.addedAt,
+        ];
+      }),
+    ];
+    content = `\uFEFF${rows.map((row) => row.map(csvCell).join(",")).join("\r\n")}\r\n`;
+    mime = "text/csv;charset=utf-8";
+  } else {
+    content = `${entries.map((entry) => entry.word).join("\n")}\n`;
+    mime = "text/plain;charset=utf-8";
+  }
+
+  const blob = new Blob([content], { type: mime });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `cipian-wordbook-${date}.${format === "csv" ? "csv" : "txt"}`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  toast(`已导出 ${entries.length} 个单词`);
+}
+
 function getProgress() {
   return readJson(PROGRESS_KEY, {});
 }
@@ -101,23 +322,6 @@ function markPackOpened(pack) {
   writeJson(PROGRESS_KEY, progress);
   writeJson(LAST_PACK_KEY, pack.id);
   updateProgressUi();
-}
-
-function countMarks() {
-  let count = 0;
-  try {
-    for (let index = 0; index < localStorage.length; index += 1) {
-      const key = localStorage.key(index);
-      if (!key || !key.startsWith(MARK_STORAGE_PREFIX)) continue;
-      const value = JSON.parse(localStorage.getItem(key) || "null");
-      if (Array.isArray(value)) count += value.length;
-      else if (Array.isArray(value?.marks)) count += value.marks.length;
-      else if (value && typeof value === "object") count += Object.keys(value).length;
-    }
-  } catch {
-    return 0;
-  }
-  return count;
 }
 
 function toast(message) {
@@ -138,26 +342,176 @@ function setConnectionUi() {
 }
 
 function routeFromHash() {
-  const [viewName, pageName = ""] = location.hash
+  const [viewName, sectionName = "", detailCategory = "", detailKey = ""] = location.hash
     .replace(/^#\/?/, "")
     .split("?")[0]
     .split("/");
   const view = VIEW_NAMES.includes(viewName) ? viewName : "today";
+  const vocabSection =
+    view === "vocab" && sectionName === "wordbook" ? "wordbook" : "review";
   const vocabPage =
-    view === "vocab" && Object.hasOwn(VOCAB_REVIEWS, pageName) ? pageName : null;
-  return { view, vocabPage };
+    vocabSection === "review" && Object.hasOwn(VOCAB_REVIEWS, sectionName)
+      ? sectionName
+      : null;
+  let wordCategory = null;
+  let wordKey = null;
+  if (
+    vocabSection === "wordbook" &&
+    VOCAB_SOURCE_IDS.includes(detailCategory) &&
+    detailKey
+  ) {
+    wordCategory = detailCategory;
+    try {
+      wordKey = decodeURIComponent(detailKey);
+    } catch {
+      wordKey = detailKey;
+    }
+  }
+  return { view, vocabSection, vocabPage, wordCategory, wordKey };
 }
 
-function renderVocabReview(pageName) {
-  const review = VOCAB_REVIEWS[pageName] || null;
-  const hub = $("#vocabHub");
-  const pane = $("#vocabReviewPane");
-  if (!hub || !pane) return;
+function renderWordbook() {
+  const filters = $("#wordbookFilters");
+  const list = $("#wordbookList");
+  const total = $("#wordbookTotal");
+  const search = $("#wordbookSearch");
+  if (!filters || !list || !total || !search) return;
 
-  hub.hidden = Boolean(review);
+  const entries = Object.values(state.wordbook?.entries || {});
+  const categories = wordbookCategories();
+  const filterCounts = new Map(
+    categories.map((category) => [
+      category.id,
+      entries.filter((entry) => entry.categoryId === category.id).length,
+    ])
+  );
+  filters.innerHTML = [
+    { id: "all", label: "全部", count: entries.length },
+    ...categories.map((category) => ({
+      id: category.id,
+      label: category.level,
+      count: filterCounts.get(category.id) || 0,
+    })),
+  ].map((filter) => `
+    <button
+      class="wordbook-filter${state.vocabFilter === filter.id ? " is-active" : ""}"
+      type="button"
+      data-wordbook-filter="${escapeHtml(filter.id)}"
+      aria-pressed="${state.vocabFilter === filter.id}"
+    >
+      ${escapeHtml(filter.label)}
+      <span>${filter.count}</span>
+    </button>
+  `).join("");
+
+  if (document.activeElement !== search) search.value = state.wordbookQuery;
+  const visible = filteredWordbookEntries();
+  total.textContent = `${visible.length} 词`;
+  updateWordbookCount();
+
+  if (!visible.length) {
+    list.innerHTML = `
+      <div class="wordbook-empty">
+        <strong>${entries.length ? "没有匹配的词。" : "还没有生词。"}</strong>
+        <p>${entries.length ? "换个来源或关键词试试。" : "先去摸底，点出不熟或模糊的词。"}</p>
+        <button class="secondary-button" data-vocab-jump="review" type="button">
+          ${entries.length ? "查看全部单词" : "去摸底"}
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  const groups = new Map();
+  for (const entry of visible) {
+    const label = formatWordbookDate(entry.addedAt);
+    if (!groups.has(label)) groups.set(label, []);
+    groups.get(label).push(entry);
+  }
+
+  list.innerHTML = [...groups.entries()].map(([label, group]) => `
+    <section class="wordbook-day">
+      <div class="wordbook-day-head">
+        <span>${escapeHtml(label)}</span>
+        <small>${group.length} 词</small>
+      </div>
+      <div class="wordbook-rows">
+        ${group.map((entry) => {
+          const category = vocabCategory(entry.categoryId);
+          return `
+            <button
+              class="wordbook-word"
+              type="button"
+              data-wordbook-open
+              data-word-category="${escapeHtml(entry.categoryId)}"
+              data-word-key="${escapeHtml(entry.key)}"
+            >
+              <span>
+                <strong>${escapeHtml(entry.word)}</strong>
+                <small>${escapeHtml(category?.label || "来源未知")}</small>
+              </span>
+              <b aria-hidden="true">›</b>
+            </button>
+          `;
+        }).join("")}
+      </div>
+    </section>
+  `).join("");
+}
+
+function renderWordDetail(entry) {
+  const category = vocabCategory(entry.categoryId);
+  if (!category) return;
+  $("#wordDetailWord").textContent = entry.word;
+  $("#wordDetailCategory").textContent = category.title;
+  $("#wordDetailCategoryValue").textContent = category.title;
+  $("#wordDetailLevel").textContent = category.level;
+  $("#wordDetailNumbers").textContent =
+    entry.sourceNumbers?.length ? entry.sourceNumbers.join(", ") : "—";
+  $("#wordDetailAdded").textContent = formatWordbookDetailDate(entry.addedAt);
+  $("#wordDetailStatus").textContent = entry.status || "待复习";
+  $("#wordDetailSourceLink").href = `#vocab/${category.id}`;
+  $("#removeWordButton").dataset.wordCategory = entry.categoryId;
+  $("#removeWordButton").dataset.wordKey = entry.key;
+}
+
+function renderVocabWorkspace(
+  section,
+  pageName,
+  wordCategory = null,
+  wordKey = null
+) {
+  const review = VOCAB_REVIEWS[pageName] || null;
+  const reviewSection = $("#vocabReviewSection");
+  const wordbookSection = $("#vocabWordbookSection");
+  const wordbookHome = $("#wordbookHome");
+  const wordbookDetail = $("#wordbookDetail");
+  const pane = $("#vocabReviewPane");
+  if (!reviewSection || !wordbookSection || !pane) return;
+
+  const detailEntry =
+    section === "wordbook" ? wordbookEntry(wordCategory, wordKey) : null;
+  reviewSection.hidden = section === "wordbook" || Boolean(review);
+  wordbookSection.hidden = section !== "wordbook";
   pane.hidden = !review;
+  if (wordbookHome) wordbookHome.hidden = Boolean(detailEntry);
+  if (wordbookDetail) wordbookDetail.hidden = !detailEntry;
   document.body.classList.toggle("is-reviewing-vocab", Boolean(review));
-  if (!review) return;
+  document.body.classList.toggle("is-viewing-word", Boolean(detailEntry));
+  $$("[role='tab'][data-vocab-section]").forEach((tab) => {
+    const active = tab.dataset.vocabSection === section;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+  });
+  if (section === "wordbook") {
+    if (detailEntry) renderWordDetail(detailEntry);
+    else renderWordbook();
+    return;
+  }
+  if (!review) {
+    renderWordbook();
+    return;
+  }
 
   const frame = $("#vocabReviewFrame");
   $("#vocabReviewTitle").textContent = review.title;
@@ -170,14 +524,35 @@ function renderVocabReview(pageName) {
   frame.title = `${review.title} · 词篇内嵌版本`;
 }
 
-function setView(view, { syncHash = true, vocabPage = null } = {}) {
+function setView(
+  view,
+  {
+    syncHash = true,
+    vocabSection = "review",
+    vocabPage = null,
+    wordCategory = null,
+    wordKey = null,
+  } = {}
+) {
   const target = VIEW_NAMES.includes(view) ? view : "today";
+  const activeVocabSection =
+    target === "vocab" && vocabSection === "wordbook" ? "wordbook" : "review";
   const activeVocabPage =
-    target === "vocab" && Object.hasOwn(VOCAB_REVIEWS, vocabPage)
+    activeVocabSection === "review" &&
+    Object.hasOwn(VOCAB_REVIEWS, vocabPage)
       ? vocabPage
       : null;
+  const activeWordCategory =
+    activeVocabSection === "wordbook" && VOCAB_SOURCE_IDS.includes(wordCategory)
+      ? wordCategory
+      : null;
+  const activeWordKey =
+    activeWordCategory && typeof wordKey === "string" && wordKey ? wordKey : null;
   state.currentView = target;
+  state.vocabSection = activeVocabSection;
   state.vocabPage = activeVocabPage;
+  state.vocabWordCategory = activeWordCategory;
+  state.vocabWordKey = activeWordKey;
   $$(".view").forEach((node) => {
     node.hidden = node.dataset.view !== target;
   });
@@ -187,12 +562,24 @@ function setView(view, { syncHash = true, vocabPage = null } = {}) {
     if (active) node.setAttribute("aria-current", "page");
     else node.removeAttribute("aria-current");
   });
-  if (target === "vocab") renderVocabReview(activeVocabPage);
+  if (target === "vocab") {
+    renderVocabWorkspace(
+      activeVocabSection,
+      activeVocabPage,
+      activeWordCategory,
+      activeWordKey
+    );
+  }
   if (target === "library") renderAllPacks();
-  if (target === "notes") renderNotes();
   const nextHash =
-    target === "vocab" && activeVocabPage
-      ? `#vocab/${activeVocabPage}`
+    target === "vocab"
+      ? activeVocabPage
+        ? `#vocab/${activeVocabPage}`
+        : activeVocabSection === "wordbook"
+          ? activeWordCategory && activeWordKey
+            ? `#vocab/wordbook/${activeWordCategory}/${encodeURIComponent(activeWordKey)}`
+            : "#vocab/wordbook"
+          : "#vocab"
       : `#${target}`;
   if (syncHash && location.hash !== nextHash) {
     history.replaceState(null, "", nextHash);
@@ -295,13 +682,6 @@ function renderAllPacks() {
   renderPacks($("#allPacks"), packs);
 }
 
-function renderNotes() {
-  state.marks = countMarks();
-  $("#markCount").textContent = `${state.marks} 条标记`;
-  const pack = state.packs[0];
-  $("#openMarksReader").href = pack ? resolveContentUrl(pack.readerUrl) : "./content/";
-}
-
 function updateProgressUi() {
   const opened = getOpenedPacks();
   const count = Object.keys(opened).length;
@@ -320,7 +700,6 @@ function renderManifest() {
   state.packs = Array.isArray(state.manifest?.packs) ? state.manifest.packs : [];
   renderToday();
   renderAllPacks();
-  renderNotes();
 }
 
 async function loadContent({ force = false } = {}) {
@@ -353,6 +732,73 @@ async function loadContent({ force = false } = {}) {
       if (force) toast("暂时无法同步内容，请检查内容源");
     }
   }
+}
+
+async function loadVocabCatalog() {
+  state.wordbook = readWordbook();
+  const cached = readJson(VOCAB_CATALOG_CACHE_KEY, null);
+  if (cached?.schema === 1 && Array.isArray(cached.categories) && Array.isArray(cached.words)) {
+    state.vocabCatalog = cached;
+    syncWordbook();
+  }
+
+  try {
+    const response = await fetch("./vocab/catalog.json?t=" + Date.now(), {
+      cache: "no-store",
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const catalog = await response.json();
+    if (
+      catalog.schema !== 1 ||
+      !Array.isArray(catalog.categories) ||
+      !Array.isArray(catalog.words) ||
+      catalog.categories.length !== 4
+    ) {
+      throw new Error("词库目录格式错误");
+    }
+    state.vocabCatalog = catalog;
+    writeJson(VOCAB_CATALOG_CACHE_KEY, catalog);
+    syncWordbook();
+  } catch {
+    if (!state.vocabCatalog) {
+      updateWordbookCount();
+      return;
+    }
+  }
+
+  if (state.currentView === "vocab") {
+    renderVocabWorkspace(
+      state.vocabSection,
+      state.vocabPage,
+      state.vocabWordCategory,
+      state.vocabWordKey
+    );
+  }
+}
+
+function removeWordFromWordbook(categoryId, wordKey) {
+  const category = vocabCategory(categoryId);
+  if (!category) return;
+  const remaining = readReviewKeys(category.storageKey).filter(
+    (key) => key !== wordKey
+  );
+  try {
+    localStorage.setItem(category.storageKey, JSON.stringify(remaining));
+  } catch {
+    toast("无法更新本机词表");
+    return;
+  }
+  syncWordbook();
+  const frame = $("#vocabReviewFrame");
+  if (frame?.dataset.page === categoryId) {
+    try {
+      frame.contentWindow.location.reload();
+    } catch {
+      /* the hidden review frame may not be ready yet */
+    }
+  }
+  setView("vocab", { vocabSection: "wordbook" });
+  toast("已从单词本移除");
 }
 
 async function checkAppUpdate({ manual = false } = {}) {
@@ -416,13 +862,75 @@ function initNavigation() {
       setView("vocab", { vocabPage: link.dataset.vocabTarget });
     });
   });
+  $$("[data-vocab-section]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      if (tab.dataset.vocabSection === "wordbook") syncWordbook();
+      setView("vocab", { vocabSection: tab.dataset.vocabSection });
+    });
+  });
+  $("#wordbookFilters")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-wordbook-filter]");
+    if (!button) return;
+    state.vocabFilter = button.dataset.wordbookFilter;
+    renderWordbook();
+  });
+  $("#wordbookSearch")?.addEventListener("input", (event) => {
+    state.wordbookQuery = event.target.value;
+    renderWordbook();
+  });
+  $("#exportWordbookCsv")?.addEventListener("click", () => {
+    downloadWordbook("csv");
+  });
+  $("#exportWordbookTxt")?.addEventListener("click", () => {
+    downloadWordbook("txt");
+  });
+  $("#wordbookList")?.addEventListener("click", (event) => {
+    const jump = event.target.closest("[data-vocab-jump]");
+    if (jump?.dataset.vocabJump === "review") {
+      setView("vocab", { vocabSection: "review" });
+      return;
+    }
+    const word = event.target.closest("[data-wordbook-open]");
+    if (!word) return;
+    setView("vocab", {
+      vocabSection: "wordbook",
+      wordCategory: word.dataset.wordCategory,
+      wordKey: word.dataset.wordKey,
+    });
+  });
+  $("#backToWordbook")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    setView("vocab", { vocabSection: "wordbook" });
+  });
+  $("#removeWordButton")?.addEventListener("click", (event) => {
+    const button = event.currentTarget;
+    removeWordFromWordbook(
+      button.dataset.wordCategory,
+      button.dataset.wordKey
+    );
+  });
   $("#vocabBackButton").addEventListener("click", (event) => {
     event.preventDefault();
+    syncWordbook();
     setView("vocab");
   });
+  $("#vocabReviewFrame").addEventListener("load", () => syncWordbook());
+  window.addEventListener("storage", (event) => {
+    if (!state.vocabCatalog || !event.key) return;
+    if (state.vocabCatalog.categories.some((category) => category.storageKey === event.key)) {
+      syncWordbook();
+    }
+  });
+  window.addEventListener("pageshow", () => syncWordbook());
   window.addEventListener("hashchange", () => {
     const route = routeFromHash();
-    setView(route.view, { syncHash: false, vocabPage: route.vocabPage });
+    setView(route.view, {
+      syncHash: false,
+      vocabSection: route.vocabSection,
+      vocabPage: route.vocabPage,
+      wordCategory: route.wordCategory,
+      wordKey: route.wordKey,
+    });
   });
 }
 
@@ -458,9 +966,12 @@ function initSettings() {
   });
 
   $("#clearLocalButton").addEventListener("click", () => {
-    if (!confirm("清除本机阅读进度和标记？内容包不会被删除。")) return;
+    if (!confirm("清除本机阅读进度、阅读标记和单词本？内容包不会被删除。")) return;
+    const reviewKeys = new Set(
+      (state.vocabCatalog?.categories || []).map((category) => category.storageKey)
+    );
     Object.keys(localStorage)
-      .filter((key) => key.startsWith("cipian:") || key.startsWith(MARK_STORAGE_PREFIX))
+      .filter((key) => key.startsWith("cipian:") || reviewKeys.has(key))
       .forEach((key) => localStorage.removeItem(key));
     toast("本机记录已清除");
     setTimeout(() => location.reload(), 500);
@@ -498,7 +1009,13 @@ async function initServiceWorker() {
 
 async function init() {
   const route = routeFromHash();
-  setView(route.view, { syncHash: false, vocabPage: route.vocabPage });
+  setView(route.view, {
+    syncHash: false,
+    vocabSection: route.vocabSection,
+    vocabPage: route.vocabPage,
+    wordCategory: route.wordCategory,
+    wordKey: route.wordKey,
+  });
   initNavigation();
   initSettings();
   initInstallPrompt();
@@ -507,7 +1024,7 @@ async function init() {
   window.addEventListener("offline", setConnectionUi);
   await initServiceWorker();
   await checkAppUpdate();
-  await loadContent();
+  await Promise.all([loadContent(), loadVocabCatalog()]);
   if (!state.packs.length) {
     toast("内容包为空，请先运行 tools/ingest-pack.mjs");
   }

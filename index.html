@@ -174,10 +174,38 @@
         <section class="view" data-view="vocab" aria-labelledby="vocabHeading" hidden>
           <div class="page-heading">
             <span class="eyebrow">VOCAB REVIEW</span>
-            <h1 id="vocabHeading">先摸底，再捡词。</h1>
-            <p>先用几分钟找出真正不熟的词。每个审查页都在本机实时保存，不会改动原始词表。</p>
+            <h1 id="vocabHeading">先摸底，再收词。</h1>
+            <p>四套摸底找出不熟的词，单词本自动收好，并记住它来自哪一层。</p>
           </div>
-          <div class="vocab-hub" id="vocabHub">
+          <div class="vocab-switcher" role="tablist" aria-label="词库子板块">
+            <button
+              class="vocab-switch"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="vocabReviewSection"
+              data-vocab-section="review"
+            >
+              摸底
+            </button>
+            <button
+              class="vocab-switch"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="vocabWordbookSection"
+              data-vocab-section="wordbook"
+            >
+              单词本 <span id="wordbookTabCount" hidden>0</span>
+            </button>
+          </div>
+
+          <section
+            class="vocab-hub"
+            id="vocabReviewSection"
+            role="tabpanel"
+            aria-label="摸底"
+          >
             <div class="vocab-grid">
               <a
                 class="vocab-card"
@@ -237,7 +265,75 @@
               </a>
             </div>
             <p class="vocab-hint">四套摸底都在词篇内打开，高亮会保存在当前设备的浏览器里。</p>
-          </div>
+          </section>
+
+          <section
+            class="vocab-wordbook"
+            id="vocabWordbookSection"
+            role="tabpanel"
+            aria-label="单词本"
+            hidden
+          >
+            <div id="wordbookHome">
+              <article class="wordbook-shell">
+                <header class="wordbook-head">
+                  <div>
+                    <span class="eyebrow">MY WORDS</span>
+                    <strong id="wordbookTotal">0 词</strong>
+                  </div>
+                  <p>摸底里高亮的词会自动来到这里。</p>
+                </header>
+                <div class="wordbook-filters" id="wordbookFilters" aria-label="按摸底来源筛选"></div>
+                <div class="wordbook-tools">
+                  <label class="wordbook-search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
+                    <input id="wordbookSearch" type="search" placeholder="搜索单词或来源编号" autocomplete="off" />
+                  </label>
+                  <div class="wordbook-export-actions">
+                    <button class="wordbook-export" id="exportWordbookCsv" type="button">导出 CSV</button>
+                    <button class="wordbook-export wordbook-export-quiet" id="exportWordbookTxt" type="button">TXT</button>
+                  </div>
+                </div>
+                <div class="wordbook-list" id="wordbookList"></div>
+              </article>
+            </div>
+
+            <article class="word-detail" id="wordbookDetail" hidden>
+              <button class="word-detail-back" id="backToWordbook" type="button">← 全部单词</button>
+              <div class="word-detail-card">
+                <header class="word-detail-head">
+                  <span class="word-detail-level" id="wordDetailLevel">来源</span>
+                  <span class="eyebrow">WORD DETAIL</span>
+                  <h2 id="wordDetailWord">word</h2>
+                  <p id="wordDetailCategory">来源摸底</p>
+                </header>
+                <dl class="word-detail-grid">
+                  <div>
+                    <dt>来源分类</dt>
+                    <dd id="wordDetailCategoryValue">—</dd>
+                  </div>
+                  <div>
+                    <dt>来源编号</dt>
+                    <dd id="wordDetailNumbers">—</dd>
+                  </div>
+                  <div>
+                    <dt>加入单词本</dt>
+                    <dd id="wordDetailAdded">—</dd>
+                  </div>
+                  <div>
+                    <dt>当前状态</dt>
+                    <dd id="wordDetailStatus">待复习</dd>
+                  </div>
+                </dl>
+                <div class="word-detail-actions">
+                  <a class="secondary-button" id="wordDetailSourceLink" href="#vocab">回到对应摸底</a>
+                  <button class="text-button danger-text" id="removeWordButton" type="button">
+                    从单词本移除
+                  </button>
+                </div>
+              </div>
+            </article>
+          </section>
 
           <article class="vocab-review-pane" id="vocabReviewPane" hidden>
             <div class="vocab-review-bar">
@@ -252,35 +348,6 @@
               loading="eager"
             ></iframe>
           </article>
-        </section>
-
-        <section class="view" data-view="notes" aria-labelledby="notesHeading" hidden>
-          <div class="page-heading">
-            <span class="eyebrow">YOUR MARKS</span>
-            <h1 id="notesHeading">你的标记，会自己找回来。</h1>
-            <p>词篇不把标记锁在截图里。阅读器会把词、句子、段落和字符位置保存下来。</p>
-          </div>
-          <div class="notes-layout">
-            <article class="notes-card notes-card-main">
-              <span class="notes-glyph">▰</span>
-              <div>
-                <span class="eyebrow">LOCAL ANNOTATIONS</span>
-                <h2 id="markCount">0 条标记</h2>
-                <p>打开阅读器后，双击单词或拖选句子，就能使用马克笔、下划线、波浪线。</p>
-              </div>
-              <a class="secondary-button" id="openMarksReader" href="./content/">打开阅读器 <span>↗</span></a>
-            </article>
-            <article class="notes-card">
-              <span class="eyebrow">HOW IT WORKS</span>
-              <h3>标记不是装饰</h3>
-              <p>每条标记都带有文章、句子 ID、起止位置和原文。你可以把反馈直接交给 Codex，不需要靠截图猜位置。</p>
-            </article>
-            <article class="notes-card">
-              <span class="eyebrow">REVIEW</span>
-              <h3>只看错的</h3>
-              <p>当天晚上 15 分钟、D1/D3/D7 10–15 分钟，优先回看 A 层词和错词。</p>
-            </article>
-          </div>
         </section>
 
         <section class="view" data-view="settings" aria-labelledby="settingsHeading" hidden>
@@ -326,7 +393,7 @@
               <span class="eyebrow">ABOUT</span>
               <h2>词篇 <span id="aboutVersion">v0.1.0</span></h2>
               <p>一个把每日词汇变成阅读、句子和复习节奏的轻量阅读器。</p>
-              <button class="text-button danger-text" id="clearLocalButton" type="button">清除本机阅读记录</button>
+              <button class="text-button danger-text" id="clearLocalButton" type="button">清除本机阅读记录与单词本</button>
             </article>
           </div>
         </section>
@@ -345,10 +412,6 @@
       <button class="nav-item" data-view-target="library" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h5v15H5zM14 4.5h5v15h-5z" /><path d="M7.5 8h0M16.5 8h0M7.5 11h0M16.5 11h0" /></svg>
         <span>文库</span>
-      </button>
-      <button class="nav-item" data-view-target="notes" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z" /><path d="M8 9h8M8 12.5h5M8 16h7" /></svg>
-        <span>标记</span>
       </button>
       <button class="nav-item" data-view-target="settings" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19 13.5v-3l-2-.7a7 7 0 0 0-.7-1.7l.9-1.9-2.1-2.1-1.9.9a7 7 0 0 0-1.7-.7L10.5 4h-3l-.7 2a7 7 0 0 0-1.7.7l-1.9-.9-2.1 2.1.9 1.9A7 7 0 0 0 4.5 10l-2 .7v3l2 .7a7 7 0 0 0 .7 1.7l-.9 1.9 2.1 2.1 1.9-.9a7 7 0 0 0 1.7.7l.7 2h3l.7-2a7 7 0 0 0 1.7-.7l1.9.9 2.1-2.1-.9-1.9a7 7 0 0 0 .7-1.7l2-.7Z" transform="translate(1.5 0)" /></svg>

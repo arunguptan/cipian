@@ -147,6 +147,7 @@ async function main() {
     ["cet6", 1092],
   ]);
   let vocabChecked = 0;
+  let vocabCatalogWords = 0;
   try {
     const vocabManifest = await readJson(path.join(ROOT, "vocab", "manifest.json"));
     if (!/^[0-9a-f]{40}$/i.test(String(vocabManifest.sourceCommit || ""))) {
@@ -197,6 +198,66 @@ async function main() {
     if (vocabIds.size !== expectedVocabPages.size) {
       failures.push(`vocab: ${vocabIds.size}/4 pages present`);
     }
+
+    const catalogPath = path.join(ROOT, "vocab", "catalog.json");
+    const catalogBytes = await fs.readFile(catalogPath);
+    if (catalogBytes.length !== Number(vocabManifest.catalogBytes)) {
+      failures.push("vocab catalog: size mismatch");
+    }
+    if (sha256(catalogBytes) !== String(vocabManifest.catalogSha256 || "").toLowerCase()) {
+      failures.push("vocab catalog: sha256 mismatch");
+    }
+    const catalog = JSON.parse(catalogBytes.toString("utf8"));
+    if (!Array.isArray(catalog.categories) || catalog.categories.length !== 4) {
+      failures.push("vocab catalog: expected four categories");
+    } else {
+      const categoryIds = new Set();
+      const storageKeys = new Set();
+      for (const category of catalog.categories) {
+        if (!expectedVocabPages.has(category.id) || categoryIds.has(category.id)) {
+          failures.push(`vocab catalog: unexpected category ${category.id || ""}`);
+          continue;
+        }
+        categoryIds.add(category.id);
+        if (category.wordCount !== expectedVocabPages.get(category.id)) {
+          failures.push(`vocab catalog: ${category.id} word count mismatch`);
+        }
+        if (!String(category.storageKey || "").trim()) {
+          failures.push(`vocab catalog: ${category.id} storage key missing`);
+        } else if (storageKeys.has(category.storageKey)) {
+          failures.push(`vocab catalog: duplicate storage key ${category.storageKey}`);
+        } else {
+          storageKeys.add(category.storageKey);
+        }
+      }
+      if (categoryIds.size !== expectedVocabPages.size) {
+        failures.push(`vocab catalog: ${categoryIds.size}/4 categories present`);
+      }
+    }
+    if (!Array.isArray(catalog.words)) {
+      failures.push("vocab catalog: words are missing");
+    } else {
+      vocabCatalogWords = catalog.words.length;
+      if (vocabCatalogWords !== 6830) {
+        failures.push(`vocab catalog: ${vocabCatalogWords}/6830 words`);
+      }
+      const wordIds = new Set();
+      for (const word of catalog.words) {
+        if (!word.id || wordIds.has(word.id)) {
+          failures.push(`vocab catalog: duplicate or missing word ${word.id || ""}`);
+          break;
+        }
+        wordIds.add(word.id);
+        if (!expectedVocabPages.has(word.categoryId)) {
+          failures.push(`vocab catalog: ${word.id} category=${word.categoryId}`);
+          break;
+        }
+        if (!word.word || !Array.isArray(word.sourceNumbers)) {
+          failures.push(`vocab catalog: ${word.id} metadata incomplete`);
+          break;
+        }
+      }
+    }
   } catch (error) {
     failures.push(`vocab: ${error?.message || error}`);
   }
@@ -207,6 +268,7 @@ async function main() {
     releaseFiles: releaseChecked,
     contentPacks: contentChecked,
     vocabPages: vocabChecked,
+    vocabCatalogWords,
     failures,
   };
   console.log(JSON.stringify(report, null, 2));

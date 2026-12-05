@@ -2,6 +2,9 @@
   "schema": 1,
   "sourceRepository": "https://github.com/arunguptan/cipian-vocab-review",
   "sourceCommit": "85ae762a94c0eeeddd33dafa43d5497a247c1185",
+  "catalogPath": "vocab/catalog.json",
+  "catalogBytes": 1149263,
+  "catalogSha256": "d108e6824e036375d0633615761e505cf6d7b5116223946c17f6ce8fd5f80eb3",
   "pages": [
     {
       "id": "zhongkao",

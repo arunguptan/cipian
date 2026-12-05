@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from pathlib import Path
 
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import sync_playwright
 
 
@@ -67,7 +69,7 @@ def main() -> int:
             failures.append("word chips missing")
         if "/content/2026-12-04-645/reader.html" not in state["startHref"]:
             failures.append(f"reader href={state['startHref']}")
-        if state["nav"] != ["今天", "词库", "文库", "标记", "设置"]:
+        if state["nav"] != ["今天", "词库", "文库", "设置"]:
             failures.append(f"bottom navigation={state['nav']}")
         home_typography = page.evaluate(
             """() => {
@@ -114,6 +116,8 @@ def main() -> int:
         library_shot = SHOTS / f"{screenshot_prefix}_library.png"
         vocab_shot = SHOTS / f"{screenshot_prefix}_vocab.png"
         vocab_detail_shot = SHOTS / f"{screenshot_prefix}_vocab_detail.png"
+        wordbook_shot = SHOTS / f"{screenshot_prefix}_wordbook.png"
+        word_detail_shot = SHOTS / f"{screenshot_prefix}_word_detail.png"
         settings_shot = SHOTS / f"{screenshot_prefix}_settings.png"
         reader_shot = SHOTS / f"{screenshot_prefix}_reader.png"
 
@@ -138,6 +142,13 @@ def main() -> int:
             """() => ({
               visible: !document.querySelector('[data-view="vocab"]').hidden,
               hash: location.hash,
+              tabs: [...document.querySelectorAll('.vocab-switch[data-vocab-section]')].map(tab => ({
+                id: tab.dataset.vocabSection || '',
+                label: tab.textContent.trim(),
+                active: tab.getAttribute('aria-selected') === 'true'
+              })),
+              reviewVisible: !document.querySelector('#vocabReviewSection')?.hidden,
+              wordbookHidden: document.querySelector('#vocabWordbookSection')?.hidden,
               cards: [...document.querySelectorAll('.vocab-card')].map(card => ({
                 title: card.querySelector('h2')?.textContent || '',
                 href: card.href,
@@ -149,6 +160,14 @@ def main() -> int:
         )
         if not vocab["visible"] or vocab["hash"] != "#vocab":
             failures.append(f"vocab view={vocab}")
+        if [tab["id"] for tab in vocab["tabs"]] != ["review", "wordbook"]:
+            failures.append(f"vocab tabs={vocab['tabs']}")
+        if len(vocab["tabs"]) == 2 and (
+            not vocab["tabs"][0]["active"] or vocab["tabs"][1]["active"]
+        ):
+            failures.append(f"vocab default tab={vocab['tabs']}")
+        if not vocab["reviewVisible"] or not vocab["wordbookHidden"]:
+            failures.append(f"vocab default sections={vocab}")
         expected_vocab_cards = [
             ("中考基础摸底", "zhongkao"),
             ("高考增量摸底", "gaokao"),
@@ -186,6 +205,36 @@ def main() -> int:
             failures.append("stale vocabulary review entry remains")
         page.screenshot(path=str(vocab_shot), full_page=False)
 
+        page.locator('.vocab-switch[data-vocab-section="wordbook"]').click()
+        page.wait_for_function(
+            "() => location.hash === '#vocab/wordbook'",
+            timeout=5000,
+        )
+        empty_wordbook = page.evaluate(
+            """() => ({
+              hash: location.hash,
+              active: document.querySelector('.vocab-switch[data-vocab-section="wordbook"]')
+                ?.getAttribute('aria-selected'),
+              reviewHidden: document.querySelector('#vocabReviewSection')?.hidden,
+              wordbookVisible: !document.querySelector('#vocabWordbookSection')?.hidden,
+              empty: document.querySelector('#wordbookList')?.textContent.trim() || ''
+            })"""
+        )
+        if (
+            empty_wordbook["hash"] != "#vocab/wordbook"
+            or empty_wordbook["active"] != "true"
+            or not empty_wordbook["reviewHidden"]
+            or not empty_wordbook["wordbookVisible"]
+            or "还没有" not in empty_wordbook["empty"]
+        ):
+            failures.append(f"empty wordbook={empty_wordbook}")
+
+        page.locator('.vocab-switch[data-vocab-section="review"]').click()
+        page.wait_for_function(
+            "() => location.hash === '#vocab'",
+            timeout=5000,
+        )
+
         page.locator('.vocab-card[data-vocab-target="zhongkao"]').click()
         page.wait_for_function(
             "() => location.hash === '#vocab/zhongkao'",
@@ -198,7 +247,7 @@ def main() -> int:
               const frame = document.querySelector('#vocabReviewFrame');
               return {
                 hash: location.hash,
-                hubHidden: document.querySelector('#vocabHub')?.hidden,
+                hubHidden: document.querySelector('#vocabReviewSection')?.hidden,
                 paneVisible: !document.querySelector('#vocabReviewPane')?.hidden,
                 title: document.querySelector('#vocabReviewTitle')?.textContent || '',
                 framePath: new URL(frame.src).pathname,
@@ -238,7 +287,46 @@ def main() -> int:
             or frame_state["words"] != 1541
         ):
             failures.append(f"vocab embedded page={frame_state}")
+        word_buttons = frame.locator(".word")
+        marked_words = [
+            word_buttons.nth(index).text_content().strip()
+            for index in range(2)
+        ]
+        word_buttons.nth(0).click()
+        word_buttons.nth(1).click()
+        page.wait_for_timeout(150)
         page.screenshot(path=str(vocab_detail_shot), full_page=False)
+
+        page.locator('.vocab-switch[data-vocab-section="wordbook"]').click()
+        page.wait_for_function(
+            "() => location.hash === '#vocab/wordbook'",
+            timeout=5000,
+        )
+        direct_wordbook = page.evaluate(
+            """() => ({
+              total: document.querySelector('#wordbookTotal')?.textContent || '',
+              words: [...document.querySelectorAll('.wordbook-word strong')].map(n => n.textContent),
+              badge: document.querySelector('#wordbookTabCount')?.textContent || ''
+            })"""
+        )
+        if (
+            direct_wordbook["total"] != "2 词"
+            or direct_wordbook["badge"] != "2"
+            or sorted(direct_wordbook["words"]) != sorted(marked_words)
+        ):
+            failures.append(f"direct wordbook switch={direct_wordbook}")
+
+        page.locator('.vocab-switch[data-vocab-section="review"]').click()
+        page.wait_for_function(
+            "() => location.hash === '#vocab'",
+            timeout=5000,
+        )
+        page.locator('.vocab-card[data-vocab-target="zhongkao"]').click()
+        page.wait_for_function(
+            "() => location.hash === '#vocab/zhongkao'",
+            timeout=5000,
+        )
+        frame.locator(".word").first.wait_for(timeout=10000)
 
         page.locator("#vocabBackButton").click()
         page.wait_for_function(
@@ -247,17 +335,178 @@ def main() -> int:
         )
         vocab_back = page.evaluate(
             """() => ({
-              hubVisible: !document.querySelector('#vocabHub')?.hidden,
+              hubVisible: !document.querySelector('#vocabReviewSection')?.hidden,
               paneHidden: document.querySelector('#vocabReviewPane')?.hidden,
-              activeNav: document.querySelector('.nav-item.is-active span')?.textContent || ''
+              activeNav: document.querySelector('.nav-item.is-active span')?.textContent || '',
+              wordbookCount: document.querySelector('#wordbookTabCount')?.textContent || ''
             })"""
         )
         if (
             not vocab_back["hubVisible"]
             or not vocab_back["paneHidden"]
             or vocab_back["activeNav"] != "词库"
+            or vocab_back["wordbookCount"] != "2"
         ):
             failures.append(f"vocab back={vocab_back}")
+
+        page.locator('.vocab-switch[data-vocab-section="wordbook"]').click()
+        page.wait_for_function(
+            "() => location.hash === '#vocab/wordbook'",
+            timeout=5000,
+        )
+        wordbook = page.evaluate(
+            """() => ({
+              hash: location.hash,
+              total: document.querySelector('#wordbookTotal')?.textContent || '',
+              words: [...document.querySelectorAll('.wordbook-word strong')].map(n => n.textContent),
+              filters: [...document.querySelectorAll('[data-wordbook-filter]')].map(n => ({
+                id: n.dataset.wordbookFilter,
+                label: n.textContent.trim(),
+                active: n.getAttribute('aria-pressed') === 'true'
+              })),
+              shellRgb: (getComputedStyle(document.querySelector('.wordbook-shell'))
+                .backgroundColor.match(/\\d+(?:\\.\\d+)?/g) || []).slice(0, 3).map(Number),
+              overflow: document.documentElement.scrollWidth - window.innerWidth
+            })"""
+        )
+        if (
+            wordbook["hash"] != "#vocab/wordbook"
+            or wordbook["total"] != "2 词"
+            or sorted(wordbook["words"]) != sorted(marked_words)
+            or [item["id"] for item in wordbook["filters"]]
+            != ["all", "zhongkao", "gaokao", "cet4", "cet6"]
+            or not wordbook["filters"][0]["active"]
+            or len(wordbook["shellRgb"]) != 3
+            or min(wordbook["shellRgb"]) < 200
+            or wordbook["overflow"] > 1
+        ):
+            failures.append(f"wordbook={wordbook}")
+        page.screenshot(path=str(wordbook_shot), full_page=False)
+
+        with page.expect_download() as csv_download_info:
+            page.locator("#exportWordbookCsv").click()
+        csv_download = csv_download_info.value
+        csv_path = Path(csv_download.path())
+        csv_rows = list(
+            csv.reader(csv_path.read_text(encoding="utf-8-sig").splitlines())
+        )
+        csv_words = [row[0] for row in csv_rows[1:]]
+        if (
+            not csv_download.suggested_filename.startswith("cipian-wordbook-")
+            or not csv_download.suggested_filename.endswith(".csv")
+            or csv_rows[0]
+            != ["word", "category", "source_numbers", "status", "added_at"]
+            or sorted(csv_words) != sorted(marked_words)
+            or any(row[1] != "中考基础" for row in csv_rows[1:])
+        ):
+            failures.append(
+                f"wordbook csv={csv_download.suggested_filename} rows={csv_rows}"
+            )
+
+        with page.expect_download() as txt_download_info:
+            page.locator("#exportWordbookTxt").click()
+        txt_download = txt_download_info.value
+        txt_path = Path(txt_download.path())
+        txt_words = txt_path.read_text(encoding="utf-8").splitlines()
+        if (
+            not txt_download.suggested_filename.startswith("cipian-wordbook-")
+            or not txt_download.suggested_filename.endswith(".txt")
+            or sorted(txt_words) != sorted(marked_words)
+        ):
+            failures.append(
+                f"wordbook txt={txt_download.suggested_filename} words={txt_words}"
+            )
+        exports = {
+            "csv": {
+                "filename": csv_download.suggested_filename,
+                "rows": len(csv_rows) - 1,
+            },
+            "txt": {
+                "filename": txt_download.suggested_filename,
+                "rows": len(txt_words),
+            },
+        }
+        page.wait_for_timeout(2900)
+
+        detail_word = (
+            page.locator(".wordbook-word strong").first.text_content().strip()
+        )
+        page.locator(".wordbook-word").first.click()
+        page.wait_for_function(
+            "() => location.hash.startsWith('#vocab/wordbook/zhongkao/')",
+            timeout=5000,
+        )
+        word_detail = page.evaluate(
+            """() => ({
+              hash: location.hash,
+              word: document.querySelector('#wordDetailWord')?.textContent || '',
+              category: document.querySelector('#wordDetailCategoryValue')?.textContent || '',
+              level: document.querySelector('#wordDetailLevel')?.textContent || '',
+              numbers: document.querySelector('#wordDetailNumbers')?.textContent || '',
+              status: document.querySelector('#wordDetailStatus')?.textContent || '',
+              sourceHref: document.querySelector('#wordDetailSourceLink')?.getAttribute('href') || '',
+              cardRgb: (getComputedStyle(document.querySelector('.word-detail-card'))
+                .backgroundColor.match(/\\d+(?:\\.\\d+)?/g) || []).slice(0, 3).map(Number),
+              overflow: document.documentElement.scrollWidth - window.innerWidth
+            })"""
+        )
+        if (
+            word_detail["word"] != detail_word
+            or word_detail["category"] != "中考基础摸底"
+            or word_detail["level"] != "中考"
+            or not word_detail["numbers"]
+            or word_detail["status"] != "待复习"
+            or word_detail["sourceHref"] != "#vocab/zhongkao"
+            or len(word_detail["cardRgb"]) != 3
+            or min(word_detail["cardRgb"]) < 200
+            or word_detail["overflow"] > 1
+        ):
+            failures.append(f"word detail={word_detail}")
+        page.screenshot(path=str(word_detail_shot), full_page=False)
+        page.locator("#backToWordbook").click()
+        page.wait_for_function(
+            "() => location.hash === '#vocab/wordbook'",
+            timeout=5000,
+        )
+        page.locator('.wordbook-filter[data-wordbook-filter="gaokao"]').click()
+        filtered_wordbook = page.evaluate(
+            """() => ({
+              total: document.querySelector('#wordbookTotal')?.textContent || '',
+              active: document.querySelector('.wordbook-filter.is-active')?.dataset.wordbookFilter || '',
+              empty: document.querySelector('#wordbookList')?.textContent || ''
+            })"""
+        )
+        if (
+            filtered_wordbook["total"] != "0 词"
+            or filtered_wordbook["active"] != "gaokao"
+            or "没有匹配" not in filtered_wordbook["empty"]
+        ):
+            failures.append(f"filtered wordbook={filtered_wordbook}")
+        page.locator('.wordbook-filter[data-wordbook-filter="all"]').click()
+
+        page.locator(".wordbook-word").first.click()
+        page.wait_for_function(
+            "() => location.hash.startsWith('#vocab/wordbook/zhongkao/')",
+            timeout=5000,
+        )
+        page.locator("#removeWordButton").click()
+        page.wait_for_function(
+            "() => location.hash === '#vocab/wordbook'",
+            timeout=5000,
+        )
+        after_remove = page.evaluate(
+            """() => ({
+              total: document.querySelector('#wordbookTotal')?.textContent || '',
+              words: [...document.querySelectorAll('.wordbook-word strong')].map(n => n.textContent),
+              badge: document.querySelector('#wordbookTabCount')?.textContent || ''
+            })"""
+        )
+        if (
+            after_remove["total"] != "1 词"
+            or after_remove["badge"] != "1"
+            or detail_word in after_remove["words"]
+        ):
+            failures.append(f"remove word={after_remove}")
 
         page.locator('.nav-item[data-view-target="settings"]').click()
         page.wait_for_timeout(120)
@@ -275,10 +524,13 @@ def main() -> int:
         page.screenshot(path=str(settings_shot), full_page=False)
 
         page.locator("#checkUpdateButton").click()
-        page.wait_for_function(
-            "() => document.querySelector('#versionHint')?.textContent.includes('项哈希通过')",
-            timeout=12000,
-        )
+        try:
+            page.wait_for_function(
+                "() => document.querySelector('#versionHint')?.textContent.includes('项哈希通过')",
+                timeout=12000,
+            )
+        except PlaywrightTimeoutError:
+            pass
         update_check = page.evaluate(
             """() => ({
               hint: document.querySelector('#versionHint')?.textContent || '',
@@ -297,15 +549,21 @@ def main() -> int:
                 './vocab/cet6/index.html?embed=1',
                 location.href
               ).href;
+              const vocabCatalogUrl = new URL(
+                './vocab/catalog.json',
+                location.href
+              ).href;
               const cacheNames = await caches.keys();
               let cachedReader = false;
               let cachedManifest = false;
               let cachedVocabPage = false;
+              let cachedVocabCatalog = false;
               for (const name of cacheNames) {
                 const cache = await caches.open(name);
                 if (await cache.match(readerUrl)) cachedReader = true;
                 if (await cache.match('./content/manifest.json')) cachedManifest = true;
                 if (await cache.match(vocabUrl)) cachedVocabPage = true;
+                if (await cache.match(vocabCatalogUrl)) cachedVocabCatalog = true;
               }
               return {
                 supported: true,
@@ -314,7 +572,8 @@ def main() -> int:
                 controller: Boolean(navigator.serviceWorker.controller),
                 cachedReader,
                 cachedManifest,
-                cachedVocabPage
+                cachedVocabPage,
+                cachedVocabCatalog
               };
             }"""
         )
@@ -325,6 +584,7 @@ def main() -> int:
             or not sw["cachedReader"]
             or not sw["cachedManifest"]
             or not sw["cachedVocabPage"]
+            or not sw["cachedVocabCatalog"]
         ):
             failures.append(f"service worker precache={sw}")
 
@@ -351,6 +611,42 @@ def main() -> int:
         ):
             failures.append(
                 f"offline vocab={offline_vocab} words={offline_vocab_words}"
+            )
+
+        page.context.set_offline(True)
+        page.goto(f"{url}#vocab/wordbook", wait_until="domcontentloaded")
+        page.wait_for_selector(".wordbook-word", timeout=10000)
+        offline_wordbook = page.evaluate(
+            """() => ({
+              hash: location.hash,
+              total: document.querySelector('#wordbookTotal')?.textContent || '',
+              words: [...document.querySelectorAll('.wordbook-word strong')].map(n => n.textContent),
+              activeNav: document.querySelector('.nav-item.is-active span')?.textContent || ''
+            })"""
+        )
+        page.locator(".wordbook-word").first.click()
+        page.wait_for_function(
+            "() => location.hash.startsWith('#vocab/wordbook/zhongkao/')",
+            timeout=5000,
+        )
+        offline_word_detail = page.evaluate(
+            """() => ({
+              word: document.querySelector('#wordDetailWord')?.textContent || '',
+              category: document.querySelector('#wordDetailCategoryValue')?.textContent || '',
+              visible: !document.querySelector('#wordbookDetail')?.hidden
+            })"""
+        )
+        page.context.set_offline(False)
+        if (
+            offline_wordbook["hash"] != "#vocab/wordbook"
+            or offline_wordbook["total"] != "1 词"
+            or offline_wordbook["activeNav"] != "词库"
+            or offline_word_detail["word"] not in offline_wordbook["words"]
+            or offline_word_detail["category"] != "中考基础摸底"
+            or not offline_word_detail["visible"]
+        ):
+            failures.append(
+                f"offline wordbook={offline_wordbook} detail={offline_word_detail}"
             )
 
         page.context.set_offline(True)
@@ -470,6 +766,42 @@ def main() -> int:
         ):
             failures.append(f"direct vocab hash={direct_vocab}")
 
+        cet6_word = cet6_frame.locator(".word").first.text_content().strip()
+        cet6_frame.locator(".word").first.click()
+        page.locator("#vocabBackButton").click()
+        page.wait_for_function(
+            "() => location.hash === '#vocab'",
+            timeout=5000,
+        )
+        page.locator('.vocab-switch[data-vocab-section="wordbook"]').click()
+        page.wait_for_function(
+            "() => location.hash === '#vocab/wordbook'",
+            timeout=5000,
+        )
+        page.locator('.wordbook-filter[data-wordbook-filter="cet6"]').click()
+        cross_category = page.evaluate(
+            """() => ({
+              total: document.querySelector('#wordbookTotal')?.textContent || '',
+              filters: [...document.querySelectorAll('[data-wordbook-filter]')].map(n => ({
+                id: n.dataset.wordbookFilter,
+                active: n.getAttribute('aria-pressed') === 'true',
+                text: n.textContent.trim()
+              })),
+              words: [...document.querySelectorAll('.wordbook-word strong')].map(n => n.textContent)
+            })"""
+        )
+        if (
+            cross_category["total"] != "1 词"
+            or cross_category["words"] != [cet6_word]
+            or not next(
+                item for item in cross_category["filters"] if item["id"] == "cet6"
+            )["active"]
+            or "1" not in next(
+                item for item in cross_category["filters"] if item["id"] == "zhongkao"
+            )["text"]
+        ):
+            failures.append(f"cross-category wordbook={cross_category}")
+
         browser.close()
 
     failures.extend(f"console error: {error}" for error in console_errors)
@@ -484,6 +816,11 @@ def main() -> int:
         "vocabDetail": vocab_detail,
         "vocabEmbeddedPage": frame_state,
         "vocabBack": vocab_back,
+        "wordbook": wordbook,
+        "wordDetail": word_detail,
+        "wordbookFiltered": filtered_wordbook,
+        "wordbookAfterRemove": after_remove,
+        "wordbookExports": exports,
         "settings": settings,
         "reader": reader,
         "serviceWorker": sw,
@@ -495,13 +832,18 @@ def main() -> int:
             **offline_vocab,
             "words": offline_vocab_words,
         },
+        "offlineWordbook": offline_wordbook,
+        "offlineWordDetail": offline_word_detail,
         "directVocab": direct_vocab,
+        "crossCategoryWordbook": cross_category,
         "offline": offline,
         "screenshots": [
             str(today_shot),
             str(library_shot),
             str(vocab_shot),
             str(vocab_detail_shot),
+            str(wordbook_shot),
+            str(word_detail_shot),
             str(settings_shot),
             str(reader_shot),
         ],
