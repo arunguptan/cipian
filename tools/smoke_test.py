@@ -52,6 +52,11 @@ def main() -> int:
             "() => document.querySelector('#heroTitle')?.textContent.includes('Who Should Pay')",
             timeout=5000,
         )
+        content_ready_ms = page.evaluate(
+            """() => performance.now()"""
+        )
+        if content_ready_ms > 5000:
+            failures.append(f"first content load too slow={content_ready_ms:.0f}ms")
 
         state = page.evaluate(
             """() => ({
@@ -618,13 +623,20 @@ def main() -> int:
         if "12 项哈希通过" not in update_check["hint"]:
             failures.append(f"update check={update_check}")
 
+        page.goto(f"{url}?startup-regression=1", wait_until="domcontentloaded")
+        page.wait_for_function(
+            "() => document.querySelector('#heroTitle')?.textContent.includes('Who Should Pay')",
+            timeout=5000,
+        )
+        page.goto(url, wait_until="networkidle")
+
         sw = page.evaluate(
             """async () => {
               if (!('serviceWorker' in navigator)) return { supported: false };
               const registration = await navigator.serviceWorker.ready;
               const readerUrl = document.querySelector('#startReading')?.href || '';
               const vocabUrl = new URL(
-                './vocab/cet6/index.html?embed=1',
+                './vocab/cet6/index.html',
                 location.href
               ).href;
               const vocabCatalogUrl = new URL(
@@ -677,10 +689,41 @@ def main() -> int:
             or not sw["cachedManifest"]
             or not sw["cachedVocabPage"]
             or not sw["cachedVocabCatalog"]
-            or not sw["cachedPersonalSeed"]
-            or not sw["cachedWordDetails"]
         ):
             failures.append(f"service worker precache={sw}")
+
+        page.evaluate(
+            """async () => {
+              const urls = [
+                new URL('./personal/seed-gaokao-855.json', location.href).href,
+                new URL('./personal/word-details.json', location.href).href
+              ];
+              await Promise.all(urls.map(url => fetch(url, { cache: 'no-store' })));
+              await new Promise(resolve => setTimeout(resolve, 800));
+            }"""
+        )
+        deferred_cache = page.evaluate(
+            """async () => {
+              const seedUrl = new URL(
+                './personal/seed-gaokao-855.json',
+                location.href
+              ).href;
+              const detailsUrl = new URL(
+                './personal/word-details.json',
+                location.href
+              ).href;
+              let cachedSeed = false;
+              let cachedDetails = false;
+              for (const name of await caches.keys()) {
+                const cache = await caches.open(name);
+                if (await cache.match(seedUrl)) cachedSeed = true;
+                if (await cache.match(detailsUrl)) cachedDetails = true;
+              }
+              return { cachedSeed, cachedDetails };
+            }"""
+        )
+        if not deferred_cache["cachedSeed"] or not deferred_cache["cachedDetails"]:
+            failures.append(f"deferred detail cache={deferred_cache}")
 
         page.context.set_offline(True)
         page.goto(f"{url}#vocab/cet6", wait_until="domcontentloaded")
@@ -919,6 +962,24 @@ def main() -> int:
         ):
             failures.append(f"cross-category wordbook={cross_category}")
 
+        update_context = browser.new_context(
+            viewport={"width": 390, "height": 844},
+            service_workers="block",
+        )
+        update_page = update_context.new_page()
+        update_page.route("**/release.json*", lambda route: route.abort())
+        update_page.route("**/version.json*", lambda route: route.abort())
+        update_page.goto(f"{url}#settings", wait_until="domcontentloaded")
+        update_page.wait_for_function(
+            """() => {
+              const text = document.querySelector('#versionHint')?.textContent || '';
+              return text.startsWith('当前 v') && !text.includes('载入中');
+            }""",
+            timeout=3000,
+        )
+        offline_version_hint = update_page.locator("#versionHint").text_content()
+        update_context.close()
+
         browser.close()
 
     failures.extend(f"console error: {error}" for error in console_errors)
@@ -941,6 +1002,7 @@ def main() -> int:
         "settings": settings,
         "reader": reader,
         "serviceWorker": sw,
+        "deferredDetailCache": deferred_cache,
         "pwaManifest": manifest,
         "updateCheck": update_check,
         "homeNavigation": home_navigation,
@@ -953,6 +1015,7 @@ def main() -> int:
         "offlineWordDetail": offline_word_detail,
         "directVocab": direct_vocab,
         "crossCategoryWordbook": cross_category,
+        "offlineVersionHint": offline_version_hint,
         "offline": offline,
         "screenshots": [
             str(today_shot),

@@ -1,4 +1,4 @@
-const APP_VERSION = "0.6.0";
+const APP_VERSION = "0.6.1";
 const CONTENT_SOURCE_KEY = "cipian:content-source";
 const PROGRESS_KEY = "cipian:progress";
 const LAST_PACK_KEY = "cipian:last-pack";
@@ -8,6 +8,8 @@ const VOCAB_CATALOG_CACHE_KEY = "cipian:vocab-catalog-v1";
 const PERSONAL_SEED_KEY = "cipian:personal-seed-v1";
 const PERSONAL_SEED_PATH = "./personal/seed-gaokao-855.json";
 const WORD_DETAILS_PATH = "./personal/word-details.json";
+const CONTENT_CACHE_KEY = "cipian:manifest-cache";
+const STARTUP_TIMEOUT_MS = 6000;
 const VIEW_NAMES = ["today", "vocab", "library", "settings"];
 const VOCAB_SOURCE_IDS = ["zhongkao", "gaokao", "cet4", "cet6"];
 const VOCAB_REVIEWS = {
@@ -54,6 +56,76 @@ function writeJson(key, value) {
   } catch {
     /* storage may be unavailable in private mode */
   }
+}
+
+function withTimeout(promise, milliseconds, fallback) {
+  let timer;
+  const timeout = new Promise((resolve) => {
+    timer = setTimeout(() => resolve(fallback), milliseconds);
+  });
+  return Promise.race([
+    Promise.resolve(promise).finally(() => clearTimeout(timer)),
+    timeout,
+  ]);
+}
+
+function showStartupFailure() {
+  const heroTitle = $("#heroTitle");
+  const heroSummary = $("#heroSummary");
+  if (heroTitle && !state.packs.length) {
+    heroTitle.textContent = "内容暂时没有载入。";
+  }
+  if (heroSummary) {
+    heroSummary.textContent =
+      "请检查网络后点右上角同步；已缓存的阅读内容仍可离线打开。";
+  }
+}
+
+function scheduleStartupFallback() {
+  return setTimeout(() => {
+    if (!state.packs.length) showStartupFailure();
+  }, STARTUP_TIMEOUT_MS + 1000);
+}
+
+function reportNonFatalError(error) {
+  console.warn("[词篇] 次要功能暂不可用", error);
+}
+
+async function checkForWaitingWorker(registration) {
+  if (registration.waiting) {
+    registration.waiting.postMessage({ type: "SKIP_WAITING" });
+  }
+  registration.addEventListener("updatefound", () => {
+    const worker = registration.installing;
+    if (!worker) return;
+    worker.addEventListener("statechange", () => {
+      if (worker.state === "installed" && navigator.serviceWorker.controller) {
+        worker.postMessage({ type: "SKIP_WAITING" });
+      }
+    });
+  });
+}
+
+async function settleBackground(promises) {
+  const results = await Promise.allSettled(promises);
+  for (const result of results) {
+    if (result.status === "rejected") reportNonFatalError(result.reason);
+  }
+}
+
+function startInit() {
+  init().catch((error) => {
+    console.error(error);
+    showStartupFailure();
+    setConnectionUi();
+    toast("启动失败，请刷新页面");
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", startInit, { once: true });
+} else {
+  startInit();
 }
 
 function normalizeSource(value) {
@@ -858,8 +930,7 @@ function renderManifest() {
 }
 
 async function loadContent({ force = false } = {}) {
-  const cacheKey = "cipian:manifest-cache";
-  const cached = readJson(cacheKey, null);
+  const cached = readJson(CONTENT_CACHE_KEY, null);
   if (cached && !force) {
     state.manifest = cached;
     renderManifest();
@@ -867,11 +938,16 @@ async function loadContent({ force = false } = {}) {
 
   const url = `${resolveContentUrl("manifest.json")}?t=${Date.now()}`;
   try {
-    const response = await fetch(url, { cache: "no-store" });
+    const response = await withTimeout(
+      fetch(url, { cache: "no-store" }),
+      STARTUP_TIMEOUT_MS,
+      null
+    );
+    if (!response) throw new Error("内容清单请求超时");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const manifest = await response.json();
     state.manifest = manifest;
-    writeJson(cacheKey, manifest);
+    writeJson(CONTENT_CACHE_KEY, manifest);
     localStorage.setItem(LAST_SYNC_KEY, new Date().toISOString());
     renderManifest();
     setConnectionUi();
@@ -959,17 +1035,32 @@ function removeWordFromWordbook(categoryId, wordKey) {
 }
 
 async function checkAppUpdate({ manual = false } = {}) {
+  const versionHint = $("#versionHint");
+  if (versionHint) {
+    versionHint.textContent = `当前 v${APP_VERSION}`;
+  }
+  if (manual) toast("正在检查应用更新…");
   try {
-    let response = await fetch(`./release.json?t=${Date.now()}`, { cache: "no-store" });
-    if (!response.ok) {
-      response = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
+    let response = await withTimeout(
+      fetch(`./release.json?t=${Date.now()}`, { cache: "no-store" }),
+      STARTUP_TIMEOUT_MS,
+      null
+    );
+    if (!response?.ok) {
+      response = await withTimeout(
+        fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" }),
+        STARTUP_TIMEOUT_MS,
+        null
+      );
     }
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!response?.ok) throw new Error("版本清单不可用");
     const remote = await response.json();
     const current = APP_VERSION;
     const updateAvailable = Boolean(remote.version && remote.version !== current);
     const registration = await navigator.serviceWorker?.getRegistration();
-    if (registration) await registration.update();
+    if (registration) {
+      await withTimeout(registration.update(), STARTUP_TIMEOUT_MS, null);
+    }
     let hashStatus = "";
     if (manual && remote.files?.length) {
       try {
@@ -977,10 +1068,14 @@ async function checkAppUpdate({ manual = false } = {}) {
           if (!/^[\w./-]+$/.test(file.path || "") || file.path.includes("..")) {
             throw new Error(`非法发布路径：${file.path}`);
           }
-          const asset = await fetch(`./${file.path}?verify=${encodeURIComponent(remote.version)}`, {
-            cache: "no-store",
-          });
-          if (!asset.ok) throw new Error(`资源不可用：${file.path}`);
+          const asset = await withTimeout(
+            fetch(`./${file.path}?verify=${encodeURIComponent(remote.version)}`, {
+              cache: "no-store",
+            }),
+            STARTUP_TIMEOUT_MS * 2,
+            null
+          );
+          if (!asset?.ok) throw new Error(`资源不可用：${file.path}`);
           const bytes = await asset.arrayBuffer();
           const digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)))
             .map((byte) => byte.toString(16).padStart(2, "0"))
@@ -999,10 +1094,12 @@ async function checkAppUpdate({ manual = false } = {}) {
     } else if (updateAvailable) {
       toast(`发现新版本 v${remote.version}，刷新后生效`);
     }
-    $("#versionHint").textContent = `当前 v${current} · ${remote.build || remote.generatedAt?.slice(0, 10) || "本地构建"}${hashStatus}`;
+    if (versionHint) {
+      versionHint.textContent = `当前 v${current} · ${remote.build || remote.generatedAt?.slice(0, 10) || "本地构建"}${hashStatus}`;
+    }
   } catch {
     if (manual) toast("暂时无法检查应用更新");
-    $("#versionHint").textContent = `当前 v${APP_VERSION} · 离线可用`;
+    if (versionHint) versionHint.textContent = `当前 v${APP_VERSION} · 离线可用`;
   }
 }
 
@@ -1097,6 +1194,7 @@ function initSettings() {
   $("#contentSourceInput").value = savedSource === "./content" ? "" : savedSource;
   $("#contentSourceHint").textContent = `当前：${state.contentSource}`;
   $("#aboutVersion").textContent = `v${APP_VERSION}`;
+  $("#versionHint").textContent = `当前 v${APP_VERSION}`;
 
   $("#saveSourceButton").addEventListener("click", () => {
     const value = normalizeSource($("#contentSourceInput").value || "./content");
@@ -1150,14 +1248,25 @@ async function initServiceWorker() {
   if (!("serviceWorker" in navigator)) return;
   const hadController = Boolean(navigator.serviceWorker.controller);
   try {
-    await navigator.serviceWorker.register("./sw.js");
-    await navigator.serviceWorker.ready;
+    const registration = await withTimeout(
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }),
+      STARTUP_TIMEOUT_MS,
+      null
+    );
+    if (!registration) return;
+    await checkForWaitingWorker(registration);
+    const ready = await withTimeout(navigator.serviceWorker.ready, STARTUP_TIMEOUT_MS, null);
+    if (!ready) return;
     if (!navigator.serviceWorker.controller) {
-      const ready = await navigator.serviceWorker.ready;
       if (ready.active) ready.active.postMessage({ type: "CLAIM" });
     }
     navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (hadController) toast("应用已更新，刷新后生效");
+      const reloadKey = "cipian:controller-reloaded-at";
+      const lastReload = Number(sessionStorage.getItem(reloadKey) || 0);
+      if (hadController && Date.now() - lastReload > 10_000) {
+        sessionStorage.setItem(reloadKey, String(Date.now()));
+        location.reload();
+      }
     });
   } catch {
     /* offline cache is optional for the first render */
@@ -1165,6 +1274,7 @@ async function initServiceWorker() {
 }
 
 async function init() {
+  const startupFallback = scheduleStartupFallback();
   const route = routeFromHash();
   setView(route.view, {
     syncHash: false,
@@ -1179,12 +1289,20 @@ async function init() {
   setConnectionUi();
   window.addEventListener("online", setConnectionUi);
   window.addEventListener("offline", setConnectionUi);
-  await initServiceWorker();
-  await checkAppUpdate();
-  await Promise.all([loadContent(), loadVocabCatalog()]);
+  const contentReady = loadContent();
+  const vocabReady = loadVocabCatalog();
+  const secondaryReady = Promise.all([
+    initServiceWorker(),
+    checkAppUpdate(),
+  ]);
+  await Promise.allSettled([
+    withTimeout(contentReady, STARTUP_TIMEOUT_MS, null),
+    withTimeout(vocabReady, STARTUP_TIMEOUT_MS * 2, null),
+  ]);
+  clearTimeout(startupFallback);
   if (!state.packs.length) {
-    toast("内容包为空，请先运行 tools/ingest-pack.mjs");
+    showStartupFailure();
+    toast("内容暂时没有载入，请点右上角同步");
   }
+  await withTimeout(settleBackground([secondaryReady]), STARTUP_TIMEOUT_MS, null);
 }
-
-init();

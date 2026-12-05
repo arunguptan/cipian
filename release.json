@@ -1,13 +1,13 @@
 {
   "product": "词篇",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "channel": "stable",
-  "generatedAt": "2026-12-05T14:13:17.385Z",
+  "generatedAt": "2026-12-05T14:40:35.480Z",
   "files": [
     {
       "path": "index.html",
-      "bytes": 21077,
-      "sha256": "99204eefe7ce7a9af358d5244e5c0fa4e9a6b72260d89b5f794dbc3f86db2260"
+      "bytes": 21072,
+      "sha256": "a2b7848dc076fb735a59467a5cd189f6d42c118e5a64d7a228e83899ca5b8b01"
     },
     {
       "path": "styles.css",
@@ -16,13 +16,13 @@
     },
     {
       "path": "app.js",
-      "bytes": 39593,
-      "sha256": "a96272eb50ebd4bdca6e5b89e04f9684bdbbd4e5571cbadc204a28a8d2796721"
+      "bytes": 43090,
+      "sha256": "4563d3a13f139836638ea816ab68d56c918cc23ab306caec6cb6be50f958b84d"
     },
     {
       "path": "sw.js",
-      "bytes": 3691,
-      "sha256": "004a2f26a34eda1f8a90991f9a3fc0013e55f908453d1d3eb828ea74eaafa97b"
+      "bytes": 4769,
+      "sha256": "e0e1119be8ef882d0b7afdc093faf6b8a4e8fd1914c4b02f72d58a260f52292c"
     },
     {
       "path": "manifest.webmanifest",
@@ -32,7 +32,7 @@
     {
       "path": "version.json",
       "bytes": 73,
-      "sha256": "531d58566b5c379bc108dd28190c935a66977d16660af425eaaa5b7ceb49fb69"
+      "sha256": "a4872fedbae44787ba19f8b939f8d2d637080f9018bcc139529535b46819fbd7"
     },
     {
       "path": "personal/seed-gaokao-855.json",

@@ -2,7 +2,7 @@
 
 把每天背的单词，变成当天能读完的文章、长难句和复习节奏。
 
-当前生产版本：`v0.6.0`。
+当前生产版本：`v0.6.1`。
 
 ## 个人静态版
 
@@ -149,6 +149,7 @@ py -3.13 tools\smoke_test.py
 - 文库和设置切换；
 - 阅读器 23 篇文章与统一选区面板；
 - Service Worker 注册；
+- 版本号先本地显示，更新检查或 Service Worker 卡住时不再停留在“版本载入中”；
 - 最新阅读器在首次安装后即预缓存；
 - 全新离线导航仍能打开阅读器和统一选区面板；
 - 发布清单与内容 reader SHA-256 全部匹配。
@@ -158,7 +159,7 @@ py -3.13 tools\smoke_test.py
 每次改完界面或逻辑，用版本号生成应用发布清单：
 
 ```powershell
-node tools\release.mjs --version 0.5.0
+node tools\release.mjs --version 0.6.1
 ```
 
 脚本会同步更新 `version.json`、`app.js` 和 Service Worker 缓存版本，生成 `release.json` 与 `SHA256SUMS.txt`。`tools/build-site.mjs` 会生成独立的 `dist/`；把 `dist/` 部署到静态站后，手机端会检查 `release.json` 并刷新 Service Worker。
