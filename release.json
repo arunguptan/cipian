@@ -2,7 +2,7 @@
   "product": "词篇",
   "version": "0.5.0",
   "channel": "stable",
-  "generatedAt": "2026-12-05T11:56:45.787Z",
+  "generatedAt": "2026-12-05T12:07:23.024Z",
   "files": [
     {
       "path": "index.html",
@@ -36,8 +36,8 @@
     },
     {
       "path": "personal/seed-gaokao-855.json",
-      "bytes": 98137,
-      "sha256": "b30d981abc0e9687dfdb9f261cd60c553d32c6f8e360831634a6ba1b9c8c9d0c"
+      "bytes": 92127,
+      "sha256": "78b9a3cee91217e7b5402826399f872b428a235d8a1c036ca35d0c477c593682"
     },
     {
       "path": "assets/icon.svg",

@@ -21,6 +21,13 @@ const ASSETS = [
   "assets/icon-192.png",
   "assets/icon-512.png",
 ];
+const TEXT_EXTENSIONS = new Set([
+  ".css",
+  ".html",
+  ".js",
+  ".json",
+  ".webmanifest",
+]);
 
 function option(name) {
   const index = process.argv.indexOf(name);
@@ -29,6 +36,21 @@ function option(name) {
 
 function sha256(buffer) {
   return crypto.createHash("sha256").update(buffer).digest("hex");
+}
+
+async function readReleaseBytes(relative, absolute) {
+  const bytes = await fs.readFile(absolute);
+  if (!TEXT_EXTENSIONS.has(path.extname(relative).toLowerCase())) {
+    return bytes;
+  }
+  const normalized = Buffer.from(
+    bytes.toString("utf8").replaceAll("\r\n", "\n"),
+    "utf8"
+  );
+  if (!bytes.equals(normalized)) {
+    await fs.writeFile(absolute, normalized);
+  }
+  return normalized;
 }
 
 async function main() {
@@ -77,7 +99,7 @@ async function main() {
   const lines = [];
   for (const relative of ASSETS) {
     const absolute = path.join(ROOT, relative);
-    const bytes = await fs.readFile(absolute);
+    const bytes = await readReleaseBytes(relative, absolute);
     const digest = sha256(bytes);
     files.push({ path: relative, bytes: bytes.length, sha256: digest });
     lines.push(`${digest}  ${relative}`);
