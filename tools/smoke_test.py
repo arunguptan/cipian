@@ -147,19 +147,18 @@ def main() -> int:
         if not vocab["visible"] or vocab["hash"] != "#vocab":
             failures.append(f"vocab view={vocab}")
         expected_vocab_cards = [
-            ("中考基础摸底", "/cipian-vocab-review/"),
-            ("高考增量摸底", "/cipian-vocab-review/gaokao/"),
-            ("四级增量摸底", "/cipian-vocab-review/cet4/"),
-            ("六级增量摸底", "/cipian-vocab-review/cet6/"),
+            ("中考基础摸底", "https://arunguptan.github.io/cipian-vocab-review/"),
+            ("高考增量摸底", "https://arunguptan.github.io/cipian-vocab-review/gaokao/"),
+            ("四级增量摸底", "https://arunguptan.github.io/cipian-vocab-review/cet4/"),
+            ("六级增量摸底", "https://arunguptan.github.io/cipian-vocab-review/cet6/"),
         ]
         if [card["title"] for card in vocab["cards"]] != [
             title for title, _ in expected_vocab_cards
         ]:
             failures.append(f"vocab cards={vocab['cards']}")
-        if any(
-            not card["href"].endswith(path)
-            for card, (_, path) in zip(vocab["cards"], expected_vocab_cards)
-        ):
+        if [card["href"] for card in vocab["cards"]] != [
+            href for _, href in expected_vocab_cards
+        ]:
             failures.append(f"vocab links={vocab['cards']}")
         if (
             len(vocab["cards"]) != 4
