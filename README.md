@@ -2,7 +2,21 @@
 
 把每天背的单词，变成当天能读完的文章、长难句和复习节奏。
 
-当前生产版本：`v0.4.0`。
+当前生产版本：`v0.5.0`。
+
+## 个人静态版
+
+词篇现在是纯静态的个人学习站，不需要账号，也没有云端数据库：
+
+- 首次打开会把内置的 855 个高考生词写入当前浏览器的单词本；
+- 这 855 个词来自 `gaokao_uncertain_2026-12-04`，全部命中词库目录；
+- 之后新增、移除、搜索和导出都在当前设备完成；
+- 不同手机或浏览器之间不会自动同步，换设备后会从同一份 855 词基线重新开始；
+- 服务端只负责托管静态文件，不保存账号、密码或个人单词。
+
+内置基线在 `personal/seed-gaokao-855.json`。种子 ID 用于保证已移除的词不会在
+每次刷新时重新出现；以后提供新的词表基线时，应生成新的种子 ID，而不是覆盖用户
+的移除记录。
 
 ## 先跑起来
 
@@ -140,7 +154,7 @@ py -3.13 tools\smoke_test.py
 每次改完界面或逻辑，用版本号生成应用发布清单：
 
 ```powershell
-node tools\release.mjs --version 0.1.1
+node tools\release.mjs --version 0.5.0
 ```
 
 脚本会同步更新 `version.json`、`app.js` 和 Service Worker 缓存版本，生成 `release.json` 与 `SHA256SUMS.txt`。`tools/build-site.mjs` 会生成独立的 `dist/`；把 `dist/` 部署到静态站后，手机端会检查 `release.json` 并刷新 Service Worker。
@@ -196,6 +210,8 @@ node tools\release.mjs --version 0.1.1
     <date>-<count>/
       manifest.json
       reader.html
+  personal/
+    seed-gaokao-855.json
   vocab/
     manifest.json
     catalog.json
@@ -224,6 +240,7 @@ node tools\release.mjs --version 0.1.1
 这是可安装的移动优先 PWA，不是 App Store 原生包。它已经覆盖：
 
 - 今日阅读入口；
+- 个人静态版内置 855 个高考生词，无需账号；
 - 内容包列表和搜索；
 - 中考基础摸底、高考增量摸底、四级增量摸底、六级增量摸底四个入口；
 - 按来源分类的本地单词本、单词详情与 CSV/TXT 导出；
@@ -232,6 +249,9 @@ node tools\release.mjs --version 0.1.1
 - 内容源配置；
 - 应用版本检查；
 - 离线缓存和安装提示。
+
+单词本采用本机存储，不提供跨设备同步。需要多设备一致时，应另行设计带认证的
+云端同步方案，不能把密码或长期密钥放进静态网页。
 
 “发单词文件自动生成文章”由 `tools/pipeline.mjs` 调用现有
 `_daily_reading` 流水线完成；词篇负责接收、同步和展示成品包。服务端自动化入口

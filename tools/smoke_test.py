@@ -14,6 +14,14 @@ SHOTS = ROOT / "screenshots"
 DEFAULT_URL = "http://127.0.0.1:4173/"
 
 
+def wordbook_report(value: dict) -> dict:
+    summary = dict(value)
+    words = summary.pop("words", [])
+    summary["wordCount"] = len(words)
+    summary["sampleWords"] = words[:8]
+    return summary
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", default=DEFAULT_URL)
@@ -210,24 +218,37 @@ def main() -> int:
             "() => location.hash === '#vocab/wordbook'",
             timeout=5000,
         )
-        empty_wordbook = page.evaluate(
+        page.wait_for_function(
+            "() => document.querySelector('#wordbookTotal')?.textContent === '855 词'",
+            timeout=5000,
+        )
+        seeded_wordbook = page.evaluate(
             """() => ({
               hash: location.hash,
               active: document.querySelector('.vocab-switch[data-vocab-section="wordbook"]')
                 ?.getAttribute('aria-selected'),
               reviewHidden: document.querySelector('#vocabReviewSection')?.hidden,
               wordbookVisible: !document.querySelector('#vocabWordbookSection')?.hidden,
-              empty: document.querySelector('#wordbookList')?.textContent.trim() || ''
+              total: document.querySelector('#wordbookTotal')?.textContent || '',
+              badge: document.querySelector('#wordbookTabCount')?.textContent || '',
+              words: [...document.querySelectorAll('.wordbook-word strong')].map(n => n.textContent),
+              seedId: localStorage.getItem('cipian:personal-seed-v1')
             })"""
         )
         if (
-            empty_wordbook["hash"] != "#vocab/wordbook"
-            or empty_wordbook["active"] != "true"
-            or not empty_wordbook["reviewHidden"]
-            or not empty_wordbook["wordbookVisible"]
-            or "还没有" not in empty_wordbook["empty"]
+            seeded_wordbook["hash"] != "#vocab/wordbook"
+            or seeded_wordbook["active"] != "true"
+            or not seeded_wordbook["reviewHidden"]
+            or not seeded_wordbook["wordbookVisible"]
+            or seeded_wordbook["total"] != "855 词"
+            or seeded_wordbook["badge"] != "855"
+            or len(seeded_wordbook["words"]) != 855
+            or "abrupt" not in seeded_wordbook["words"]
+            or "zipper" not in seeded_wordbook["words"]
+            or seeded_wordbook["seedId"]
+            != "kongzero-gaokao-uncertain-2026-12-04-v1"
         ):
-            failures.append(f"empty wordbook={empty_wordbook}")
+            failures.append(f"seeded wordbook={seeded_wordbook}")
 
         page.locator('.vocab-switch[data-vocab-section="review"]').click()
         page.wait_for_function(
@@ -302,6 +323,10 @@ def main() -> int:
             "() => location.hash === '#vocab/wordbook'",
             timeout=5000,
         )
+        page.wait_for_function(
+            "() => document.querySelector('#wordbookTotal')?.textContent === '857 词'",
+            timeout=5000,
+        )
         direct_wordbook = page.evaluate(
             """() => ({
               total: document.querySelector('#wordbookTotal')?.textContent || '',
@@ -310,9 +335,10 @@ def main() -> int:
             })"""
         )
         if (
-            direct_wordbook["total"] != "2 词"
-            or direct_wordbook["badge"] != "2"
-            or sorted(direct_wordbook["words"]) != sorted(marked_words)
+            direct_wordbook["total"] != "857 词"
+            or direct_wordbook["badge"] != "857"
+            or len(direct_wordbook["words"]) != 857
+            or not all(word in direct_wordbook["words"] for word in marked_words)
         ):
             failures.append(f"direct wordbook switch={direct_wordbook}")
 
@@ -345,13 +371,17 @@ def main() -> int:
             not vocab_back["hubVisible"]
             or not vocab_back["paneHidden"]
             or vocab_back["activeNav"] != "词库"
-            or vocab_back["wordbookCount"] != "2"
+            or vocab_back["wordbookCount"] != "857"
         ):
             failures.append(f"vocab back={vocab_back}")
 
         page.locator('.vocab-switch[data-vocab-section="wordbook"]').click()
         page.wait_for_function(
             "() => location.hash === '#vocab/wordbook'",
+            timeout=5000,
+        )
+        page.wait_for_function(
+            "() => document.querySelector('#wordbookTotal')?.textContent === '857 词'",
             timeout=5000,
         )
         wordbook = page.evaluate(
@@ -371,11 +401,15 @@ def main() -> int:
         )
         if (
             wordbook["hash"] != "#vocab/wordbook"
-            or wordbook["total"] != "2 词"
-            or sorted(wordbook["words"]) != sorted(marked_words)
+            or wordbook["total"] != "857 词"
+            or len(wordbook["words"]) != 857
+            or not all(word in wordbook["words"] for word in marked_words)
             or [item["id"] for item in wordbook["filters"]]
             != ["all", "zhongkao", "gaokao", "cet4", "cet6"]
             or not wordbook["filters"][0]["active"]
+            or "857" not in wordbook["filters"][0]["label"]
+            or "2" not in wordbook["filters"][1]["label"]
+            or "855" not in wordbook["filters"][2]["label"]
             or len(wordbook["shellRgb"]) != 3
             or min(wordbook["shellRgb"]) < 200
             or wordbook["overflow"] > 1
@@ -383,6 +417,11 @@ def main() -> int:
             failures.append(f"wordbook={wordbook}")
         page.screenshot(path=str(wordbook_shot), full_page=False)
 
+        page.locator('.wordbook-filter[data-wordbook-filter="zhongkao"]').click()
+        page.wait_for_function(
+            "() => document.querySelector('#wordbookTotal')?.textContent === '2 词'",
+            timeout=5000,
+        )
         with page.expect_download() as csv_download_info:
             page.locator("#exportWordbookCsv").click()
         csv_download = csv_download_info.value
@@ -468,7 +507,7 @@ def main() -> int:
             "() => location.hash === '#vocab/wordbook'",
             timeout=5000,
         )
-        page.locator('.wordbook-filter[data-wordbook-filter="gaokao"]').click()
+        page.locator('.wordbook-filter[data-wordbook-filter="cet4"]').click()
         filtered_wordbook = page.evaluate(
             """() => ({
               total: document.querySelector('#wordbookTotal')?.textContent || '',
@@ -478,11 +517,11 @@ def main() -> int:
         )
         if (
             filtered_wordbook["total"] != "0 词"
-            or filtered_wordbook["active"] != "gaokao"
+            or filtered_wordbook["active"] != "cet4"
             or "没有匹配" not in filtered_wordbook["empty"]
         ):
             failures.append(f"filtered wordbook={filtered_wordbook}")
-        page.locator('.wordbook-filter[data-wordbook-filter="all"]').click()
+        page.locator('.wordbook-filter[data-wordbook-filter="zhongkao"]').click()
 
         page.locator(".wordbook-word").first.click()
         page.wait_for_function(
@@ -503,7 +542,8 @@ def main() -> int:
         )
         if (
             after_remove["total"] != "1 词"
-            or after_remove["badge"] != "1"
+            or after_remove["badge"] != "856"
+            or len(after_remove["words"]) != 1
             or detail_word in after_remove["words"]
         ):
             failures.append(f"remove word={after_remove}")
@@ -537,7 +577,7 @@ def main() -> int:
               toast: document.querySelector('#toast')?.textContent || ''
             })"""
         )
-        if "10 项哈希通过" not in update_check["hint"]:
+        if "11 项哈希通过" not in update_check["hint"]:
             failures.append(f"update check={update_check}")
 
         sw = page.evaluate(
@@ -553,17 +593,23 @@ def main() -> int:
                 './vocab/catalog.json',
                 location.href
               ).href;
+              const personalSeedUrl = new URL(
+                './personal/seed-gaokao-855.json',
+                location.href
+              ).href;
               const cacheNames = await caches.keys();
               let cachedReader = false;
               let cachedManifest = false;
               let cachedVocabPage = false;
               let cachedVocabCatalog = false;
+              let cachedPersonalSeed = false;
               for (const name of cacheNames) {
                 const cache = await caches.open(name);
                 if (await cache.match(readerUrl)) cachedReader = true;
                 if (await cache.match('./content/manifest.json')) cachedManifest = true;
                 if (await cache.match(vocabUrl)) cachedVocabPage = true;
                 if (await cache.match(vocabCatalogUrl)) cachedVocabCatalog = true;
+                if (await cache.match(personalSeedUrl)) cachedPersonalSeed = true;
               }
               return {
                 supported: true,
@@ -573,7 +619,8 @@ def main() -> int:
                 cachedReader,
                 cachedManifest,
                 cachedVocabPage,
-                cachedVocabCatalog
+                cachedVocabCatalog,
+                cachedPersonalSeed
               };
             }"""
         )
@@ -585,6 +632,7 @@ def main() -> int:
             or not sw["cachedManifest"]
             or not sw["cachedVocabPage"]
             or not sw["cachedVocabCatalog"]
+            or not sw["cachedPersonalSeed"]
         ):
             failures.append(f"service worker precache={sw}")
 
@@ -616,6 +664,11 @@ def main() -> int:
         page.context.set_offline(True)
         page.goto(f"{url}#vocab/wordbook", wait_until="domcontentloaded")
         page.wait_for_selector(".wordbook-word", timeout=10000)
+        page.locator('.wordbook-filter[data-wordbook-filter="all"]').click()
+        page.wait_for_function(
+            "() => document.querySelector('#wordbookTotal')?.textContent === '856 词'",
+            timeout=5000,
+        )
         offline_wordbook = page.evaluate(
             """() => ({
               hash: location.hash,
@@ -626,11 +679,12 @@ def main() -> int:
         )
         page.locator(".wordbook-word").first.click()
         page.wait_for_function(
-            "() => location.hash.startsWith('#vocab/wordbook/zhongkao/')",
+            "() => location.hash.startsWith('#vocab/wordbook/')",
             timeout=5000,
         )
         offline_word_detail = page.evaluate(
             """() => ({
+              hash: location.hash,
               word: document.querySelector('#wordDetailWord')?.textContent || '',
               category: document.querySelector('#wordDetailCategoryValue')?.textContent || '',
               visible: !document.querySelector('#wordbookDetail')?.hidden
@@ -639,10 +693,11 @@ def main() -> int:
         page.context.set_offline(False)
         if (
             offline_wordbook["hash"] != "#vocab/wordbook"
-            or offline_wordbook["total"] != "1 词"
+            or offline_wordbook["total"] != "856 词"
             or offline_wordbook["activeNav"] != "词库"
             or offline_word_detail["word"] not in offline_wordbook["words"]
-            or offline_word_detail["category"] != "中考基础摸底"
+            or offline_word_detail["category"]
+            not in ("高考增量摸底", "中考基础摸底")
             or not offline_word_detail["visible"]
         ):
             failures.append(
@@ -799,6 +854,12 @@ def main() -> int:
             or "1" not in next(
                 item for item in cross_category["filters"] if item["id"] == "zhongkao"
             )["text"]
+            or "855" not in next(
+                item for item in cross_category["filters"] if item["id"] == "gaokao"
+            )["text"]
+            or "857" not in next(
+                item for item in cross_category["filters"] if item["id"] == "all"
+            )["text"]
         ):
             failures.append(f"cross-category wordbook={cross_category}")
 
@@ -816,7 +877,7 @@ def main() -> int:
         "vocabDetail": vocab_detail,
         "vocabEmbeddedPage": frame_state,
         "vocabBack": vocab_back,
-        "wordbook": wordbook,
+        "wordbook": wordbook_report(wordbook),
         "wordDetail": word_detail,
         "wordbookFiltered": filtered_wordbook,
         "wordbookAfterRemove": after_remove,
@@ -832,7 +893,7 @@ def main() -> int:
             **offline_vocab,
             "words": offline_vocab_words,
         },
-        "offlineWordbook": offline_wordbook,
+        "offlineWordbook": wordbook_report(offline_wordbook),
         "offlineWordDetail": offline_word_detail,
         "directVocab": direct_vocab,
         "crossCategoryWordbook": cross_category,

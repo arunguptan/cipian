@@ -15,6 +15,7 @@ const ASSETS = [
   "sw.js",
   "manifest.webmanifest",
   "version.json",
+  "personal/seed-gaokao-855.json",
   "assets/icon.svg",
   "assets/icon-180.png",
   "assets/icon-192.png",

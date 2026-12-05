@@ -148,6 +148,7 @@ async function main() {
   ]);
   let vocabChecked = 0;
   let vocabCatalogWords = 0;
+  let personalSeedWords = 0;
   try {
     const vocabManifest = await readJson(path.join(ROOT, "vocab", "manifest.json"));
     if (!/^[0-9a-f]{40}$/i.test(String(vocabManifest.sourceCommit || ""))) {
@@ -258,6 +259,62 @@ async function main() {
         }
       }
     }
+
+    const seedPath = path.join(
+      ROOT,
+      "personal",
+      "seed-gaokao-855.json"
+    );
+    const seed = await readJson(seedPath);
+    if (
+      seed.schema !== 1 ||
+      seed.id !== "kongzero-gaokao-uncertain-2026-12-04-v1" ||
+      seed.categoryId !== "gaokao" ||
+      seed.datasetVersion !== "gaokao-review-20261204-v1"
+    ) {
+      failures.push("personal seed: metadata mismatch");
+    }
+    if (
+      String(seed.sourceSha256 || "").toLowerCase() !==
+      "032e5bef77c0288140cd583ba3189e4ac5c2f2c333ec3431aec270d61f01f948"
+    ) {
+      failures.push("personal seed: source sha256 mismatch");
+    }
+    if (!Array.isArray(seed.words) || seed.words.length !== 855) {
+      failures.push(`personal seed: ${seed.words?.length || 0}/855 words`);
+    } else if (seed.wordCount !== seed.words.length) {
+      failures.push("personal seed: wordCount mismatch");
+    } else {
+      personalSeedWords = seed.words.length;
+      const seedKeys = new Set();
+      const gaokaoWords = new Map(
+        (catalog.words || [])
+          .filter((word) => word.categoryId === "gaokao")
+          .map((word) => [word.key, word])
+      );
+      for (const item of seed.words) {
+        if (!item.key || seedKeys.has(item.key)) {
+          failures.push(`personal seed: duplicate or missing key ${item.key || ""}`);
+          break;
+        }
+        seedKeys.add(item.key);
+        const catalogWord = gaokaoWords.get(item.key);
+        if (!catalogWord) {
+          failures.push(`personal seed: ${item.key} missing from gaokao catalog`);
+          break;
+        }
+        if (
+          JSON.stringify(item.sourceNumbers) !==
+          JSON.stringify(catalogWord.sourceNumbers)
+        ) {
+          failures.push(`personal seed: ${item.key} source numbers mismatch`);
+          break;
+        }
+      }
+      if (seedKeys.size !== 855) {
+        failures.push(`personal seed: ${seedKeys.size}/855 unique keys`);
+      }
+    }
   } catch (error) {
     failures.push(`vocab: ${error?.message || error}`);
   }
@@ -269,6 +326,7 @@ async function main() {
     contentPacks: contentChecked,
     vocabPages: vocabChecked,
     vocabCatalogWords,
+    personalSeedWords,
     failures,
   };
   console.log(JSON.stringify(report, null, 2));

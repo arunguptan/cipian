@@ -1,10 +1,12 @@
-const APP_VERSION = "0.4.0";
+const APP_VERSION = "0.5.0";
 const CONTENT_SOURCE_KEY = "cipian:content-source";
 const PROGRESS_KEY = "cipian:progress";
 const LAST_PACK_KEY = "cipian:last-pack";
 const LAST_SYNC_KEY = "cipian:last-sync";
 const WORDBOOK_KEY = "cipian:wordbook-v1";
 const VOCAB_CATALOG_CACHE_KEY = "cipian:vocab-catalog-v1";
+const PERSONAL_SEED_KEY = "cipian:personal-seed-v1";
+const PERSONAL_SEED_PATH = "./personal/seed-gaokao-855.json";
 const VIEW_NAMES = ["today", "vocab", "library", "settings"];
 const VOCAB_SOURCE_IDS = ["zhongkao", "gaokao", "cet4", "cet6"];
 const VOCAB_REVIEWS = {
@@ -138,6 +140,52 @@ function readReviewKeys(storageKey) {
     return Array.isArray(parsed) ? parsed.filter((key) => typeof key === "string") : [];
   } catch {
     return [];
+  }
+}
+
+async function applyPersonalSeed(catalog) {
+  try {
+    const response = await fetch(PERSONAL_SEED_PATH, { cache: "no-cache" });
+    if (!response.ok) return 0;
+    const seed = await response.json();
+    if (
+      seed?.schema !== 1 ||
+      !seed.id ||
+      !seed.categoryId ||
+      !Array.isArray(seed.words) ||
+      seed.words.length !== seed.wordCount
+    ) {
+      return 0;
+    }
+    if (localStorage.getItem(PERSONAL_SEED_KEY) === seed.id) return 0;
+    const category = catalog.categories?.find(
+      (item) => item.id === seed.categoryId
+    );
+    if (!category || category.datasetVersion !== seed.datasetVersion) return 0;
+
+    const catalogWords = new Map(
+      (catalog.words || [])
+        .filter((word) => word.categoryId === seed.categoryId)
+        .map((word) => [word.key, word])
+    );
+    const merged = new Set(readReviewKeys(category.storageKey));
+    let matched = 0;
+    for (const item of seed.words) {
+      const key = typeof item?.key === "string" ? item.key : "";
+      if (!catalogWords.has(key)) continue;
+      matched += 1;
+      merged.add(key);
+    }
+    if (matched !== seed.wordCount) return 0;
+
+    localStorage.setItem(
+      category.storageKey,
+      JSON.stringify([...merged].sort((left, right) => left.localeCompare(right)))
+    );
+    localStorage.setItem(PERSONAL_SEED_KEY, seed.id);
+    return seed.wordCount;
+  } catch {
+    return 0;
   }
 }
 
@@ -739,6 +787,7 @@ async function loadVocabCatalog() {
   const cached = readJson(VOCAB_CATALOG_CACHE_KEY, null);
   if (cached?.schema === 1 && Array.isArray(cached.categories) && Array.isArray(cached.words)) {
     state.vocabCatalog = cached;
+    await applyPersonalSeed(cached);
     syncWordbook();
   }
 
@@ -758,6 +807,7 @@ async function loadVocabCatalog() {
     }
     state.vocabCatalog = catalog;
     writeJson(VOCAB_CATALOG_CACHE_KEY, catalog);
+    await applyPersonalSeed(catalog);
     syncWordbook();
   } catch {
     if (!state.vocabCatalog) {

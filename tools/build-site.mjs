@@ -62,6 +62,7 @@ async function main() {
   const manifest = [];
   for (const relative of FILES) await copyFile(relative, manifest);
   await copyTree("content", manifest);
+  await copyTree("personal", manifest);
   await copyTree("vocab", manifest);
   await fs.writeFile(path.join(DIST, ".nojekyll"), "", "utf8");
 

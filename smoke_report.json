@@ -50,7 +50,7 @@
       },
       {
         "id": "wordbook",
-        "label": "单词本 0",
+        "label": "单词本 855",
         "active": false
       }
     ],
@@ -109,19 +109,15 @@
     "hubVisible": true,
     "paneHidden": true,
     "activeNav": "词库",
-    "wordbookCount": "2"
+    "wordbookCount": "857"
   },
   "wordbook": {
     "hash": "#vocab/wordbook",
-    "total": "2 词",
-    "words": [
-      "an",
-      "a"
-    ],
+    "total": "857 词",
     "filters": [
       {
         "id": "all",
-        "label": "全部\n      2",
+        "label": "全部\n      857",
         "active": true
       },
       {
@@ -131,7 +127,7 @@
       },
       {
         "id": "gaokao",
-        "label": "高考\n      0",
+        "label": "高考\n      855",
         "active": false
       },
       {
@@ -150,7 +146,18 @@
       255,
       255
     ],
-    "overflow": 0
+    "overflow": 0,
+    "wordCount": 857,
+    "sampleWords": [
+      "an",
+      "a",
+      "abrupt",
+      "abstract",
+      "absurd",
+      "abuse",
+      "accent",
+      "accommodation"
+    ]
   },
   "wordDetail": {
     "hash": "#vocab/wordbook/zhongkao/an",
@@ -169,7 +176,7 @@
   },
   "wordbookFiltered": {
     "total": "0 词",
-    "active": "gaokao",
+    "active": "cet4",
     "empty": "\n      \n        没有匹配的词。\n        换个来源或关键词试试。\n        \n          查看全部单词\n        \n      \n    "
   },
   "wordbookAfterRemove": {
@@ -177,7 +184,7 @@
     "words": [
       "a"
     ],
-    "badge": "1"
+    "badge": "856"
   },
   "wordbookExports": {
     "csv": {
@@ -192,7 +199,7 @@
   "settings": {
     "visible": true,
     "source": "当前：./content",
-    "version": "当前 v0.4.0 · 2026-12-05"
+    "version": "当前 v0.5.0 · 2026-12-05"
   },
   "reader": {
     "title": "Daily Reading · _vocab_20261129_645_v3",
@@ -214,7 +221,8 @@
     "cachedReader": true,
     "cachedManifest": true,
     "cachedVocabPage": true,
-    "cachedVocabCatalog": true
+    "cachedVocabCatalog": true,
+    "cachedPersonalSeed": true
   },
   "pwaManifest": {
     "name": "词篇",
@@ -240,8 +248,8 @@
     ]
   },
   "updateCheck": {
-    "hint": "当前 v0.4.0 · 2026-12-05 · 10 项哈希通过",
-    "toast": "已经是最新版本 · 10 项哈希通过"
+    "hint": "当前 v0.5.0 · 2026-12-05 · 11 项哈希通过",
+    "toast": "已经是最新版本 · 11 项哈希通过"
   },
   "homeNavigation": {
     "url": "http://127.0.0.1:4273/",
@@ -263,13 +271,22 @@
   },
   "offlineWordbook": {
     "hash": "#vocab/wordbook",
-    "total": "1 词",
-    "words": [
-      "a"
-    ],
-    "activeNav": "词库"
+    "total": "856 词",
+    "activeNav": "词库",
+    "wordCount": 856,
+    "sampleWords": [
+      "a",
+      "abrupt",
+      "abstract",
+      "absurd",
+      "abuse",
+      "accent",
+      "accommodation",
+      "accomplish"
+    ]
   },
   "offlineWordDetail": {
+    "hash": "#vocab/wordbook/zhongkao/a",
     "word": "a",
     "category": "中考基础摸底",
     "visible": true
@@ -287,7 +304,7 @@
       {
         "id": "all",
         "active": false,
-        "text": "全部\n      2"
+        "text": "全部\n      857"
       },
       {
         "id": "zhongkao",
@@ -297,7 +314,7 @@
       {
         "id": "gaokao",
         "active": false,
-        "text": "高考\n      0"
+        "text": "高考\n      855"
       },
       {
         "id": "cet4",
@@ -320,13 +337,13 @@
     "connection": "离线阅读"
   },
   "screenshots": [
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v040_today.png",
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v040_library.png",
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v040_vocab.png",
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v040_vocab_detail.png",
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v040_wordbook.png",
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v040_word_detail.png",
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v040_settings.png",
-    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v040_reader.png"
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v050_today.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v050_library.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v050_vocab.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v050_vocab_detail.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v050_wordbook.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v050_word_detail.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v050_settings.png",
+    "E:\\Learning\\English\\词篇\\screenshots\\mobile-v050_reader.png"
   ]
 }

@@ -1,4 +1,4 @@
-const CACHE_VERSION = "cipian-shell-v0.4.0";
+const CACHE_VERSION = "cipian-shell-v0.5.0";
 const SHELL = [
   "./",
   "./index.html",
@@ -11,6 +11,7 @@ const SHELL = [
   "./assets/icon-512.png",
   "./version.json",
   "./release.json",
+  "./personal/seed-gaokao-855.json",
   "./vocab/manifest.json",
   "./vocab/catalog.json",
   "./vocab/zhongkao/index.html?embed=1",

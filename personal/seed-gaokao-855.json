@@ -1,0 +1,6011 @@
+{
+  "schema": 1,
+  "id": "kongzero-gaokao-uncertain-2026-12-04-v1",
+  "title": "KongZero 高考生词",
+  "categoryId": "gaokao",
+  "datasetVersion": "gaokao-review-20261204-v1",
+  "sourceFile": "gaokao_uncertain_2026-12-04 (1)(1).tsv",
+  "sourceSha256": "032e5bef77c0288140cd583ba3189e4ac5c2f2c333ec3431aec270d61f01f948",
+  "wordCount": 855,
+  "words": [
+    {
+      "key": "abrupt",
+      "word": "abrupt",
+      "sourceNumbers": [
+        14
+      ]
+    },
+    {
+      "key": "abstract",
+      "word": "abstract",
+      "sourceNumbers": [
+        19
+      ]
+    },
+    {
+      "key": "absurd",
+      "word": "absurd",
+      "sourceNumbers": [
+        20
+      ]
+    },
+    {
+      "key": "abuse",
+      "word": "abuse",
+      "sourceNumbers": [
+        22
+      ]
+    },
+    {
+      "key": "accent",
+      "word": "accent",
+      "sourceNumbers": [
+        26
+      ]
+    },
+    {
+      "key": "accommodation",
+      "word": "accommodation",
+      "sourceNumbers": [
+        31
+      ]
+    },
+    {
+      "key": "accomplish",
+      "word": "accomplish",
+      "sourceNumbers": [
+        33
+      ]
+    },
+    {
+      "key": "accountant",
+      "word": "accountant",
+      "sourceNumbers": [
+        35
+      ]
+    },
+    {
+      "key": "accumulate",
+      "word": "accumulate",
+      "sourceNumbers": [
+        36
+      ]
+    },
+    {
+      "key": "accustomed",
+      "word": "accustomed",
+      "sourceNumbers": [
+        40
+      ]
+    },
+    {
+      "key": "ache",
+      "word": "ache",
+      "sourceNumbers": [
+        41
+      ]
+    },
+    {
+      "key": "acid",
+      "word": "acid",
+      "sourceNumbers": [
+        44
+      ]
+    },
+    {
+      "key": "acquaintance",
+      "word": "acquaintance",
+      "sourceNumbers": [
+        46
+      ]
+    },
+    {
+      "key": "adapt",
+      "word": "adapt",
+      "sourceNumbers": [
+        62
+      ]
+    },
+    {
+      "key": "adaptation",
+      "word": "adaptation",
+      "sourceNumbers": [
+        63
+      ]
+    },
+    {
+      "key": "adjustment",
+      "word": "adjustment",
+      "sourceNumbers": [
+        70
+      ]
+    },
+    {
+      "key": "administration",
+      "word": "administration",
+      "sourceNumbers": [
+        71
+      ]
+    },
+    {
+      "key": "admission",
+      "word": "admission",
+      "sourceNumbers": [
+        74
+      ]
+    },
+    {
+      "key": "adolescence",
+      "word": "adolescence",
+      "sourceNumbers": [
+        76
+      ]
+    },
+    {
+      "key": "adolescent",
+      "word": "adolescent",
+      "sourceNumbers": [
+        77
+      ]
+    },
+    {
+      "key": "adopt",
+      "word": "adopt",
+      "sourceNumbers": [
+        78
+      ]
+    },
+    {
+      "key": "adore",
+      "word": "adore",
+      "sourceNumbers": [
+        79
+      ]
+    },
+    {
+      "key": "affair",
+      "word": "affair",
+      "sourceNumbers": [
+        89
+      ]
+    },
+    {
+      "key": "affect",
+      "word": "affect",
+      "sourceNumbers": [
+        90
+      ]
+    },
+    {
+      "key": "affection",
+      "word": "affection",
+      "sourceNumbers": [
+        91
+      ]
+    },
+    {
+      "key": "afterward",
+      "word": "afterward",
+      "sourceNumbers": [
+        98
+      ]
+    },
+    {
+      "key": "afterwards",
+      "word": "afterwards",
+      "sourceNumbers": [
+        99
+      ]
+    },
+    {
+      "key": "agenda",
+      "word": "agenda",
+      "sourceNumbers": [
+        104
+      ]
+    },
+    {
+      "key": "aid",
+      "word": "aid",
+      "sourceNumbers": [
+        113
+      ]
+    },
+    {
+      "key": "airmail",
+      "word": "airmail",
+      "sourceNumbers": [
+        119
+      ]
+    },
+    {
+      "key": "algebra",
+      "word": "algebra",
+      "sourceNumbers": [
+        127
+      ]
+    },
+    {
+      "key": "allergic",
+      "word": "allergic",
+      "sourceNumbers": [
+        131
+      ]
+    },
+    {
+      "key": "alley",
+      "word": "alley",
+      "sourceNumbers": [
+        132
+      ]
+    },
+    {
+      "key": "allocate",
+      "word": "allocate",
+      "sourceNumbers": [
+        133
+      ]
+    },
+    {
+      "key": "altitude",
+      "word": "altitude",
+      "sourceNumbers": [
+        146
+      ]
+    },
+    {
+      "key": "altogether",
+      "word": "altogether",
+      "sourceNumbers": [
+        147
+      ]
+    },
+    {
+      "key": "aluminium",
+      "word": "aluminium",
+      "sourceNumbers": [
+        148
+      ]
+    },
+    {
+      "key": "amateur",
+      "word": "amateur",
+      "sourceNumbers": [
+        155
+      ]
+    },
+    {
+      "key": "ambassador",
+      "word": "ambassador",
+      "sourceNumbers": [
+        158
+      ]
+    },
+    {
+      "key": "ambassadress",
+      "word": "ambassadress",
+      "sourceNumbers": [
+        159
+      ]
+    },
+    {
+      "key": "ample",
+      "word": "ample",
+      "sourceNumbers": [
+        166
+      ]
+    },
+    {
+      "key": "amuse",
+      "word": "amuse",
+      "sourceNumbers": [
+        167
+      ]
+    },
+    {
+      "key": "amusement",
+      "word": "amusement",
+      "sourceNumbers": [
+        168
+      ]
+    },
+    {
+      "key": "ancestor",
+      "word": "ancestor",
+      "sourceNumbers": [
+        171
+      ]
+    },
+    {
+      "key": "anecdote",
+      "word": "anecdote",
+      "sourceNumbers": [
+        175
+      ]
+    },
+    {
+      "key": "antique",
+      "word": "antique",
+      "sourceNumbers": [
+        189
+      ]
+    },
+    {
+      "key": "anyhow",
+      "word": "anyhow",
+      "sourceNumbers": [
+        194
+      ]
+    },
+    {
+      "key": "apartment",
+      "word": "apartment",
+      "sourceNumbers": [
+        200
+      ]
+    },
+    {
+      "key": "appearance",
+      "word": "appearance",
+      "sourceNumbers": [
+        206
+      ]
+    },
+    {
+      "key": "appendix",
+      "word": "appendix",
+      "sourceNumbers": [
+        207
+      ]
+    },
+    {
+      "key": "applicant",
+      "word": "applicant",
+      "sourceNumbers": [
+        211
+      ]
+    },
+    {
+      "key": "appropriate",
+      "word": "appropriate",
+      "sourceNumbers": [
+        219
+      ]
+    },
+    {
+      "key": "apron",
+      "word": "apron",
+      "sourceNumbers": [
+        223
+      ]
+    },
+    {
+      "key": "arbitrary",
+      "word": "arbitrary",
+      "sourceNumbers": [
+        224
+      ]
+    },
+    {
+      "key": "arch",
+      "word": "arch",
+      "sourceNumbers": [
+        225
+      ]
+    },
+    {
+      "key": "arithmetic",
+      "word": "arithmetic",
+      "sourceNumbers": [
+        236
+      ]
+    },
+    {
+      "key": "armchair",
+      "word": "armchair",
+      "sourceNumbers": [
+        238
+      ]
+    },
+    {
+      "key": "arrest",
+      "word": "arrest",
+      "sourceNumbers": [
+        243
+      ]
+    },
+    {
+      "key": "ashamed",
+      "word": "ashamed",
+      "sourceNumbers": [
+        253
+      ]
+    },
+    {
+      "key": "assumption",
+      "word": "assumption",
+      "sourceNumbers": [
+        268
+      ]
+    },
+    {
+      "key": "astronomy",
+      "word": "astronomy",
+      "sourceNumbers": [
+        272
+      ]
+    },
+    {
+      "key": "atom",
+      "word": "atom",
+      "sourceNumbers": [
+        278
+      ]
+    },
+    {
+      "key": "attempt",
+      "word": "attempt",
+      "sourceNumbers": [
+        282
+      ]
+    },
+    {
+      "key": "avenue",
+      "word": "avenue",
+      "sourceNumbers": [
+        298
+      ]
+    },
+    {
+      "key": "bachelor",
+      "word": "bachelor",
+      "sourceNumbers": [
+        311
+      ]
+    },
+    {
+      "key": "balcony",
+      "word": "balcony",
+      "sourceNumbers": [
+        326
+      ]
+    },
+    {
+      "key": "bandage",
+      "word": "bandage",
+      "sourceNumbers": [
+        334
+      ]
+    },
+    {
+      "key": "barbershop",
+      "word": "barbershop",
+      "sourceNumbers": [
+        339
+      ]
+    },
+    {
+      "key": "basin",
+      "word": "basin",
+      "sourceNumbers": [
+        348
+      ]
+    },
+    {
+      "key": "bathe",
+      "word": "bathe",
+      "sourceNumbers": [
+        354
+      ]
+    },
+    {
+      "key": "bathtub",
+      "word": "bathtub",
+      "sourceNumbers": [
+        356
+      ]
+    },
+    {
+      "key": "bay",
+      "word": "bay",
+      "sourceNumbers": [
+        359
+      ]
+    },
+    {
+      "key": "beard",
+      "word": "beard",
+      "sourceNumbers": [
+        375
+      ]
+    },
+    {
+      "key": "beast",
+      "word": "beast",
+      "sourceNumbers": [
+        376
+      ]
+    },
+    {
+      "key": "bedding",
+      "word": "bedding",
+      "sourceNumbers": [
+        385
+      ]
+    },
+    {
+      "key": "beer",
+      "word": "beer",
+      "sourceNumbers": [
+        389
+      ]
+    },
+    {
+      "key": "bench",
+      "word": "bench",
+      "sourceNumbers": [
+        409
+      ]
+    },
+    {
+      "key": "bend",
+      "word": "bend",
+      "sourceNumbers": [
+        410
+      ]
+    },
+    {
+      "key": "beneath",
+      "word": "beneath",
+      "sourceNumbers": [
+        411
+      ]
+    },
+    {
+      "key": "bent",
+      "word": "bent",
+      "sourceNumbers": [
+        414,
+        415,
+        416
+      ]
+    },
+    {
+      "key": "betray",
+      "word": "betray",
+      "sourceNumbers": [
+        419
+      ]
+    },
+    {
+      "key": "bid",
+      "word": "bid",
+      "sourceNumbers": [
+        423
+      ]
+    },
+    {
+      "key": "bingo",
+      "word": "bingo",
+      "sourceNumbers": [
+        427
+      ]
+    },
+    {
+      "key": "biochemistry",
+      "word": "biochemistry",
+      "sourceNumbers": [
+        428
+      ]
+    },
+    {
+      "key": "biography",
+      "word": "biography",
+      "sourceNumbers": [
+        429
+      ]
+    },
+    {
+      "key": "bishop",
+      "word": "bishop",
+      "sourceNumbers": [
+        436
+      ]
+    },
+    {
+      "key": "bitten",
+      "word": "bitten",
+      "sourceNumbers": [
+        440
+      ]
+    },
+    {
+      "key": "bitter",
+      "word": "bitter",
+      "sourceNumbers": [
+        441
+      ]
+    },
+    {
+      "key": "bless",
+      "word": "bless",
+      "sourceNumbers": [
+        445
+      ]
+    },
+    {
+      "key": "blank",
+      "word": "blank",
+      "sourceNumbers": [
+        446
+      ]
+    },
+    {
+      "key": "bleed",
+      "word": "bleed",
+      "sourceNumbers": [
+        448
+      ]
+    },
+    {
+      "key": "blew",
+      "word": "blew",
+      "sourceNumbers": [
+        454
+      ]
+    },
+    {
+      "key": "blown",
+      "word": "blown",
+      "sourceNumbers": [
+        455
+      ]
+    },
+    {
+      "key": "bomb",
+      "word": "bomb",
+      "sourceNumbers": [
+        461
+      ]
+    },
+    {
+      "key": "botanical",
+      "word": "botanical",
+      "sourceNumbers": [
+        475
+      ]
+    },
+    {
+      "key": "botany",
+      "word": "botany",
+      "sourceNumbers": [
+        476
+      ]
+    },
+    {
+      "key": "bounce",
+      "word": "bounce",
+      "sourceNumbers": [
+        481
+      ]
+    },
+    {
+      "key": "bowling",
+      "word": "bowling",
+      "sourceNumbers": [
+        486
+      ]
+    },
+    {
+      "key": "boycott",
+      "word": "boycott",
+      "sourceNumbers": [
+        490
+      ]
+    },
+    {
+      "key": "brake",
+      "word": "brake",
+      "sourceNumbers": [
+        492
+      ]
+    },
+    {
+      "key": "bravery",
+      "word": "bravery",
+      "sourceNumbers": [
+        496
+      ]
+    },
+    {
+      "key": "breast",
+      "word": "breast",
+      "sourceNumbers": [
+        503
+      ]
+    },
+    {
+      "key": "breathless",
+      "word": "breathless",
+      "sourceNumbers": [
+        506
+      ]
+    },
+    {
+      "key": "brewery",
+      "word": "brewery",
+      "sourceNumbers": [
+        507
+      ]
+    },
+    {
+      "key": "bridegroom",
+      "word": "bridegroom",
+      "sourceNumbers": [
+        510
+      ]
+    },
+    {
+      "key": "brilliant",
+      "word": "brilliant",
+      "sourceNumbers": [
+        514
+      ]
+    },
+    {
+      "key": "brochure",
+      "word": "brochure",
+      "sourceNumbers": [
+        519
+      ]
+    },
+    {
+      "key": "broom",
+      "word": "broom",
+      "sourceNumbers": [
+        521
+      ]
+    },
+    {
+      "key": "brunch",
+      "word": "brunch",
+      "sourceNumbers": [
+        524
+      ]
+    },
+    {
+      "key": "buddhism",
+      "word": "Buddhism",
+      "sourceNumbers": [
+        526
+      ]
+    },
+    {
+      "key": "budget",
+      "word": "budget",
+      "sourceNumbers": [
+        527
+      ]
+    },
+    {
+      "key": "buffet",
+      "word": "buffet",
+      "sourceNumbers": [
+        528
+      ]
+    },
+    {
+      "key": "bunch",
+      "word": "bunch",
+      "sourceNumbers": [
+        533
+      ]
+    },
+    {
+      "key": "bungalow",
+      "word": "bungalow",
+      "sourceNumbers": [
+        534
+      ]
+    },
+    {
+      "key": "bureaucratic",
+      "word": "bureaucratic",
+      "sourceNumbers": [
+        536
+      ]
+    },
+    {
+      "key": "burglar",
+      "word": "burglar",
+      "sourceNumbers": [
+        537
+      ]
+    },
+    {
+      "key": "burnt",
+      "word": "burnt",
+      "sourceNumbers": [
+        541,
+        542
+      ]
+    },
+    {
+      "key": "burst",
+      "word": "burst",
+      "sourceNumbers": [
+        543
+      ]
+    },
+    {
+      "key": "butcher",
+      "word": "butcher",
+      "sourceNumbers": [
+        552
+      ]
+    },
+    {
+      "key": "butter",
+      "word": "butter",
+      "sourceNumbers": [
+        553
+      ]
+    },
+    {
+      "key": "cab",
+      "word": "cab",
+      "sourceNumbers": [
+        560
+      ]
+    },
+    {
+      "key": "cabbage",
+      "word": "cabbage",
+      "sourceNumbers": [
+        561
+      ]
+    },
+    {
+      "key": "cafeteria",
+      "word": "cafeteria",
+      "sourceNumbers": [
+        563
+      ]
+    },
+    {
+      "key": "camel",
+      "word": "camel",
+      "sourceNumbers": [
+        569
+      ]
+    },
+    {
+      "key": "canteen",
+      "word": "canteen",
+      "sourceNumbers": [
+        580
+      ]
+    },
+    {
+      "key": "capsule",
+      "word": "capsule",
+      "sourceNumbers": [
+        583
+      ]
+    },
+    {
+      "key": "captain",
+      "word": "captain",
+      "sourceNumbers": [
+        584
+      ]
+    },
+    {
+      "key": "caption",
+      "word": "caption",
+      "sourceNumbers": [
+        585
+      ]
+    },
+    {
+      "key": "carpenter",
+      "word": "carpenter",
+      "sourceNumbers": [
+        592
+      ]
+    },
+    {
+      "key": "carpet",
+      "word": "carpet",
+      "sourceNumbers": [
+        593
+      ]
+    },
+    {
+      "key": "carrier",
+      "word": "carrier",
+      "sourceNumbers": [
+        595
+      ]
+    },
+    {
+      "key": "carve",
+      "word": "carve",
+      "sourceNumbers": [
+        599
+      ]
+    },
+    {
+      "key": "cassette",
+      "word": "cassette",
+      "sourceNumbers": [
+        602
+      ]
+    },
+    {
+      "key": "castle",
+      "word": "castle",
+      "sourceNumbers": [
+        606
+      ]
+    },
+    {
+      "key": "catalog",
+      "word": "catalog",
+      "sourceNumbers": [
+        609
+      ]
+    },
+    {
+      "key": "catalogue",
+      "word": "catalogue",
+      "sourceNumbers": [
+        610
+      ]
+    },
+    {
+      "key": "cater",
+      "word": "cater",
+      "sourceNumbers": [
+        616
+      ]
+    },
+    {
+      "key": "cattle",
+      "word": "cattle",
+      "sourceNumbers": [
+        618
+      ]
+    },
+    {
+      "key": "centigrade",
+      "word": "centigrade",
+      "sourceNumbers": [
+        630
+      ]
+    },
+    {
+      "key": "centimetre",
+      "word": "centimetre",
+      "sourceNumbers": [
+        631
+      ]
+    },
+    {
+      "key": "centimeter",
+      "word": "centimeter",
+      "sourceNumbers": [
+        632
+      ]
+    },
+    {
+      "key": "certificate",
+      "word": "certificate",
+      "sourceNumbers": [
+        639
+      ]
+    },
+    {
+      "key": "chant",
+      "word": "chant",
+      "sourceNumbers": [
+        652
+      ]
+    },
+    {
+      "key": "cheek",
+      "word": "cheek",
+      "sourceNumbers": [
+        663
+      ]
+    },
+    {
+      "key": "cheerful",
+      "word": "cheerful",
+      "sourceNumbers": [
+        665
+      ]
+    },
+    {
+      "key": "chef",
+      "word": "chef",
+      "sourceNumbers": [
+        668
+      ]
+    },
+    {
+      "key": "chemical",
+      "word": "chemical",
+      "sourceNumbers": [
+        669
+      ]
+    },
+    {
+      "key": "chemist",
+      "word": "chemist",
+      "sourceNumbers": [
+        670
+      ]
+    },
+    {
+      "key": "cheque",
+      "word": "cheque",
+      "sourceNumbers": [
+        672
+      ]
+    },
+    {
+      "key": "chest",
+      "word": "chest",
+      "sourceNumbers": [
+        674
+      ]
+    },
+    {
+      "key": "choir",
+      "word": "choir",
+      "sourceNumbers": [
+        683
+      ]
+    },
+    {
+      "key": "chorus",
+      "word": "chorus",
+      "sourceNumbers": [
+        689
+      ]
+    },
+    {
+      "key": "church",
+      "word": "church",
+      "sourceNumbers": [
+        692
+      ]
+    },
+    {
+      "key": "cigar",
+      "word": "cigar",
+      "sourceNumbers": [
+        693
+      ]
+    },
+    {
+      "key": "cigarette",
+      "word": "cigarette",
+      "sourceNumbers": [
+        694
+      ]
+    },
+    {
+      "key": "circuit",
+      "word": "circuit",
+      "sourceNumbers": [
+        697
+      ]
+    },
+    {
+      "key": "circulate",
+      "word": "circulate",
+      "sourceNumbers": [
+        698
+      ]
+    },
+    {
+      "key": "circumstance",
+      "word": "circumstance",
+      "sourceNumbers": [
+        699
+      ]
+    },
+    {
+      "key": "circus",
+      "word": "circus",
+      "sourceNumbers": [
+        700
+      ]
+    },
+    {
+      "key": "claw",
+      "word": "claw",
+      "sourceNumbers": [
+        713
+      ]
+    },
+    {
+      "key": "clay",
+      "word": "clay",
+      "sourceNumbers": [
+        714
+      ]
+    },
+    {
+      "key": "clerk",
+      "word": "clerk",
+      "sourceNumbers": [
+        718
+      ]
+    },
+    {
+      "key": "clumsy",
+      "word": "clumsy",
+      "sourceNumbers": [
+        733
+      ]
+    },
+    {
+      "key": "cocoa",
+      "word": "cocoa",
+      "sourceNumbers": [
+        738
+      ]
+    },
+    {
+      "key": "collar",
+      "word": "collar",
+      "sourceNumbers": [
+        744
+      ]
+    },
+    {
+      "key": "collision",
+      "word": "collision",
+      "sourceNumbers": [
+        749
+      ]
+    },
+    {
+      "key": "comb",
+      "word": "comb",
+      "sourceNumbers": [
+        752
+      ]
+    },
+    {
+      "key": "comedy",
+      "word": "comedy",
+      "sourceNumbers": [
+        755
+      ]
+    },
+    {
+      "key": "comment",
+      "word": "comment",
+      "sourceNumbers": [
+        759
+      ]
+    },
+    {
+      "key": "commit",
+      "word": "commit",
+      "sourceNumbers": [
+        761
+      ]
+    },
+    {
+      "key": "commitment",
+      "word": "commitment",
+      "sourceNumbers": [
+        762
+      ]
+    },
+    {
+      "key": "committee",
+      "word": "committee",
+      "sourceNumbers": [
+        763
+      ]
+    },
+    {
+      "key": "communism",
+      "word": "communism",
+      "sourceNumbers": [
+        767
+      ]
+    },
+    {
+      "key": "communist",
+      "word": "communist",
+      "sourceNumbers": [
+        768
+      ]
+    },
+    {
+      "key": "competence",
+      "word": "competence",
+      "sourceNumbers": [
+        775
+      ]
+    },
+    {
+      "key": "component",
+      "word": "component",
+      "sourceNumbers": [
+        779
+      ]
+    },
+    {
+      "key": "composition",
+      "word": "composition",
+      "sourceNumbers": [
+        780
+      ]
+    },
+    {
+      "key": "compromise",
+      "word": "compromise",
+      "sourceNumbers": [
+        782
+      ]
+    },
+    {
+      "key": "compulsory",
+      "word": "compulsory",
+      "sourceNumbers": [
+        783
+      ]
+    },
+    {
+      "key": "concern",
+      "word": "concern",
+      "sourceNumbers": [
+        787
+      ]
+    },
+    {
+      "key": "conduct",
+      "word": "conduct",
+      "sourceNumbers": [
+        794
+      ]
+    },
+    {
+      "key": "confidential",
+      "word": "confidential",
+      "sourceNumbers": [
+        798
+      ]
+    },
+    {
+      "key": "confirm",
+      "word": "confirm",
+      "sourceNumbers": [
+        799
+      ]
+    },
+    {
+      "key": "conflict",
+      "word": "conflict",
+      "sourceNumbers": [
+        800
+      ]
+    },
+    {
+      "key": "congratulate",
+      "word": "congratulate",
+      "sourceNumbers": [
+        802
+      ]
+    },
+    {
+      "key": "consensus",
+      "word": "consensus",
+      "sourceNumbers": [
+        807
+      ]
+    },
+    {
+      "key": "consequence",
+      "word": "consequence",
+      "sourceNumbers": [
+        808
+      ]
+    },
+    {
+      "key": "conservation",
+      "word": "conservation",
+      "sourceNumbers": [
+        809
+      ]
+    },
+    {
+      "key": "conservative",
+      "word": "conservative",
+      "sourceNumbers": [
+        810
+      ]
+    },
+    {
+      "key": "considerate",
+      "word": "considerate",
+      "sourceNumbers": [
+        812
+      ]
+    },
+    {
+      "key": "consideration",
+      "word": "consideration",
+      "sourceNumbers": [
+        813
+      ]
+    },
+    {
+      "key": "consist",
+      "word": "consist",
+      "sourceNumbers": [
+        814
+      ]
+    },
+    {
+      "key": "consistent",
+      "word": "consistent",
+      "sourceNumbers": [
+        815
+      ]
+    },
+    {
+      "key": "constitution",
+      "word": "constitution",
+      "sourceNumbers": [
+        816
+      ]
+    },
+    {
+      "key": "consult",
+      "word": "consult",
+      "sourceNumbers": [
+        819
+      ]
+    },
+    {
+      "key": "consultant",
+      "word": "consultant",
+      "sourceNumbers": [
+        820
+      ]
+    },
+    {
+      "key": "consume",
+      "word": "consume",
+      "sourceNumbers": [
+        821
+      ]
+    },
+    {
+      "key": "contain",
+      "word": "contain",
+      "sourceNumbers": [
+        822
+      ]
+    },
+    {
+      "key": "contemporary",
+      "word": "contemporary",
+      "sourceNumbers": [
+        824
+      ]
+    },
+    {
+      "key": "continent",
+      "word": "continent",
+      "sourceNumbers": [
+        826
+      ]
+    },
+    {
+      "key": "contradict",
+      "word": "contradict",
+      "sourceNumbers": [
+        828
+      ]
+    },
+    {
+      "key": "contradictory",
+      "word": "contradictory",
+      "sourceNumbers": [
+        829
+      ]
+    },
+    {
+      "key": "contrary",
+      "word": "contrary",
+      "sourceNumbers": [
+        830
+      ]
+    },
+    {
+      "key": "controversial",
+      "word": "controversial",
+      "sourceNumbers": [
+        834
+      ]
+    },
+    {
+      "key": "convey",
+      "word": "convey",
+      "sourceNumbers": [
+        839
+      ]
+    },
+    {
+      "key": "correspond",
+      "word": "correspond",
+      "sourceNumbers": [
+        851
+      ]
+    },
+    {
+      "key": "corrupt",
+      "word": "corrupt",
+      "sourceNumbers": [
+        852
+      ]
+    },
+    {
+      "key": "cosy",
+      "word": "cosy",
+      "sourceNumbers": [
+        854
+      ]
+    },
+    {
+      "key": "cozy",
+      "word": "cozy",
+      "sourceNumbers": [
+        855
+      ]
+    },
+    {
+      "key": "cottage",
+      "word": "cottage",
+      "sourceNumbers": [
+        856
+      ]
+    },
+    {
+      "key": "cotton",
+      "word": "cotton",
+      "sourceNumbers": [
+        857
+      ]
+    },
+    {
+      "key": "crew",
+      "word": "crew",
+      "sourceNumbers": [
+        880
+      ]
+    },
+    {
+      "key": "criterion",
+      "word": "criterion",
+      "sourceNumbers": [
+        883
+      ]
+    },
+    {
+      "key": "criteria",
+      "word": "criteria",
+      "sourceNumbers": [
+        884
+      ]
+    },
+    {
+      "key": "crop",
+      "word": "crop",
+      "sourceNumbers": [
+        885
+      ]
+    },
+    {
+      "key": "cruel",
+      "word": "cruel",
+      "sourceNumbers": [
+        890
+      ]
+    },
+    {
+      "key": "cube",
+      "word": "cube",
+      "sourceNumbers": [
+        892
+      ]
+    },
+    {
+      "key": "cubic",
+      "word": "cubic",
+      "sourceNumbers": [
+        893
+      ]
+    },
+    {
+      "key": "cuisine",
+      "word": "cuisine",
+      "sourceNumbers": [
+        894
+      ]
+    },
+    {
+      "key": "cure",
+      "word": "cure",
+      "sourceNumbers": [
+        898
+      ]
+    },
+    {
+      "key": "curtain",
+      "word": "curtain",
+      "sourceNumbers": [
+        902
+      ]
+    },
+    {
+      "key": "cushion",
+      "word": "cushion",
+      "sourceNumbers": [
+        903
+      ]
+    },
+    {
+      "key": "cycle",
+      "word": "cycle",
+      "sourceNumbers": [
+        910
+      ]
+    },
+    {
+      "key": "cyclist",
+      "word": "cyclist",
+      "sourceNumbers": [
+        911
+      ]
+    },
+    {
+      "key": "damp",
+      "word": "damp",
+      "sourceNumbers": [
+        917
+      ]
+    },
+    {
+      "key": "deer",
+      "word": "deer",
+      "sourceNumbers": [
+        949
+      ]
+    },
+    {
+      "key": "deliberately",
+      "word": "deliberately",
+      "sourceNumbers": [
+        957
+      ]
+    },
+    {
+      "key": "delicate",
+      "word": "delicate",
+      "sourceNumbers": [
+        958
+      ]
+    },
+    {
+      "key": "department",
+      "word": "department",
+      "sourceNumbers": [
+        965
+      ]
+    },
+    {
+      "key": "departure",
+      "word": "departure",
+      "sourceNumbers": [
+        966
+      ]
+    },
+    {
+      "key": "deposit",
+      "word": "deposit",
+      "sourceNumbers": [
+        968
+      ]
+    },
+    {
+      "key": "description",
+      "word": "description",
+      "sourceNumbers": [
+        971
+      ]
+    },
+    {
+      "key": "desperate",
+      "word": "desperate",
+      "sourceNumbers": [
+        977
+      ]
+    },
+    {
+      "key": "dessert",
+      "word": "dessert",
+      "sourceNumbers": [
+        978
+      ]
+    },
+    {
+      "key": "detective",
+      "word": "detective",
+      "sourceNumbers": [
+        981
+      ]
+    },
+    {
+      "key": "devote",
+      "word": "devote",
+      "sourceNumbers": [
+        985
+      ]
+    },
+    {
+      "key": "diagram",
+      "word": "diagram",
+      "sourceNumbers": [
+        987
+      ]
+    },
+    {
+      "key": "dial",
+      "word": "dial",
+      "sourceNumbers": [
+        988
+      ]
+    },
+    {
+      "key": "dictation",
+      "word": "dictation",
+      "sourceNumbers": [
+        993
+      ]
+    },
+    {
+      "key": "differ",
+      "word": "differ",
+      "sourceNumbers": [
+        997
+      ]
+    },
+    {
+      "key": "digest",
+      "word": "digest",
+      "sourceNumbers": [
+        1003
+      ]
+    },
+    {
+      "key": "dignity",
+      "word": "dignity",
+      "sourceNumbers": [
+        1005
+      ]
+    },
+    {
+      "key": "dimension",
+      "word": "dimension",
+      "sourceNumbers": [
+        1007
+      ]
+    },
+    {
+      "key": "dioxide",
+      "word": "dioxide",
+      "sourceNumbers": [
+        1010
+      ]
+    },
+    {
+      "key": "dip",
+      "word": "dip",
+      "sourceNumbers": [
+        1011
+      ]
+    },
+    {
+      "key": "diploma",
+      "word": "diploma",
+      "sourceNumbers": [
+        1012
+      ]
+    },
+    {
+      "key": "directory",
+      "word": "directory",
+      "sourceNumbers": [
+        1016
+      ]
+    },
+    {
+      "key": "disaster",
+      "word": "disaster",
+      "sourceNumbers": [
+        1026
+      ]
+    },
+    {
+      "key": "discourage",
+      "word": "discourage",
+      "sourceNumbers": [
+        1028
+      ]
+    },
+    {
+      "key": "discrimination",
+      "word": "discrimination",
+      "sourceNumbers": [
+        1031
+      ]
+    },
+    {
+      "key": "disgusting",
+      "word": "disgusting",
+      "sourceNumbers": [
+        1035
+      ]
+    },
+    {
+      "key": "disk",
+      "word": "disk",
+      "sourceNumbers": [
+        1037
+      ]
+    },
+    {
+      "key": "dismiss",
+      "word": "dismiss",
+      "sourceNumbers": [
+        1039
+      ]
+    },
+    {
+      "key": "distinguish",
+      "word": "distinguish",
+      "sourceNumbers": [
+        1043
+      ]
+    },
+    {
+      "key": "distribute",
+      "word": "distribute",
+      "sourceNumbers": [
+        1044
+      ]
+    },
+    {
+      "key": "district",
+      "word": "district",
+      "sourceNumbers": [
+        1045
+      ]
+    },
+    {
+      "key": "diverse",
+      "word": "diverse",
+      "sourceNumbers": [
+        1049
+      ]
+    },
+    {
+      "key": "divorce",
+      "word": "divorce",
+      "sourceNumbers": [
+        1052
+      ]
+    },
+    {
+      "key": "dizzy",
+      "word": "dizzy",
+      "sourceNumbers": [
+        1053
+      ]
+    },
+    {
+      "key": "doll",
+      "word": "doll",
+      "sourceNumbers": [
+        1058
+      ]
+    },
+    {
+      "key": "dormitory",
+      "word": "dormitory",
+      "sourceNumbers": [
+        1062
+      ]
+    },
+    {
+      "key": "dorm",
+      "word": "dorm",
+      "sourceNumbers": [
+        1063
+      ]
+    },
+    {
+      "key": "drag",
+      "word": "drag",
+      "sourceNumbers": [
+        1075
+      ]
+    },
+    {
+      "key": "drew",
+      "word": "drew",
+      "sourceNumbers": [
+        1077
+      ]
+    },
+    {
+      "key": "drawn",
+      "word": "drawn",
+      "sourceNumbers": [
+        1078
+      ]
+    },
+    {
+      "key": "drawback",
+      "word": "drawback",
+      "sourceNumbers": [
+        1079
+      ]
+    },
+    {
+      "key": "dreamt",
+      "word": "dreamt",
+      "sourceNumbers": [
+        1083
+      ]
+    },
+    {
+      "key": "drill",
+      "word": "drill",
+      "sourceNumbers": [
+        1085
+      ]
+    },
+    {
+      "key": "drove",
+      "word": "drove",
+      "sourceNumbers": [
+        1090
+      ]
+    },
+    {
+      "key": "drug",
+      "word": "drug",
+      "sourceNumbers": [
+        1094
+      ]
+    },
+    {
+      "key": "drum",
+      "word": "drum",
+      "sourceNumbers": [
+        1095
+      ]
+    },
+    {
+      "key": "dull",
+      "word": "dull",
+      "sourceNumbers": [
+        1100
+      ]
+    },
+    {
+      "key": "dusk",
+      "word": "dusk",
+      "sourceNumbers": [
+        1103
+      ]
+    },
+    {
+      "key": "dust",
+      "word": "dust",
+      "sourceNumbers": [
+        1104
+      ]
+    },
+    {
+      "key": "dustbin",
+      "word": "dustbin",
+      "sourceNumbers": [
+        1105
+      ]
+    },
+    {
+      "key": "dusty",
+      "word": "dusty",
+      "sourceNumbers": [
+        1106
+      ]
+    },
+    {
+      "key": "dynamic",
+      "word": "dynamic",
+      "sourceNumbers": [
+        1110
+      ]
+    },
+    {
+      "key": "dynasty",
+      "word": "dynasty",
+      "sourceNumbers": [
+        1111
+      ]
+    },
+    {
+      "key": "ecology",
+      "word": "ecology",
+      "sourceNumbers": [
+        1126
+      ]
+    },
+    {
+      "key": "embassy",
+      "word": "embassy",
+      "sourceNumbers": [
+        1149
+      ]
+    },
+    {
+      "key": "emperor",
+      "word": "emperor",
+      "sourceNumbers": [
+        1151
+      ]
+    },
+    {
+      "key": "enquiry",
+      "word": "enquiry",
+      "sourceNumbers": [
+        1168
+      ]
+    },
+    {
+      "key": "enterprise",
+      "word": "enterprise",
+      "sourceNumbers": [
+        1170
+      ]
+    },
+    {
+      "key": "entertainment",
+      "word": "entertainment",
+      "sourceNumbers": [
+        1171
+      ]
+    },
+    {
+      "key": "entire",
+      "word": "entire",
+      "sourceNumbers": [
+        1173
+      ]
+    },
+    {
+      "key": "envelope",
+      "word": "envelope",
+      "sourceNumbers": [
+        1176
+      ]
+    },
+    {
+      "key": "envy",
+      "word": "envy",
+      "sourceNumbers": [
+        1178
+      ]
+    },
+    {
+      "key": "erupt",
+      "word": "erupt",
+      "sourceNumbers": [
+        1185
+      ]
+    },
+    {
+      "key": "escape",
+      "word": "escape",
+      "sourceNumbers": [
+        1186
+      ]
+    },
+    {
+      "key": "exhibition",
+      "word": "exhibition",
+      "sourceNumbers": [
+        1217
+      ]
+    },
+    {
+      "key": "expectation",
+      "word": "expectation",
+      "sourceNumbers": [
+        1223
+      ]
+    },
+    {
+      "key": "explanation",
+      "word": "explanation",
+      "sourceNumbers": [
+        1230
+      ]
+    },
+    {
+      "key": "explicit",
+      "word": "explicit",
+      "sourceNumbers": [
+        1231
+      ]
+    },
+    {
+      "key": "explode",
+      "word": "explode",
+      "sourceNumbers": [
+        1232
+      ]
+    },
+    {
+      "key": "export",
+      "word": "export",
+      "sourceNumbers": [
+        1234
+      ]
+    },
+    {
+      "key": "eyesight",
+      "word": "eyesight",
+      "sourceNumbers": [
+        1243
+      ]
+    },
+    {
+      "key": "facial",
+      "word": "facial",
+      "sourceNumbers": [
+        1245
+      ]
+    },
+    {
+      "key": "faith",
+      "word": "faith",
+      "sourceNumbers": [
+        1252
+      ]
+    },
+    {
+      "key": "fancied",
+      "word": "fancied",
+      "sourceNumbers": [
+        1261,
+        1262
+      ]
+    },
+    {
+      "key": "fantasy",
+      "word": "fantasy",
+      "sourceNumbers": [
+        1264
+      ]
+    },
+    {
+      "key": "fare",
+      "word": "fare",
+      "sourceNumbers": [
+        1270
+      ]
+    },
+    {
+      "key": "fax",
+      "word": "fax",
+      "sourceNumbers": [
+        1282
+      ]
+    },
+    {
+      "key": "feast",
+      "word": "feast",
+      "sourceNumbers": [
+        1284
+      ]
+    },
+    {
+      "key": "federal",
+      "word": "federal",
+      "sourceNumbers": [
+        1286
+      ]
+    },
+    {
+      "key": "fence",
+      "word": "fence",
+      "sourceNumbers": [
+        1293
+      ]
+    },
+    {
+      "key": "ferry",
+      "word": "ferry",
+      "sourceNumbers": [
+        1294
+      ]
+    },
+    {
+      "key": "fetch",
+      "word": "fetch",
+      "sourceNumbers": [
+        1296
+      ]
+    },
+    {
+      "key": "fibre",
+      "word": "fibre",
+      "sourceNumbers": [
+        1299
+      ]
+    },
+    {
+      "key": "fiber",
+      "word": "fiber",
+      "sourceNumbers": [
+        1300
+      ]
+    },
+    {
+      "key": "fought",
+      "word": "fought",
+      "sourceNumbers": [
+        1305,
+        1306
+      ]
+    },
+    {
+      "key": "fingernail",
+      "word": "fingernail",
+      "sourceNumbers": [
+        1317
+      ]
+    },
+    {
+      "key": "fist",
+      "word": "fist",
+      "sourceNumbers": [
+        1324
+      ]
+    },
+    {
+      "key": "flat",
+      "word": "flat",
+      "sourceNumbers": [
+        1331
+      ]
+    },
+    {
+      "key": "flee",
+      "word": "flee",
+      "sourceNumbers": [
+        1332
+      ]
+    },
+    {
+      "key": "float",
+      "word": "float",
+      "sourceNumbers": [
+        1336
+      ]
+    },
+    {
+      "key": "flood",
+      "word": "flood",
+      "sourceNumbers": [
+        1337
+      ]
+    },
+    {
+      "key": "flour",
+      "word": "flour",
+      "sourceNumbers": [
+        1339
+      ]
+    },
+    {
+      "key": "flew",
+      "word": "flew",
+      "sourceNumbers": [
+        1346
+      ]
+    },
+    {
+      "key": "flown",
+      "word": "flown",
+      "sourceNumbers": [
+        1347
+      ]
+    },
+    {
+      "key": "fog",
+      "word": "fog",
+      "sourceNumbers": [
+        1349
+      ]
+    },
+    {
+      "key": "foggy",
+      "word": "foggy",
+      "sourceNumbers": [
+        1350
+      ]
+    },
+    {
+      "key": "fond",
+      "word": "fond",
+      "sourceNumbers": [
+        1354
+      ]
+    },
+    {
+      "key": "forbid",
+      "word": "forbid",
+      "sourceNumbers": [
+        1361
+      ]
+    },
+    {
+      "key": "forbade",
+      "word": "forbade",
+      "sourceNumbers": [
+        1362
+      ]
+    },
+    {
+      "key": "forbidden",
+      "word": "forbidden",
+      "sourceNumbers": [
+        1363
+      ]
+    },
+    {
+      "key": "forehead",
+      "word": "forehead",
+      "sourceNumbers": [
+        1366
+      ]
+    },
+    {
+      "key": "foreigner",
+      "word": "foreigner",
+      "sourceNumbers": [
+        1368
+      ]
+    },
+    {
+      "key": "foresaw",
+      "word": "foresaw",
+      "sourceNumbers": [
+        1370
+      ]
+    },
+    {
+      "key": "foreseen",
+      "word": "foreseen",
+      "sourceNumbers": [
+        1371
+      ]
+    },
+    {
+      "key": "forgive",
+      "word": "forgive",
+      "sourceNumbers": [
+        1378
+      ]
+    },
+    {
+      "key": "format",
+      "word": "format",
+      "sourceNumbers": [
+        1383
+      ]
+    },
+    {
+      "key": "fortnight",
+      "word": "fortnight",
+      "sourceNumbers": [
+        1385
+      ]
+    },
+    {
+      "key": "fortunate",
+      "word": "fortunate",
+      "sourceNumbers": [
+        1386
+      ]
+    },
+    {
+      "key": "foster",
+      "word": "foster",
+      "sourceNumbers": [
+        1390
+      ]
+    },
+    {
+      "key": "fountain",
+      "word": "fountain",
+      "sourceNumbers": [
+        1392
+      ]
+    },
+    {
+      "key": "fragile",
+      "word": "fragile",
+      "sourceNumbers": [
+        1393
+      ]
+    },
+    {
+      "key": "fragrant",
+      "word": "fragrant",
+      "sourceNumbers": [
+        1394
+      ]
+    },
+    {
+      "key": "framework",
+      "word": "framework",
+      "sourceNumbers": [
+        1395
+      ]
+    },
+    {
+      "key": "franc",
+      "word": "franc",
+      "sourceNumbers": [
+        1396
+      ]
+    },
+    {
+      "key": "freeway",
+      "word": "freeway",
+      "sourceNumbers": [
+        1399
+      ]
+    },
+    {
+      "key": "froze",
+      "word": "froze",
+      "sourceNumbers": [
+        1401
+      ]
+    },
+    {
+      "key": "frozen",
+      "word": "frozen",
+      "sourceNumbers": [
+        1402
+      ]
+    },
+    {
+      "key": "friction",
+      "word": "friction",
+      "sourceNumbers": [
+        1406
+      ]
+    },
+    {
+      "key": "frighten",
+      "word": "frighten",
+      "sourceNumbers": [
+        1412
+      ]
+    },
+    {
+      "key": "frog",
+      "word": "frog",
+      "sourceNumbers": [
+        1413
+      ]
+    },
+    {
+      "key": "frontier",
+      "word": "frontier",
+      "sourceNumbers": [
+        1416
+      ]
+    },
+    {
+      "key": "frost",
+      "word": "frost",
+      "sourceNumbers": [
+        1417
+      ]
+    },
+    {
+      "key": "fry",
+      "word": "fry",
+      "sourceNumbers": [
+        1419
+      ]
+    },
+    {
+      "key": "funeral",
+      "word": "funeral",
+      "sourceNumbers": [
+        1425
+      ]
+    },
+    {
+      "key": "furnished",
+      "word": "furnished",
+      "sourceNumbers": [
+        1428
+      ]
+    },
+    {
+      "key": "garage",
+      "word": "garage",
+      "sourceNumbers": [
+        1435
+      ]
+    },
+    {
+      "key": "garbage",
+      "word": "garbage",
+      "sourceNumbers": [
+        1436
+      ]
+    },
+    {
+      "key": "garlic",
+      "word": "garlic",
+      "sourceNumbers": [
+        1438
+      ]
+    },
+    {
+      "key": "garment",
+      "word": "garment",
+      "sourceNumbers": [
+        1439
+      ]
+    },
+    {
+      "key": "geometry",
+      "word": "geometry",
+      "sourceNumbers": [
+        1450
+      ]
+    },
+    {
+      "key": "gesture",
+      "word": "gesture",
+      "sourceNumbers": [
+        1451
+      ]
+    },
+    {
+      "key": "glance",
+      "word": "glance",
+      "sourceNumbers": [
+        1463
+      ]
+    },
+    {
+      "key": "glare",
+      "word": "glare",
+      "sourceNumbers": [
+        1464
+      ]
+    },
+    {
+      "key": "golf",
+      "word": "golf",
+      "sourceNumbers": [
+        1478
+      ]
+    },
+    {
+      "key": "goose",
+      "word": "goose",
+      "sourceNumbers": [
+        1481
+      ]
+    },
+    {
+      "key": "geese",
+      "word": "geese",
+      "sourceNumbers": [
+        1482
+      ]
+    },
+    {
+      "key": "govern",
+      "word": "govern",
+      "sourceNumbers": [
+        1483
+      ]
+    },
+    {
+      "key": "grain",
+      "word": "grain",
+      "sourceNumbers": [
+        1489
+      ]
+    },
+    {
+      "key": "gram",
+      "word": "gram",
+      "sourceNumbers": [
+        1490
+      ]
+    },
+    {
+      "key": "gramme",
+      "word": "gramme",
+      "sourceNumbers": [
+        1491
+      ]
+    },
+    {
+      "key": "grandchild",
+      "word": "grandchild",
+      "sourceNumbers": [
+        1494
+      ]
+    },
+    {
+      "key": "gravity",
+      "word": "gravity",
+      "sourceNumbers": [
+        1508
+      ]
+    },
+    {
+      "key": "greedy",
+      "word": "greedy",
+      "sourceNumbers": [
+        1510
+      ]
+    },
+    {
+      "key": "greengrocer",
+      "word": "greengrocer",
+      "sourceNumbers": [
+        1512
+      ]
+    },
+    {
+      "key": "greet",
+      "word": "greet",
+      "sourceNumbers": [
+        1513
+      ]
+    },
+    {
+      "key": "greeting",
+      "word": "greeting",
+      "sourceNumbers": [
+        1514
+      ]
+    },
+    {
+      "key": "gray",
+      "word": "gray",
+      "sourceNumbers": [
+        1516
+      ]
+    },
+    {
+      "key": "grill",
+      "word": "grill",
+      "sourceNumbers": [
+        1517
+      ]
+    },
+    {
+      "key": "grocery",
+      "word": "grocery",
+      "sourceNumbers": [
+        1518
+      ]
+    },
+    {
+      "key": "groceries",
+      "word": "groceries",
+      "sourceNumbers": [
+        1519
+      ]
+    },
+    {
+      "key": "gym",
+      "word": "gym",
+      "sourceNumbers": [
+        1535
+      ]
+    },
+    {
+      "key": "gymnasium",
+      "word": "gymnasium",
+      "sourceNumbers": [
+        1536
+      ]
+    },
+    {
+      "key": "gymnastics",
+      "word": "gymnastics",
+      "sourceNumbers": [
+        1537
+      ]
+    },
+    {
+      "key": "haircut",
+      "word": "haircut",
+      "sourceNumbers": [
+        1540
+      ]
+    },
+    {
+      "key": "ham",
+      "word": "ham",
+      "sourceNumbers": [
+        1543
+      ]
+    },
+    {
+      "key": "hammer",
+      "word": "hammer",
+      "sourceNumbers": [
+        1545
+      ]
+    },
+    {
+      "key": "handful",
+      "word": "handful",
+      "sourceNumbers": [
+        1548
+      ]
+    },
+    {
+      "key": "handkerchief",
+      "word": "handkerchief",
+      "sourceNumbers": [
+        1549
+      ]
+    },
+    {
+      "key": "handle",
+      "word": "handle",
+      "sourceNumbers": [
+        1550
+      ]
+    },
+    {
+      "key": "handy",
+      "word": "handy",
+      "sourceNumbers": [
+        1553
+      ]
+    },
+    {
+      "key": "hanged",
+      "word": "hanged",
+      "sourceNumbers": [
+        1555,
+        1556
+      ]
+    },
+    {
+      "key": "harbor",
+      "word": "harbor",
+      "sourceNumbers": [
+        1561
+      ]
+    },
+    {
+      "key": "harbour",
+      "word": "harbour",
+      "sourceNumbers": [
+        1562
+      ]
+    },
+    {
+      "key": "harvest",
+      "word": "harvest",
+      "sourceNumbers": [
+        1570
+      ]
+    },
+    {
+      "key": "hatch",
+      "word": "hatch",
+      "sourceNumbers": [
+        1572
+      ]
+    },
+    {
+      "key": "headmaster",
+      "word": "headmaster",
+      "sourceNumbers": [
+        1581
+      ]
+    },
+    {
+      "key": "heel",
+      "word": "heel",
+      "sourceNumbers": [
+        1592
+      ]
+    },
+    {
+      "key": "hire",
+      "word": "hire",
+      "sourceNumbers": [
+        1614
+      ]
+    },
+    {
+      "key": "held",
+      "word": "held",
+      "sourceNumbers": [
+        1620
+      ]
+    },
+    {
+      "key": "holy",
+      "word": "holy",
+      "sourceNumbers": [
+        1623
+      ]
+    },
+    {
+      "key": "homeland",
+      "word": "homeland",
+      "sourceNumbers": [
+        1625
+      ]
+    },
+    {
+      "key": "horrible",
+      "word": "horrible",
+      "sourceNumbers": [
+        1636
+      ]
+    },
+    {
+      "key": "hostess",
+      "word": "hostess",
+      "sourceNumbers": [
+        1640
+      ]
+    },
+    {
+      "key": "howl",
+      "word": "howl",
+      "sourceNumbers": [
+        1649
+      ]
+    },
+    {
+      "key": "humourous",
+      "word": "humourous",
+      "sourceNumbers": [
+        1655
+      ]
+    },
+    {
+      "key": "humor",
+      "word": "humor",
+      "sourceNumbers": [
+        1656
+      ]
+    },
+    {
+      "key": "humour",
+      "word": "humour",
+      "sourceNumbers": [
+        1657
+      ]
+    },
+    {
+      "key": "hunger",
+      "word": "hunger",
+      "sourceNumbers": [
+        1658
+      ]
+    },
+    {
+      "key": "hurricane",
+      "word": "hurricane",
+      "sourceNumbers": [
+        1662
+      ]
+    },
+    {
+      "key": "hydrogen",
+      "word": "hydrogen",
+      "sourceNumbers": [
+        1668
+      ]
+    },
+    {
+      "key": "idiom",
+      "word": "idiom",
+      "sourceNumbers": [
+        1675
+      ]
+    },
+    {
+      "key": "indeed",
+      "word": "indeed",
+      "sourceNumbers": [
+        1697
+      ]
+    },
+    {
+      "key": "inspect",
+      "word": "inspect",
+      "sourceNumbers": [
+        1715
+      ]
+    },
+    {
+      "key": "instant",
+      "word": "instant",
+      "sourceNumbers": [
+        1717
+      ]
+    },
+    {
+      "key": "institute",
+      "word": "institute",
+      "sourceNumbers": [
+        1719
+      ]
+    },
+    {
+      "key": "institution",
+      "word": "institution",
+      "sourceNumbers": [
+        1720
+      ]
+    },
+    {
+      "key": "instruct",
+      "word": "instruct",
+      "sourceNumbers": [
+        1721
+      ]
+    },
+    {
+      "key": "insurance",
+      "word": "insurance",
+      "sourceNumbers": [
+        1724
+      ]
+    },
+    {
+      "key": "insure",
+      "word": "insure",
+      "sourceNumbers": [
+        1725
+      ]
+    },
+    {
+      "key": "intend",
+      "word": "intend",
+      "sourceNumbers": [
+        1727
+      ]
+    },
+    {
+      "key": "intention",
+      "word": "intention",
+      "sourceNumbers": [
+        1728
+      ]
+    },
+    {
+      "key": "interpreter",
+      "word": "interpreter",
+      "sourceNumbers": [
+        1733
+      ]
+    },
+    {
+      "key": "interrupt",
+      "word": "interrupt",
+      "sourceNumbers": [
+        1734
+      ]
+    },
+    {
+      "key": "interval",
+      "word": "interval",
+      "sourceNumbers": [
+        1735
+      ]
+    },
+    {
+      "key": "irrigation",
+      "word": "irrigation",
+      "sourceNumbers": [
+        1745
+      ]
+    },
+    {
+      "key": "jam",
+      "word": "jam",
+      "sourceNumbers": [
+        1752
+      ]
+    },
+    {
+      "key": "jaw",
+      "word": "jaw",
+      "sourceNumbers": [
+        1754
+      ]
+    },
+    {
+      "key": "jet",
+      "word": "jet",
+      "sourceNumbers": [
+        1758
+      ]
+    },
+    {
+      "key": "jewelry",
+      "word": "jewelry",
+      "sourceNumbers": [
+        1759
+      ]
+    },
+    {
+      "key": "jewellery",
+      "word": "jewellery",
+      "sourceNumbers": [
+        1760
+      ]
+    },
+    {
+      "key": "jog",
+      "word": "jog",
+      "sourceNumbers": [
+        1762
+      ]
+    },
+    {
+      "key": "jungle",
+      "word": "jungle",
+      "sourceNumbers": [
+        1773
+      ]
+    },
+    {
+      "key": "kangaroo",
+      "word": "kangaroo",
+      "sourceNumbers": [
+        1777
+      ]
+    },
+    {
+      "key": "kettle",
+      "word": "kettle",
+      "sourceNumbers": [
+        1779
+      ]
+    },
+    {
+      "key": "kindergarten",
+      "word": "kindergarten",
+      "sourceNumbers": [
+        1791
+      ]
+    },
+    {
+      "key": "labor",
+      "word": "labor",
+      "sourceNumbers": [
+        1805
+      ]
+    },
+    {
+      "key": "labour",
+      "word": "labour",
+      "sourceNumbers": [
+        1806
+      ]
+    },
+    {
+      "key": "lame",
+      "word": "lame",
+      "sourceNumbers": [
+        1811
+      ]
+    },
+    {
+      "key": "lamp",
+      "word": "lamp",
+      "sourceNumbers": [
+        1812
+      ]
+    },
+    {
+      "key": "lap",
+      "word": "lap",
+      "sourceNumbers": [
+        1816
+      ]
+    },
+    {
+      "key": "latter",
+      "word": "latter",
+      "sourceNumbers": [
+        1820
+      ]
+    },
+    {
+      "key": "laughter",
+      "word": "laughter",
+      "sourceNumbers": [
+        1822
+      ]
+    },
+    {
+      "key": "laundry",
+      "word": "laundry",
+      "sourceNumbers": [
+        1823
+      ]
+    },
+    {
+      "key": "lawyer",
+      "word": "lawyer",
+      "sourceNumbers": [
+        1825
+      ]
+    },
+    {
+      "key": "leak",
+      "word": "leak",
+      "sourceNumbers": [
+        1833
+      ]
+    },
+    {
+      "key": "learnt",
+      "word": "learnt",
+      "sourceNumbers": [
+        1835
+      ]
+    },
+    {
+      "key": "leather",
+      "word": "leather",
+      "sourceNumbers": [
+        1838
+      ]
+    },
+    {
+      "key": "lemonade",
+      "word": "lemonade",
+      "sourceNumbers": [
+        1845
+      ]
+    },
+    {
+      "key": "lid",
+      "word": "lid",
+      "sourceNumbers": [
+        1857
+      ]
+    },
+    {
+      "key": "lain",
+      "word": "lain",
+      "sourceNumbers": [
+        1860
+      ]
+    },
+    {
+      "key": "litre",
+      "word": "litre",
+      "sourceNumbers": [
+        1880
+      ]
+    },
+    {
+      "key": "loaf",
+      "word": "loaf",
+      "sourceNumbers": [
+        1889
+      ]
+    },
+    {
+      "key": "lorry",
+      "word": "lorry",
+      "sourceNumbers": [
+        1896
+      ]
+    },
+    {
+      "key": "lounge",
+      "word": "lounge",
+      "sourceNumbers": [
+        1901
+      ]
+    },
+    {
+      "key": "luggage",
+      "word": "luggage",
+      "sourceNumbers": [
+        1907
+      ]
+    },
+    {
+      "key": "lung",
+      "word": "lung",
+      "sourceNumbers": [
+        1909
+      ]
+    },
+    {
+      "key": "madam",
+      "word": "madam",
+      "sourceNumbers": [
+        1912
+      ]
+    },
+    {
+      "key": "madame",
+      "word": "madame",
+      "sourceNumbers": [
+        1913
+      ]
+    },
+    {
+      "key": "maid",
+      "word": "maid",
+      "sourceNumbers": [
+        1916
+      ]
+    },
+    {
+      "key": "mail",
+      "word": "mail",
+      "sourceNumbers": [
+        1917
+      ]
+    },
+    {
+      "key": "mailbox",
+      "word": "mailbox",
+      "sourceNumbers": [
+        1918
+      ]
+    },
+    {
+      "key": "mainland",
+      "word": "mainland",
+      "sourceNumbers": [
+        1920
+      ]
+    },
+    {
+      "key": "maple",
+      "word": "maple",
+      "sourceNumbers": [
+        1935
+      ]
+    },
+    {
+      "key": "marble",
+      "word": "marble",
+      "sourceNumbers": [
+        1937
+      ]
+    },
+    {
+      "key": "marriage",
+      "word": "marriage",
+      "sourceNumbers": [
+        1941
+      ]
+    },
+    {
+      "key": "mat",
+      "word": "mat",
+      "sourceNumbers": [
+        1946
+      ]
+    },
+    {
+      "key": "meant",
+      "word": "meant",
+      "sourceNumbers": [
+        1960,
+        1961
+      ]
+    },
+    {
+      "key": "means",
+      "word": "means",
+      "sourceNumbers": [
+        1963
+      ]
+    },
+    {
+      "key": "medal",
+      "word": "medal",
+      "sourceNumbers": [
+        1967
+      ]
+    },
+    {
+      "key": "met",
+      "word": "met",
+      "sourceNumbers": [
+        1974
+      ]
+    },
+    {
+      "key": "melon",
+      "word": "melon",
+      "sourceNumbers": [
+        1976
+      ]
+    },
+    {
+      "key": "mend",
+      "word": "mend",
+      "sourceNumbers": [
+        1980
+      ]
+    },
+    {
+      "key": "merchant",
+      "word": "merchant",
+      "sourceNumbers": [
+        1984
+      ]
+    },
+    {
+      "key": "merciful",
+      "word": "merciful",
+      "sourceNumbers": [
+        1985
+      ]
+    },
+    {
+      "key": "mercy",
+      "word": "mercy",
+      "sourceNumbers": [
+        1986
+      ]
+    },
+    {
+      "key": "merry",
+      "word": "merry",
+      "sourceNumbers": [
+        1988
+      ]
+    },
+    {
+      "key": "messy",
+      "word": "messy",
+      "sourceNumbers": [
+        1991
+      ]
+    },
+    {
+      "key": "metal",
+      "word": "metal",
+      "sourceNumbers": [
+        1992
+      ]
+    },
+    {
+      "key": "millimeter",
+      "word": "millimeter",
+      "sourceNumbers": [
+        2005
+      ]
+    },
+    {
+      "key": "millionaire",
+      "word": "millionaire",
+      "sourceNumbers": [
+        2006
+      ]
+    },
+    {
+      "key": "mineral",
+      "word": "mineral",
+      "sourceNumbers": [
+        2009
+      ]
+    },
+    {
+      "key": "minibus",
+      "word": "minibus",
+      "sourceNumbers": [
+        2010
+      ]
+    },
+    {
+      "key": "minus",
+      "word": "minus",
+      "sourceNumbers": [
+        2015
+      ]
+    },
+    {
+      "key": "missile",
+      "word": "missile",
+      "sourceNumbers": [
+        2020
+      ]
+    },
+    {
+      "key": "mist",
+      "word": "mist",
+      "sourceNumbers": [
+        2021
+      ]
+    },
+    {
+      "key": "mistook",
+      "word": "mistook",
+      "sourceNumbers": [
+        2023
+      ]
+    },
+    {
+      "key": "mistaken",
+      "word": "mistaken",
+      "sourceNumbers": [
+        2024
+      ]
+    },
+    {
+      "key": "mixture",
+      "word": "mixture",
+      "sourceNumbers": [
+        2028
+      ]
+    },
+    {
+      "key": "mom",
+      "word": "mom",
+      "sourceNumbers": [
+        2034
+      ]
+    },
+    {
+      "key": "mommy",
+      "word": "mommy",
+      "sourceNumbers": [
+        2037
+      ]
+    },
+    {
+      "key": "mummy",
+      "word": "mummy",
+      "sourceNumbers": [
+        2038
+      ]
+    },
+    {
+      "key": "monument",
+      "word": "monument",
+      "sourceNumbers": [
+        2043
+      ]
+    },
+    {
+      "key": "mop",
+      "word": "mop",
+      "sourceNumbers": [
+        2045
+      ]
+    },
+    {
+      "key": "moslem",
+      "word": "Moslem",
+      "sourceNumbers": [
+        2051
+      ]
+    },
+    {
+      "key": "mosquito",
+      "word": "mosquito",
+      "sourceNumbers": [
+        2052
+      ]
+    },
+    {
+      "key": "motivation",
+      "word": "motivation",
+      "sourceNumbers": [
+        2058
+      ]
+    },
+    {
+      "key": "motto",
+      "word": "motto",
+      "sourceNumbers": [
+        2061
+      ]
+    },
+    {
+      "key": "moustache",
+      "word": "moustache",
+      "sourceNumbers": [
+        2066
+      ]
+    },
+    {
+      "key": "mister",
+      "word": "mister",
+      "sourceNumbers": [
+        2072
+      ]
+    },
+    {
+      "key": "mistress",
+      "word": "mistress",
+      "sourceNumbers": [
+        2074
+      ]
+    },
+    {
+      "key": "muddy",
+      "word": "muddy",
+      "sourceNumbers": [
+        2080
+      ]
+    },
+    {
+      "key": "multiply",
+      "word": "multiply",
+      "sourceNumbers": [
+        2081
+      ]
+    },
+    {
+      "key": "musical",
+      "word": "musical",
+      "sourceNumbers": [
+        2086
+      ]
+    },
+    {
+      "key": "mustard",
+      "word": "mustard",
+      "sourceNumbers": [
+        2089
+      ]
+    },
+    {
+      "key": "mutton",
+      "word": "mutton",
+      "sourceNumbers": [
+        2090
+      ]
+    },
+    {
+      "key": "nail",
+      "word": "nail",
+      "sourceNumbers": [
+        2093
+      ]
+    },
+    {
+      "key": "navy",
+      "word": "navy",
+      "sourceNumbers": [
+        2103
+      ]
+    },
+    {
+      "key": "nephew",
+      "word": "nephew",
+      "sourceNumbers": [
+        2119
+      ]
+    },
+    {
+      "key": "niece",
+      "word": "niece",
+      "sourceNumbers": [
+        2130
+      ]
+    },
+    {
+      "key": "noble",
+      "word": "noble",
+      "sourceNumbers": [
+        2135
+      ]
+    },
+    {
+      "key": "nuclear",
+      "word": "nuclear",
+      "sourceNumbers": [
+        2160
+      ]
+    },
+    {
+      "key": "numb",
+      "word": "numb",
+      "sourceNumbers": [
+        2161
+      ]
+    },
+    {
+      "key": "nursery",
+      "word": "nursery",
+      "sourceNumbers": [
+        2164
+      ]
+    },
+    {
+      "key": "nut",
+      "word": "nut",
+      "sourceNumbers": [
+        2165
+      ]
+    },
+    {
+      "key": "offence",
+      "word": "offence",
+      "sourceNumbers": [
+        2180
+      ]
+    },
+    {
+      "key": "offshore",
+      "word": "offshore",
+      "sourceNumbers": [
+        2185
+      ]
+    },
+    {
+      "key": "oilfield",
+      "word": "oilfield",
+      "sourceNumbers": [
+        2189
+      ]
+    },
+    {
+      "key": "opera",
+      "word": "opera",
+      "sourceNumbers": [
+        2204
+      ]
+    },
+    {
+      "key": "optimistic",
+      "word": "optimistic",
+      "sourceNumbers": [
+        2211
+      ]
+    },
+    {
+      "key": "oral",
+      "word": "oral",
+      "sourceNumbers": [
+        2214
+      ]
+    },
+    {
+      "key": "ought",
+      "word": "ought",
+      "sourceNumbers": [
+        2227
+      ]
+    },
+    {
+      "key": "outcome",
+      "word": "outcome",
+      "sourceNumbers": [
+        2231
+      ]
+    },
+    {
+      "key": "outing",
+      "word": "outing",
+      "sourceNumbers": [
+        2235
+      ]
+    },
+    {
+      "key": "outline",
+      "word": "outline",
+      "sourceNumbers": [
+        2236
+      ]
+    },
+    {
+      "key": "outspoken",
+      "word": "outspoken",
+      "sourceNumbers": [
+        2239
+      ]
+    },
+    {
+      "key": "outward",
+      "word": "outward",
+      "sourceNumbers": [
+        2241
+      ]
+    },
+    {
+      "key": "oval",
+      "word": "oval",
+      "sourceNumbers": [
+        2243
+      ]
+    },
+    {
+      "key": "overcoat",
+      "word": "overcoat",
+      "sourceNumbers": [
+        2245
+      ]
+    },
+    {
+      "key": "overhead",
+      "word": "overhead",
+      "sourceNumbers": [
+        2247
+      ]
+    },
+    {
+      "key": "packet",
+      "word": "packet",
+      "sourceNumbers": [
+        2260
+      ]
+    },
+    {
+      "key": "paddle",
+      "word": "paddle",
+      "sourceNumbers": [
+        2261
+      ]
+    },
+    {
+      "key": "pan",
+      "word": "pan",
+      "sourceNumbers": [
+        2271
+      ]
+    },
+    {
+      "key": "panic",
+      "word": "panic",
+      "sourceNumbers": [
+        2274
+      ]
+    },
+    {
+      "key": "paperwork",
+      "word": "paperwork",
+      "sourceNumbers": [
+        2276
+      ]
+    },
+    {
+      "key": "parcel",
+      "word": "parcel",
+      "sourceNumbers": [
+        2279
+      ]
+    },
+    {
+      "key": "parrot",
+      "word": "parrot",
+      "sourceNumbers": [
+        2284
+      ]
+    },
+    {
+      "key": "pavement",
+      "word": "pavement",
+      "sourceNumbers": [
+        2305
+      ]
+    },
+    {
+      "key": "penny",
+      "word": "penny",
+      "sourceNumbers": [
+        2319
+      ]
+    },
+    {
+      "key": "pence",
+      "word": "pence",
+      "sourceNumbers": [
+        2320
+      ]
+    },
+    {
+      "key": "performer",
+      "word": "performer",
+      "sourceNumbers": [
+        2331
+      ]
+    },
+    {
+      "key": "perfume",
+      "word": "perfume",
+      "sourceNumbers": [
+        2332
+      ]
+    },
+    {
+      "key": "permanent",
+      "word": "permanent",
+      "sourceNumbers": [
+        2335
+      ]
+    },
+    {
+      "key": "pest",
+      "word": "pest",
+      "sourceNumbers": [
+        2343
+      ]
+    },
+    {
+      "key": "petrol",
+      "word": "petrol",
+      "sourceNumbers": [
+        2345
+      ]
+    },
+    {
+      "key": "pianist",
+      "word": "pianist",
+      "sourceNumbers": [
+        2359
+      ]
+    },
+    {
+      "key": "pillow",
+      "word": "pillow",
+      "sourceNumbers": [
+        2369
+      ]
+    },
+    {
+      "key": "pineapple",
+      "word": "pineapple",
+      "sourceNumbers": [
+        2373
+      ]
+    },
+    {
+      "key": "plate",
+      "word": "plate",
+      "sourceNumbers": [
+        2387
+      ]
+    },
+    {
+      "key": "poison",
+      "word": "poison",
+      "sourceNumbers": [
+        2407
+      ]
+    },
+    {
+      "key": "poisonous",
+      "word": "poisonous",
+      "sourceNumbers": [
+        2408
+      ]
+    },
+    {
+      "key": "pond",
+      "word": "pond",
+      "sourceNumbers": [
+        2421
+      ]
+    },
+    {
+      "key": "popcorn",
+      "word": "popcorn",
+      "sourceNumbers": [
+        2425
+      ]
+    },
+    {
+      "key": "porridge",
+      "word": "porridge",
+      "sourceNumbers": [
+        2429
+      ]
+    },
+    {
+      "key": "port",
+      "word": "port",
+      "sourceNumbers": [
+        2430
+      ]
+    },
+    {
+      "key": "porter",
+      "word": "porter",
+      "sourceNumbers": [
+        2432
+      ]
+    },
+    {
+      "key": "postcode",
+      "word": "postcode",
+      "sourceNumbers": [
+        2442
+      ]
+    },
+    {
+      "key": "postpone",
+      "word": "postpone",
+      "sourceNumbers": [
+        2445
+      ]
+    },
+    {
+      "key": "potential",
+      "word": "potential",
+      "sourceNumbers": [
+        2448
+      ]
+    },
+    {
+      "key": "pray",
+      "word": "pray",
+      "sourceNumbers": [
+        2459
+      ]
+    },
+    {
+      "key": "pregnant",
+      "word": "pregnant",
+      "sourceNumbers": [
+        2466
+      ]
+    },
+    {
+      "key": "prejudice",
+      "word": "prejudice",
+      "sourceNumbers": [
+        2467
+      ]
+    },
+    {
+      "key": "premier",
+      "word": "premier",
+      "sourceNumbers": [
+        2468
+      ]
+    },
+    {
+      "key": "prescription",
+      "word": "prescription",
+      "sourceNumbers": [
+        2471
+      ]
+    },
+    {
+      "key": "presentation",
+      "word": "presentation",
+      "sourceNumbers": [
+        2473
+      ]
+    },
+    {
+      "key": "pressure",
+      "word": "pressure",
+      "sourceNumbers": [
+        2477
+      ]
+    },
+    {
+      "key": "primitive",
+      "word": "primitive",
+      "sourceNumbers": [
+        2486
+      ]
+    },
+    {
+      "key": "privilege",
+      "word": "privilege",
+      "sourceNumbers": [
+        2492
+      ]
+    },
+    {
+      "key": "procedure",
+      "word": "procedure",
+      "sourceNumbers": [
+        2496
+      ]
+    },
+    {
+      "key": "production",
+      "word": "production",
+      "sourceNumbers": [
+        2500
+      ]
+    },
+    {
+      "key": "profession",
+      "word": "profession",
+      "sourceNumbers": [
+        2501
+      ]
+    },
+    {
+      "key": "profit",
+      "word": "profit",
+      "sourceNumbers": [
+        2503
+      ]
+    },
+    {
+      "key": "prohibit",
+      "word": "prohibit",
+      "sourceNumbers": [
+        2507
+      ]
+    },
+    {
+      "key": "protection",
+      "word": "protection",
+      "sourceNumbers": [
+        2516
+      ]
+    },
+    {
+      "key": "province",
+      "word": "province",
+      "sourceNumbers": [
+        2520
+      ]
+    },
+    {
+      "key": "pulse",
+      "word": "pulse",
+      "sourceNumbers": [
+        2526
+      ]
+    },
+    {
+      "key": "punctual",
+      "word": "punctual",
+      "sourceNumbers": [
+        2528
+      ]
+    },
+    {
+      "key": "punctuation",
+      "word": "punctuation",
+      "sourceNumbers": [
+        2529
+      ]
+    },
+    {
+      "key": "purse",
+      "word": "purse",
+      "sourceNumbers": [
+        2537
+      ]
+    },
+    {
+      "key": "pyramid",
+      "word": "pyramid",
+      "sourceNumbers": [
+        2541
+      ]
+    },
+    {
+      "key": "questionnaire",
+      "word": "questionnaire",
+      "sourceNumbers": [
+        2550
+      ]
+    },
+    {
+      "key": "quilt",
+      "word": "quilt",
+      "sourceNumbers": [
+        2554
+      ]
+    },
+    {
+      "key": "racial",
+      "word": "racial",
+      "sourceNumbers": [
+        2560
+      ]
+    },
+    {
+      "key": "radioactive",
+      "word": "radioactive",
+      "sourceNumbers": [
+        2563
+      ]
+    },
+    {
+      "key": "radium",
+      "word": "radium",
+      "sourceNumbers": [
+        2564
+      ]
+    },
+    {
+      "key": "rag",
+      "word": "rag",
+      "sourceNumbers": [
+        2565
+      ]
+    },
+    {
+      "key": "rail",
+      "word": "rail",
+      "sourceNumbers": [
+        2566
+      ]
+    },
+    {
+      "key": "rank",
+      "word": "rank",
+      "sourceNumbers": [
+        2576
+      ]
+    },
+    {
+      "key": "rare",
+      "word": "rare",
+      "sourceNumbers": [
+        2578
+      ]
+    },
+    {
+      "key": "rat",
+      "word": "rat",
+      "sourceNumbers": [
+        2579
+      ]
+    },
+    {
+      "key": "raw",
+      "word": "raw",
+      "sourceNumbers": [
+        2582
+      ]
+    },
+    {
+      "key": "razor",
+      "word": "razor",
+      "sourceNumbers": [
+        2584
+      ]
+    },
+    {
+      "key": "receipt",
+      "word": "receipt",
+      "sourceNumbers": [
+        2600
+      ]
+    },
+    {
+      "key": "receiver",
+      "word": "receiver",
+      "sourceNumbers": [
+        2602
+      ]
+    },
+    {
+      "key": "receptionist",
+      "word": "receptionist",
+      "sourceNumbers": [
+        2605
+      ]
+    },
+    {
+      "key": "recipe",
+      "word": "recipe",
+      "sourceNumbers": [
+        2606
+      ]
+    },
+    {
+      "key": "recite",
+      "word": "recite",
+      "sourceNumbers": [
+        2607
+      ]
+    },
+    {
+      "key": "recreation",
+      "word": "recreation",
+      "sourceNumbers": [
+        2614
+      ]
+    },
+    {
+      "key": "rectangle",
+      "word": "rectangle",
+      "sourceNumbers": [
+        2615
+      ]
+    },
+    {
+      "key": "refer",
+      "word": "refer",
+      "sourceNumbers": [
+        2619
+      ]
+    },
+    {
+      "key": "referee",
+      "word": "referee",
+      "sourceNumbers": [
+        2620
+      ]
+    },
+    {
+      "key": "reference",
+      "word": "reference",
+      "sourceNumbers": [
+        2621
+      ]
+    },
+    {
+      "key": "regard",
+      "word": "regard",
+      "sourceNumbers": [
+        2628
+      ]
+    },
+    {
+      "key": "regardless",
+      "word": "regardless",
+      "sourceNumbers": [
+        2629
+      ]
+    },
+    {
+      "key": "regulation",
+      "word": "regulation",
+      "sourceNumbers": [
+        2633
+      ]
+    },
+    {
+      "key": "reliable",
+      "word": "reliable",
+      "sourceNumbers": [
+        2642
+      ]
+    },
+    {
+      "key": "religion",
+      "word": "religion",
+      "sourceNumbers": [
+        2644
+      ]
+    },
+    {
+      "key": "represent",
+      "word": "represent",
+      "sourceNumbers": [
+        2660
+      ]
+    },
+    {
+      "key": "representative",
+      "word": "representative",
+      "sourceNumbers": [
+        2661
+      ]
+    },
+    {
+      "key": "reputation",
+      "word": "reputation",
+      "sourceNumbers": [
+        2663
+      ]
+    },
+    {
+      "key": "resemble",
+      "word": "resemble",
+      "sourceNumbers": [
+        2669
+      ]
+    },
+    {
+      "key": "reservation",
+      "word": "reservation",
+      "sourceNumbers": [
+        2670
+      ]
+    },
+    {
+      "key": "reserve",
+      "word": "reserve",
+      "sourceNumbers": [
+        2671
+      ]
+    },
+    {
+      "key": "restriction",
+      "word": "restriction",
+      "sourceNumbers": [
+        2679
+      ]
+    },
+    {
+      "key": "retell",
+      "word": "retell",
+      "sourceNumbers": [
+        2681
+      ]
+    },
+    {
+      "key": "revision",
+      "word": "revision",
+      "sourceNumbers": [
+        2685
+      ]
+    },
+    {
+      "key": "revolution",
+      "word": "revolution",
+      "sourceNumbers": [
+        2686
+      ]
+    },
+    {
+      "key": "reward",
+      "word": "reward",
+      "sourceNumbers": [
+        2687
+      ]
+    },
+    {
+      "key": "rewind",
+      "word": "rewind",
+      "sourceNumbers": [
+        2688
+      ]
+    },
+    {
+      "key": "rhyme",
+      "word": "rhyme",
+      "sourceNumbers": [
+        2689
+      ]
+    },
+    {
+      "key": "rid",
+      "word": "rid",
+      "sourceNumbers": [
+        2692,
+        2693,
+        2695
+      ]
+    },
+    {
+      "key": "ridded",
+      "word": "ridded",
+      "sourceNumbers": [
+        2694,
+        2696
+      ]
+    },
+    {
+      "key": "riddle",
+      "word": "riddle",
+      "sourceNumbers": [
+        2697
+      ]
+    },
+    {
+      "key": "rode",
+      "word": "rode",
+      "sourceNumbers": [
+        2699
+      ]
+    },
+    {
+      "key": "ridiculous",
+      "word": "ridiculous",
+      "sourceNumbers": [
+        2701
+      ]
+    },
+    {
+      "key": "rang",
+      "word": "rang",
+      "sourceNumbers": [
+        2705
+      ]
+    },
+    {
+      "key": "rung",
+      "word": "rung",
+      "sourceNumbers": [
+        2706
+      ]
+    },
+    {
+      "key": "ripe",
+      "word": "ripe",
+      "sourceNumbers": [
+        2707
+      ]
+    },
+    {
+      "key": "ripen",
+      "word": "ripen",
+      "sourceNumbers": [
+        2708
+      ]
+    },
+    {
+      "key": "roast",
+      "word": "roast",
+      "sourceNumbers": [
+        2715
+      ]
+    },
+    {
+      "key": "rob",
+      "word": "rob",
+      "sourceNumbers": [
+        2716
+      ]
+    },
+    {
+      "key": "rocket",
+      "word": "rocket",
+      "sourceNumbers": [
+        2719
+      ]
+    },
+    {
+      "key": "rooster",
+      "word": "rooster",
+      "sourceNumbers": [
+        2724
+      ]
+    },
+    {
+      "key": "rot",
+      "word": "rot",
+      "sourceNumbers": [
+        2728
+      ]
+    },
+    {
+      "key": "roundabout",
+      "word": "roundabout",
+      "sourceNumbers": [
+        2731
+      ]
+    },
+    {
+      "key": "rubber",
+      "word": "rubber",
+      "sourceNumbers": [
+        2735
+      ]
+    },
+    {
+      "key": "rugby",
+      "word": "rugby",
+      "sourceNumbers": [
+        2738
+      ]
+    },
+    {
+      "key": "sacred",
+      "word": "sacred",
+      "sourceNumbers": [
+        2744
+      ]
+    },
+    {
+      "key": "sail",
+      "word": "sail",
+      "sourceNumbers": [
+        2750
+      ]
+    },
+    {
+      "key": "sailor",
+      "word": "sailor",
+      "sourceNumbers": [
+        2751
+      ]
+    },
+    {
+      "key": "salute",
+      "word": "salute",
+      "sourceNumbers": [
+        2760
+      ]
+    },
+    {
+      "key": "saucer",
+      "word": "saucer",
+      "sourceNumbers": [
+        2767
+      ]
+    },
+    {
+      "key": "scare",
+      "word": "scare",
+      "sourceNumbers": [
+        2774
+      ]
+    },
+    {
+      "key": "sceptical",
+      "word": "sceptical",
+      "sourceNumbers": [
+        2778
+      ]
+    },
+    {
+      "key": "skeptical",
+      "word": "skeptical",
+      "sourceNumbers": [
+        2779
+      ]
+    },
+    {
+      "key": "scold",
+      "word": "scold",
+      "sourceNumbers": [
+        2792
+      ]
+    },
+    {
+      "key": "sculpture",
+      "word": "sculpture",
+      "sourceNumbers": [
+        2797
+      ]
+    },
+    {
+      "key": "seagull",
+      "word": "seagull",
+      "sourceNumbers": [
+        2799
+      ]
+    },
+    {
+      "key": "seal",
+      "word": "seal",
+      "sourceNumbers": [
+        2800
+      ]
+    },
+    {
+      "key": "seashell",
+      "word": "seashell",
+      "sourceNumbers": [
+        2802
+      ]
+    },
+    {
+      "key": "seaweed",
+      "word": "seaweed",
+      "sourceNumbers": [
+        2806
+      ]
+    },
+    {
+      "key": "selfish",
+      "word": "selfish",
+      "sourceNumbers": [
+        2826
+      ]
+    },
+    {
+      "key": "semicircle",
+      "word": "semicircle",
+      "sourceNumbers": [
+        2830
+      ]
+    },
+    {
+      "key": "seminar",
+      "word": "seminar",
+      "sourceNumbers": [
+        2831
+      ]
+    },
+    {
+      "key": "separation",
+      "word": "separation",
+      "sourceNumbers": [
+        2840
+      ]
+    },
+    {
+      "key": "servant",
+      "word": "servant",
+      "sourceNumbers": [
+        2842
+      ]
+    },
+    {
+      "key": "settler",
+      "word": "settler",
+      "sourceNumbers": [
+        2849
+      ]
+    },
+    {
+      "key": "severe",
+      "word": "severe",
+      "sourceNumbers": [
+        2851
+      ]
+    },
+    {
+      "key": "sew",
+      "word": "sew",
+      "sourceNumbers": [
+        2852
+      ]
+    },
+    {
+      "key": "sewed",
+      "word": "sewed",
+      "sourceNumbers": [
+        2853
+      ]
+    },
+    {
+      "key": "shook",
+      "word": "shook",
+      "sourceNumbers": [
+        2860
+      ]
+    },
+    {
+      "key": "shave",
+      "word": "shave",
+      "sourceNumbers": [
+        2871
+      ]
+    },
+    {
+      "key": "shaved",
+      "word": "shaved",
+      "sourceNumbers": [
+        2872
+      ]
+    },
+    {
+      "key": "shaven",
+      "word": "shaven",
+      "sourceNumbers": [
+        2873
+      ]
+    },
+    {
+      "key": "shaver",
+      "word": "shaver",
+      "sourceNumbers": [
+        2874
+      ]
+    },
+    {
+      "key": "shelf",
+      "word": "shelf",
+      "sourceNumbers": [
+        2878
+      ]
+    },
+    {
+      "key": "shelter",
+      "word": "shelter",
+      "sourceNumbers": [
+        2880
+      ]
+    },
+    {
+      "key": "shone",
+      "word": "shone",
+      "sourceNumbers": [
+        2882,
+        2883
+      ]
+    },
+    {
+      "key": "shock",
+      "word": "shock",
+      "sourceNumbers": [
+        2886
+      ]
+    },
+    {
+      "key": "shoot",
+      "word": "shoot",
+      "sourceNumbers": [
+        2888
+      ]
+    },
+    {
+      "key": "shortcoming",
+      "word": "shortcoming",
+      "sourceNumbers": [
+        2896
+      ]
+    },
+    {
+      "key": "shrink",
+      "word": "shrink",
+      "sourceNumbers": [
+        2907
+      ]
+    },
+    {
+      "key": "shrank",
+      "word": "shrank",
+      "sourceNumbers": [
+        2908
+      ]
+    },
+    {
+      "key": "shrunk",
+      "word": "shrunk",
+      "sourceNumbers": [
+        2909,
+        2910
+      ]
+    },
+    {
+      "key": "shuttle",
+      "word": "shuttle",
+      "sourceNumbers": [
+        2914
+      ]
+    },
+    {
+      "key": "sink",
+      "word": "sink",
+      "sourceNumbers": [
+        2942
+      ]
+    },
+    {
+      "key": "sank",
+      "word": "sank",
+      "sourceNumbers": [
+        2943
+      ]
+    },
+    {
+      "key": "sunk",
+      "word": "sunk",
+      "sourceNumbers": [
+        2944
+      ]
+    },
+    {
+      "key": "skateboard",
+      "word": "skateboard",
+      "sourceNumbers": [
+        2953
+      ]
+    },
+    {
+      "key": "slave",
+      "word": "slave",
+      "sourceNumbers": [
+        2963
+      ]
+    },
+    {
+      "key": "slavery",
+      "word": "slavery",
+      "sourceNumbers": [
+        2964
+      ]
+    },
+    {
+      "key": "sleeve",
+      "word": "sleeve",
+      "sourceNumbers": [
+        2969
+      ]
+    },
+    {
+      "key": "slide",
+      "word": "slide",
+      "sourceNumbers": [
+        2971
+      ]
+    },
+    {
+      "key": "slid",
+      "word": "slid",
+      "sourceNumbers": [
+        2972,
+        2973
+      ]
+    },
+    {
+      "key": "slight",
+      "word": "slight",
+      "sourceNumbers": [
+        2974
+      ]
+    },
+    {
+      "key": "slim",
+      "word": "slim",
+      "sourceNumbers": [
+        2975
+      ]
+    },
+    {
+      "key": "slip",
+      "word": "slip",
+      "sourceNumbers": [
+        2976
+      ]
+    },
+    {
+      "key": "smelt",
+      "word": "smelt",
+      "sourceNumbers": [
+        2981
+      ]
+    },
+    {
+      "key": "smelled",
+      "word": "smelled",
+      "sourceNumbers": [
+        2982
+      ]
+    },
+    {
+      "key": "sniff",
+      "word": "sniff",
+      "sourceNumbers": [
+        2991
+      ]
+    },
+    {
+      "key": "sob",
+      "word": "sob",
+      "sourceNumbers": [
+        2996
+      ]
+    },
+    {
+      "key": "socialism",
+      "word": "socialism",
+      "sourceNumbers": [
+        2999
+      ]
+    },
+    {
+      "key": "socket",
+      "word": "socket",
+      "sourceNumbers": [
+        3003
+      ]
+    },
+    {
+      "key": "soil",
+      "word": "soil",
+      "sourceNumbers": [
+        3007
+      ]
+    },
+    {
+      "key": "sorrow",
+      "word": "sorrow",
+      "sourceNumbers": [
+        3021
+      ]
+    },
+    {
+      "key": "sort",
+      "word": "sort",
+      "sourceNumbers": [
+        3023
+      ]
+    },
+    {
+      "key": "soul",
+      "word": "soul",
+      "sourceNumbers": [
+        3024
+      ]
+    },
+    {
+      "key": "sour",
+      "word": "sour",
+      "sourceNumbers": [
+        3027
+      ]
+    },
+    {
+      "key": "sow",
+      "word": "sow",
+      "sourceNumbers": [
+        3033
+      ]
+    },
+    {
+      "key": "sowed",
+      "word": "sowed",
+      "sourceNumbers": [
+        3034
+      ]
+    },
+    {
+      "key": "sown",
+      "word": "sown",
+      "sourceNumbers": [
+        3035
+      ]
+    },
+    {
+      "key": "spaceship",
+      "word": "spaceship",
+      "sourceNumbers": [
+        3037
+      ]
+    },
+    {
+      "key": "spade",
+      "word": "spade",
+      "sourceNumbers": [
+        3038
+      ]
+    },
+    {
+      "key": "sparrow",
+      "word": "sparrow",
+      "sourceNumbers": [
+        3040
+      ]
+    },
+    {
+      "key": "spiritual",
+      "word": "spiritual",
+      "sourceNumbers": [
+        3057
+      ]
+    },
+    {
+      "key": "splendid",
+      "word": "splendid",
+      "sourceNumbers": [
+        3059
+      ]
+    },
+    {
+      "key": "spoonful",
+      "word": "spoonful",
+      "sourceNumbers": [
+        3068
+      ]
+    },
+    {
+      "key": "spot",
+      "word": "spot",
+      "sourceNumbers": [
+        3070
+      ]
+    },
+    {
+      "key": "spray",
+      "word": "spray",
+      "sourceNumbers": [
+        3071
+      ]
+    },
+    {
+      "key": "spy",
+      "word": "spy",
+      "sourceNumbers": [
+        3074
+      ]
+    },
+    {
+      "key": "squeeze",
+      "word": "squeeze",
+      "sourceNumbers": [
+        3076
+      ]
+    },
+    {
+      "key": "squirrel",
+      "word": "squirrel",
+      "sourceNumbers": [
+        3077
+      ]
+    },
+    {
+      "key": "stadium",
+      "word": "stadium",
+      "sourceNumbers": [
+        3079
+      ]
+    },
+    {
+      "key": "stage",
+      "word": "stage",
+      "sourceNumbers": [
+        3081
+      ]
+    },
+    {
+      "key": "stain",
+      "word": "stain",
+      "sourceNumbers": [
+        3082
+      ]
+    },
+    {
+      "key": "stair",
+      "word": "stair",
+      "sourceNumbers": [
+        3084
+      ]
+    },
+    {
+      "key": "stare",
+      "word": "stare",
+      "sourceNumbers": [
+        3090
+      ]
+    },
+    {
+      "key": "starvation",
+      "word": "starvation",
+      "sourceNumbers": [
+        3092
+      ]
+    },
+    {
+      "key": "starve",
+      "word": "starve",
+      "sourceNumbers": [
+        3093
+      ]
+    },
+    {
+      "key": "statement",
+      "word": "statement",
+      "sourceNumbers": [
+        3095
+      ]
+    },
+    {
+      "key": "statesman",
+      "word": "statesman",
+      "sourceNumbers": [
+        3096
+      ]
+    },
+    {
+      "key": "statue",
+      "word": "statue",
+      "sourceNumbers": [
+        3100
+      ]
+    },
+    {
+      "key": "status",
+      "word": "status",
+      "sourceNumbers": [
+        3101
+      ]
+    },
+    {
+      "key": "steak",
+      "word": "steak",
+      "sourceNumbers": [
+        3104
+      ]
+    },
+    {
+      "key": "steam",
+      "word": "steam",
+      "sourceNumbers": [
+        3108
+      ]
+    },
+    {
+      "key": "steel",
+      "word": "steel",
+      "sourceNumbers": [
+        3109
+      ]
+    },
+    {
+      "key": "steward",
+      "word": "steward",
+      "sourceNumbers": [
+        3112
+      ]
+    },
+    {
+      "key": "stewardess",
+      "word": "stewardess",
+      "sourceNumbers": [
+        3113
+      ]
+    },
+    {
+      "key": "stocking",
+      "word": "stocking",
+      "sourceNumbers": [
+        3116
+      ]
+    },
+    {
+      "key": "stout",
+      "word": "stout",
+      "sourceNumbers": [
+        3124
+      ]
+    },
+    {
+      "key": "stove",
+      "word": "stove",
+      "sourceNumbers": [
+        3125
+      ]
+    },
+    {
+      "key": "strait",
+      "word": "strait",
+      "sourceNumbers": [
+        3128
+      ]
+    },
+    {
+      "key": "straw",
+      "word": "straw",
+      "sourceNumbers": [
+        3131
+      ]
+    },
+    {
+      "key": "stream",
+      "word": "stream",
+      "sourceNumbers": [
+        3133
+      ]
+    },
+    {
+      "key": "strike",
+      "word": "strike",
+      "sourceNumbers": [
+        3139
+      ]
+    },
+    {
+      "key": "string",
+      "word": "string",
+      "sourceNumbers": [
+        3140
+      ]
+    },
+    {
+      "key": "stubborn",
+      "word": "stubborn",
+      "sourceNumbers": [
+        3143
+      ]
+    },
+    {
+      "key": "subscribe",
+      "word": "subscribe",
+      "sourceNumbers": [
+        3152
+      ]
+    },
+    {
+      "key": "substitute",
+      "word": "substitute",
+      "sourceNumbers": [
+        3153
+      ]
+    },
+    {
+      "key": "suck",
+      "word": "suck",
+      "sourceNumbers": [
+        3158
+      ]
+    },
+    {
+      "key": "suitcase",
+      "word": "suitcase",
+      "sourceNumbers": [
+        3167
+      ]
+    },
+    {
+      "key": "sunburnt",
+      "word": "sunburnt",
+      "sourceNumbers": [
+        3172
+      ]
+    },
+    {
+      "key": "supreme",
+      "word": "supreme",
+      "sourceNumbers": [
+        3184
+      ]
+    },
+    {
+      "key": "surgeon",
+      "word": "surgeon",
+      "sourceNumbers": [
+        3187
+      ]
+    },
+    {
+      "key": "surplus",
+      "word": "surplus",
+      "sourceNumbers": [
+        3188
+      ]
+    },
+    {
+      "key": "suspension",
+      "word": "suspension",
+      "sourceNumbers": [
+        3195
+      ]
+    },
+    {
+      "key": "swallow",
+      "word": "swallow",
+      "sourceNumbers": [
+        3196
+      ]
+    },
+    {
+      "key": "swap",
+      "word": "swap",
+      "sourceNumbers": [
+        3197
+      ]
+    },
+    {
+      "key": "swore",
+      "word": "swore",
+      "sourceNumbers": [
+        3200
+      ]
+    },
+    {
+      "key": "sworn",
+      "word": "sworn",
+      "sourceNumbers": [
+        3201
+      ]
+    },
+    {
+      "key": "sword",
+      "word": "sword",
+      "sourceNumbers": [
+        3213
+      ]
+    },
+    {
+      "key": "sympathy",
+      "word": "sympathy",
+      "sourceNumbers": [
+        3215
+      ]
+    },
+    {
+      "key": "symphony",
+      "word": "symphony",
+      "sourceNumbers": [
+        3216
+      ]
+    },
+    {
+      "key": "symptom",
+      "word": "symptom",
+      "sourceNumbers": [
+        3217
+      ]
+    },
+    {
+      "key": "systematic",
+      "word": "systematic",
+      "sourceNumbers": [
+        3219
+      ]
+    },
+    {
+      "key": "tank",
+      "word": "tank",
+      "sourceNumbers": [
+        3232
+      ]
+    },
+    {
+      "key": "tap",
+      "word": "tap",
+      "sourceNumbers": [
+        3233
+      ]
+    },
+    {
+      "key": "taxpayer",
+      "word": "taxpayer",
+      "sourceNumbers": [
+        3242
+      ]
+    },
+    {
+      "key": "tore",
+      "word": "tore",
+      "sourceNumbers": [
+        3251
+      ]
+    },
+    {
+      "key": "torn",
+      "word": "torn",
+      "sourceNumbers": [
+        3252
+      ]
+    },
+    {
+      "key": "tease",
+      "word": "tease",
+      "sourceNumbers": [
+        3253
+      ]
+    },
+    {
+      "key": "tend",
+      "word": "tend",
+      "sourceNumbers": [
+        3266
+      ]
+    },
+    {
+      "key": "tendency",
+      "word": "tendency",
+      "sourceNumbers": [
+        3267
+      ]
+    },
+    {
+      "key": "tense",
+      "word": "tense",
+      "sourceNumbers": [
+        3269
+      ]
+    },
+    {
+      "key": "tension",
+      "word": "tension",
+      "sourceNumbers": [
+        3270
+      ]
+    },
+    {
+      "key": "tent",
+      "word": "tent",
+      "sourceNumbers": [
+        3271
+      ]
+    },
+    {
+      "key": "tentative",
+      "word": "tentative",
+      "sourceNumbers": [
+        3272
+      ]
+    },
+    {
+      "key": "terrify",
+      "word": "terrify",
+      "sourceNumbers": [
+        3276
+      ]
+    },
+    {
+      "key": "terror",
+      "word": "terror",
+      "sourceNumbers": [
+        3277
+      ]
+    },
+    {
+      "key": "theft",
+      "word": "theft",
+      "sourceNumbers": [
+        3288
+      ]
+    },
+    {
+      "key": "thermos",
+      "word": "thermos",
+      "sourceNumbers": [
+        3299
+      ]
+    },
+    {
+      "key": "thief",
+      "word": "thief",
+      "sourceNumbers": [
+        3303
+      ]
+    },
+    {
+      "key": "thieves",
+      "word": "thieves",
+      "sourceNumbers": [
+        3304
+      ]
+    },
+    {
+      "key": "thirst",
+      "word": "thirst",
+      "sourceNumbers": [
+        3310
+      ]
+    },
+    {
+      "key": "throat",
+      "word": "throat",
+      "sourceNumbers": [
+        3319
+      ]
+    },
+    {
+      "key": "threw",
+      "word": "threw",
+      "sourceNumbers": [
+        3323
+      ]
+    },
+    {
+      "key": "thrown",
+      "word": "thrown",
+      "sourceNumbers": [
+        3324
+      ]
+    },
+    {
+      "key": "thunderstorm",
+      "word": "thunderstorm",
+      "sourceNumbers": [
+        3326
+      ]
+    },
+    {
+      "key": "tip",
+      "word": "tip",
+      "sourceNumbers": [
+        3339
+      ]
+    },
+    {
+      "key": "tiresome",
+      "word": "tiresome",
+      "sourceNumbers": [
+        3342
+      ]
+    },
+    {
+      "key": "tissue",
+      "word": "tissue",
+      "sourceNumbers": [
+        3343
+      ]
+    },
+    {
+      "key": "toothbrush",
+      "word": "toothbrush",
+      "sourceNumbers": [
+        3362
+      ]
+    },
+    {
+      "key": "toothpaste",
+      "word": "toothpaste",
+      "sourceNumbers": [
+        3363
+      ]
+    },
+    {
+      "key": "tortoise",
+      "word": "tortoise",
+      "sourceNumbers": [
+        3366
+      ]
+    },
+    {
+      "key": "tournament",
+      "word": "tournament",
+      "sourceNumbers": [
+        3373
+      ]
+    },
+    {
+      "key": "tractor",
+      "word": "tractor",
+      "sourceNumbers": [
+        3381
+      ]
+    },
+    {
+      "key": "tram",
+      "word": "tram",
+      "sourceNumbers": [
+        3388
+      ]
+    },
+    {
+      "key": "trap",
+      "word": "trap",
+      "sourceNumbers": [
+        3395
+      ]
+    },
+    {
+      "key": "traveler",
+      "word": "traveler",
+      "sourceNumbers": [
+        3397
+      ]
+    },
+    {
+      "key": "treatment",
+      "word": "treatment",
+      "sourceNumbers": [
+        3401
+      ]
+    },
+    {
+      "key": "tremble",
+      "word": "tremble",
+      "sourceNumbers": [
+        3403
+      ]
+    },
+    {
+      "key": "trend",
+      "word": "trend",
+      "sourceNumbers": [
+        3404
+      ]
+    },
+    {
+      "key": "triangle",
+      "word": "triangle",
+      "sourceNumbers": [
+        3406
+      ]
+    },
+    {
+      "key": "trick",
+      "word": "trick",
+      "sourceNumbers": [
+        3407
+      ]
+    },
+    {
+      "key": "trolleybus",
+      "word": "trolleybus",
+      "sourceNumbers": [
+        3409
+      ]
+    },
+    {
+      "key": "troop",
+      "word": "troop",
+      "sourceNumbers": [
+        3410
+      ]
+    },
+    {
+      "key": "troublesome",
+      "word": "troublesome",
+      "sourceNumbers": [
+        3412
+      ]
+    },
+    {
+      "key": "trunk",
+      "word": "trunk",
+      "sourceNumbers": [
+        3417
+      ]
+    },
+    {
+      "key": "tube",
+      "word": "tube",
+      "sourceNumbers": [
+        3422
+      ]
+    },
+    {
+      "key": "tune",
+      "word": "tune",
+      "sourceNumbers": [
+        3423
+      ]
+    },
+    {
+      "key": "turkey",
+      "word": "turkey",
+      "sourceNumbers": [
+        3424
+      ]
+    },
+    {
+      "key": "turning",
+      "word": "turning",
+      "sourceNumbers": [
+        3426
+      ]
+    },
+    {
+      "key": "twin",
+      "word": "twin",
+      "sourceNumbers": [
+        3429
+      ]
+    },
+    {
+      "key": "twist",
+      "word": "twist",
+      "sourceNumbers": [
+        3430
+      ]
+    },
+    {
+      "key": "typewriter",
+      "word": "typewriter",
+      "sourceNumbers": [
+        3432
+      ]
+    },
+    {
+      "key": "typhoon",
+      "word": "typhoon",
+      "sourceNumbers": [
+        3433
+      ]
+    },
+    {
+      "key": "typist",
+      "word": "typist",
+      "sourceNumbers": [
+        3435
+      ]
+    },
+    {
+      "key": "tyre",
+      "word": "tyre",
+      "sourceNumbers": [
+        3436
+      ]
+    },
+    {
+      "key": "unbearable",
+      "word": "unbearable",
+      "sourceNumbers": [
+        3441
+      ]
+    },
+    {
+      "key": "undertake",
+      "word": "undertake",
+      "sourceNumbers": [
+        3453
+      ]
+    },
+    {
+      "key": "underwear",
+      "word": "underwear",
+      "sourceNumbers": [
+        3456
+      ]
+    },
+    {
+      "key": "unemployment",
+      "word": "unemployment",
+      "sourceNumbers": [
+        3457
+      ]
+    },
+    {
+      "key": "unfit",
+      "word": "unfit",
+      "sourceNumbers": [
+        3459
+      ]
+    },
+    {
+      "key": "union",
+      "word": "union",
+      "sourceNumbers": [
+        3462
+      ]
+    },
+    {
+      "key": "unrest",
+      "word": "unrest",
+      "sourceNumbers": [
+        3471
+      ]
+    },
+    {
+      "key": "upstairs",
+      "word": "upstairs",
+      "sourceNumbers": [
+        3480
+      ]
+    },
+    {
+      "key": "upward",
+      "word": "upward",
+      "sourceNumbers": [
+        3481
+      ]
+    },
+    {
+      "key": "upwards",
+      "word": "upwards",
+      "sourceNumbers": [
+        3482
+      ]
+    },
+    {
+      "key": "urgent",
+      "word": "urgent",
+      "sourceNumbers": [
+        3485
+      ]
+    },
+    {
+      "key": "vacant",
+      "word": "vacant",
+      "sourceNumbers": [
+        3493
+      ]
+    },
+    {
+      "key": "vague",
+      "word": "vague",
+      "sourceNumbers": [
+        3495
+      ]
+    },
+    {
+      "key": "valley",
+      "word": "valley",
+      "sourceNumbers": [
+        3498
+      ]
+    },
+    {
+      "key": "variety",
+      "word": "variety",
+      "sourceNumbers": [
+        3501
+      ]
+    },
+    {
+      "key": "various",
+      "word": "various",
+      "sourceNumbers": [
+        3502
+      ]
+    },
+    {
+      "key": "vase",
+      "word": "vase",
+      "sourceNumbers": [
+        3503
+      ]
+    },
+    {
+      "key": "vast",
+      "word": "vast",
+      "sourceNumbers": [
+        3504
+      ]
+    },
+    {
+      "key": "vest",
+      "word": "vest",
+      "sourceNumbers": [
+        3512
+      ]
+    },
+    {
+      "key": "vice",
+      "word": "vice",
+      "sourceNumbers": [
+        3514
+      ]
+    },
+    {
+      "key": "victim",
+      "word": "victim",
+      "sourceNumbers": [
+        3515
+      ]
+    },
+    {
+      "key": "vinegar",
+      "word": "vinegar",
+      "sourceNumbers": [
+        3522
+      ]
+    },
+    {
+      "key": "violate",
+      "word": "violate",
+      "sourceNumbers": [
+        3523
+      ]
+    },
+    {
+      "key": "violence",
+      "word": "violence",
+      "sourceNumbers": [
+        3524
+      ]
+    },
+    {
+      "key": "violent",
+      "word": "violent",
+      "sourceNumbers": [
+        3525
+      ]
+    },
+    {
+      "key": "violinist",
+      "word": "violinist",
+      "sourceNumbers": [
+        3527
+      ]
+    },
+    {
+      "key": "virtue",
+      "word": "virtue",
+      "sourceNumbers": [
+        3528
+      ]
+    },
+    {
+      "key": "volcano",
+      "word": "volcano",
+      "sourceNumbers": [
+        3538
+      ]
+    },
+    {
+      "key": "vote",
+      "word": "vote",
+      "sourceNumbers": [
+        3542
+      ]
+    },
+    {
+      "key": "voyage",
+      "word": "voyage",
+      "sourceNumbers": [
+        3543
+      ]
+    },
+    {
+      "key": "wag",
+      "word": "wag",
+      "sourceNumbers": [
+        3544
+      ]
+    },
+    {
+      "key": "woke",
+      "word": "woke",
+      "sourceNumbers": [
+        3552
+      ]
+    },
+    {
+      "key": "walnut",
+      "word": "walnut",
+      "sourceNumbers": [
+        3557
+      ]
+    },
+    {
+      "key": "ward",
+      "word": "ward",
+      "sourceNumbers": [
+        3561
+      ]
+    },
+    {
+      "key": "warehouse",
+      "word": "warehouse",
+      "sourceNumbers": [
+        3562
+      ]
+    },
+    {
+      "key": "wore",
+      "word": "wore",
+      "sourceNumbers": [
+        3581
+      ]
+    },
+    {
+      "key": "worn",
+      "word": "worn",
+      "sourceNumbers": [
+        3582,
+        3670
+      ]
+    },
+    {
+      "key": "wedding",
+      "word": "wedding",
+      "sourceNumbers": [
+        3586
+      ]
+    },
+    {
+      "key": "weed",
+      "word": "weed",
+      "sourceNumbers": [
+        3587
+      ]
+    },
+    {
+      "key": "whale",
+      "word": "whale",
+      "sourceNumbers": [
+        3605
+      ]
+    },
+    {
+      "key": "whistle",
+      "word": "whistle",
+      "sourceNumbers": [
+        3619
+      ]
+    },
+    {
+      "key": "wine",
+      "word": "wine",
+      "sourceNumbers": [
+        3640
+      ]
+    },
+    {
+      "key": "wipe",
+      "word": "wipe",
+      "sourceNumbers": [
+        3644
+      ]
+    },
+    {
+      "key": "wool",
+      "word": "wool",
+      "sourceNumbers": [
+        3662
+      ]
+    },
+    {
+      "key": "woollen",
+      "word": "woollen",
+      "sourceNumbers": [
+        3663
+      ]
+    },
+    {
+      "key": "worm",
+      "word": "worm",
+      "sourceNumbers": [
+        3669
+      ]
+    },
+    {
+      "key": "wrestle",
+      "word": "wrestle",
+      "sourceNumbers": [
+        3679
+      ]
+    },
+    {
+      "key": "wrinkle",
+      "word": "wrinkle",
+      "sourceNumbers": [
+        3680
+      ]
+    },
+    {
+      "key": "yawn",
+      "word": "yawn",
+      "sourceNumbers": [
+        3688
+      ]
+    },
+    {
+      "key": "yell",
+      "word": "yell",
+      "sourceNumbers": [
+        3690
+      ]
+    },
+    {
+      "key": "yoghurt",
+      "word": "yoghurt",
+      "sourceNumbers": [
+        3695
+      ]
+    },
+    {
+      "key": "zebra",
+      "word": "zebra",
+      "sourceNumbers": [
+        3704
+      ]
+    },
+    {
+      "key": "zipper",
+      "word": "zipper",
+      "sourceNumbers": [
+        3707
+      ]
+    }
+  ]
+}
