@@ -353,7 +353,7 @@
             <div class="vocab-review-bar">
               <a class="vocab-back" id="vocabBackButton" href="#vocab">← 全部词库</a>
               <strong id="vocabReviewTitle">词库摸底</strong>
-              <span class="vocab-review-status">本机保存</span>
+              <span class="vocab-review-status">本机保存 · 可加密同步</span>
             </div>
             <iframe
               class="vocab-review-frame"
@@ -367,10 +367,72 @@
         <section class="view" data-view="settings" aria-labelledby="settingsHeading" hidden>
           <div class="page-heading">
             <span class="eyebrow">SETTINGS</span>
-            <h1 id="settingsHeading">个人静态版，本机保存。</h1>
-            <p>无需账号。内置 855 个高考生词；之后的阅读记录、标记和单词修改只保存在当前设备。</p>
+            <h1 id="settingsHeading">本机优先，私人加密同步。</h1>
+            <p>无需多账号。学习记录先保存在当前设备；开启同步后，再通过你的私有 GitHub 仓库在手机和电脑之间加密传递。</p>
           </div>
           <div class="settings-grid">
+            <article class="settings-card settings-card-sync" id="learningSyncCard">
+              <span class="eyebrow">PRIVATE SYNC</span>
+              <h2>跨设备学习同步</h2>
+              <p>同步四套词汇摸底、单词本、文章标记、已读状态和阅读设置。远端只保存 AES-GCM 密文，不同步文章包、翻译缓存或应用版本。</p>
+
+              <div class="sync-connected" id="syncConnectedPanel" hidden>
+                <div class="sync-status-row">
+                  <span class="sync-status-dot" id="syncStatusDot" aria-hidden="true"></span>
+                  <div>
+                    <strong id="syncStatusTitle">同步已配置</strong>
+                    <span id="syncStatusDetail">等待同步</span>
+                  </div>
+                </div>
+                <div class="sync-metrics" id="syncMetrics"></div>
+                <div class="settings-actions sync-actions">
+                  <button class="secondary-button" id="syncNowButton" type="button">立即同步</button>
+                  <button class="ghost-button" id="showSyncSetupButton" type="button">更换令牌</button>
+                  <button class="text-button danger-text" id="disconnectSyncButton" type="button">忘记此设备</button>
+                </div>
+              </div>
+
+              <form class="sync-setup" id="syncSetupForm">
+                <div class="sync-repo-line">
+                  <span>私有快照仓库</span>
+                  <code>arunguptan/cipian-sync</code>
+                </div>
+                <label class="sync-field">
+                  <span>GitHub fine-grained PAT</span>
+                  <input
+                    id="syncTokenInput"
+                    type="password"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="github_pat_..."
+                  />
+                </label>
+                <label class="sync-field">
+                  <span>同步口令</span>
+                  <input
+                    id="syncPassphraseInput"
+                    type="password"
+                    autocomplete="new-password"
+                    placeholder="至少 8 个字符；所有设备必须一致"
+                  />
+                </label>
+                <label class="sync-remember">
+                  <input id="rememberSyncInput" type="checkbox" checked />
+                  <span>在这台设备记住令牌和口令</span>
+                </label>
+                <p class="sync-security-note">
+                  令牌只申请 <code>cipian-sync</code> 的 <code>Contents: Read and write</code> 权限。
+                  令牌和口令保存在当前浏览器；不会进入源码或远端快照。
+                  <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">创建令牌</a>
+                </p>
+                <p class="sync-feedback" id="syncFeedback" role="status" aria-live="polite"></p>
+                <div class="settings-actions sync-actions">
+                  <button class="primary-small" id="connectSyncButton" type="button">连接并同步</button>
+                  <button class="ghost-button" id="cancelSyncSetupButton" type="button" hidden>取消</button>
+                </div>
+              </form>
+            </article>
+
             <article class="settings-card">
               <span class="eyebrow">CONTENT SOURCE</span>
               <h2>每日内容源</h2>
@@ -407,7 +469,7 @@
               <span class="eyebrow">ABOUT</span>
               <h2>词篇 <span id="aboutVersion">v0.6.1</span></h2>
               <p>一个把每日词汇变成阅读、句子和复习节奏的个人静态阅读器。</p>
-              <button class="text-button danger-text" id="clearLocalButton" type="button">清除本机阅读记录与单词本</button>
+              <button class="text-button danger-text" id="clearLocalButton" type="button">清除本机记录并退出同步</button>
             </article>
           </div>
         </section>

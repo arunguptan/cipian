@@ -4,6 +4,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { injectLearningSync } from "./reader-injection.mjs";
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 function arg(name, fallback = "") {
@@ -215,7 +217,7 @@ async function main() {
 
   const readerHtml = await fs.readFile(reader, "utf8");
   const readerBytes = Buffer.from(
-    injectMobileTypography(injectPwaHomeLink(readerHtml)),
+    injectLearningSync(injectMobileTypography(injectPwaHomeLink(readerHtml))),
     "utf8"
   );
   const readerName = "reader.html";

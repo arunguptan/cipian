@@ -1,9 +1,11 @@
-const CACHE_VERSION = "cipian-shell-v0.6.1";
+const CACHE_VERSION = "cipian-shell-v0.7.0";
 const SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./learning-sync-core.js",
+  "./learning-sync-client.js",
   "./manifest.webmanifest",
   "./assets/icon.svg",
   "./assets/icon-180.png",

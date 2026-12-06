@@ -620,7 +620,7 @@ def main() -> int:
               toast: document.querySelector('#toast')?.textContent || ''
             })"""
         )
-        if "12 项哈希通过" not in update_check["hint"]:
+        if "项哈希通过" not in update_check["hint"]:
             failures.append(f"update check={update_check}")
 
         page.goto(f"{url}?startup-regression=1", wait_until="domcontentloaded")

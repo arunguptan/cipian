@@ -1,6 +1,6 @@
 {
   "name": "cipian-reader",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,6 +11,8 @@
     "ingest": "node tools/ingest-pack.mjs",
     "sync:vocab": "node tools/sync-vocab-review.mjs",
     "pipeline": "node tools/pipeline.mjs",
-    "test:smoke": "py -3.13 tools/smoke_test.py"
+    "test:sync": "node --test tests/learning-sync-core.test.mjs tests/learning-sync-engine.test.mjs",
+    "test:smoke": "py -3.13 tools/smoke_test.py",
+    "upgrade:readers": "node tools/enable-learning-sync-readers.mjs"
   }
 }

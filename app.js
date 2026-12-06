@@ -1,4 +1,6 @@
-const APP_VERSION = "0.6.1";
+import { createLearningSyncManager } from "./learning-sync-client.js";
+
+const APP_VERSION = "0.7.0";
 const CONTENT_SOURCE_KEY = "cipian:content-source";
 const PROGRESS_KEY = "cipian:progress";
 const LAST_PACK_KEY = "cipian:last-pack";
@@ -12,6 +14,11 @@ const CONTENT_CACHE_KEY = "cipian:manifest-cache";
 const STARTUP_TIMEOUT_MS = 6000;
 const VIEW_NAMES = ["today", "vocab", "library", "settings"];
 const VOCAB_SOURCE_IDS = ["zhongkao", "gaokao", "cet4", "cet6"];
+const LEARNING_SYNC_LOCAL_KEYS = new Set([
+  PROGRESS_KEY,
+  LAST_PACK_KEY,
+  WORDBOOK_KEY,
+]);
 const VOCAB_REVIEWS = {
   zhongkao: { title: "中考基础摸底", path: "./vocab/zhongkao/index.html" },
   gaokao: { title: "高考增量摸底", path: "./vocab/gaokao/index.html" },
@@ -36,6 +43,9 @@ const state = {
   wordDetailsPromise: null,
   installPrompt: null,
   toastTimer: null,
+  learningSync: null,
+  learningSyncReady: null,
+  syncSetupOpen: false,
 };
 
 const $ = (selector) => document.querySelector(selector);
@@ -53,6 +63,9 @@ function readJson(key, fallback) {
 function writeJson(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    if (LEARNING_SYNC_LOCAL_KEYS.has(key)) {
+      state.learningSync?.scheduleSync("local-write");
+    }
   } catch {
     /* storage may be unavailable in private mode */
   }
@@ -352,6 +365,7 @@ async function applyPersonalSeed(catalog) {
       JSON.stringify([...merged].sort((left, right) => left.localeCompare(right)))
     );
     localStorage.setItem(PERSONAL_SEED_KEY, seed.id);
+    state.learningSync?.scheduleSync("personal-seed");
     return seed.wordCount;
   } catch {
     return 0;
@@ -561,7 +575,7 @@ function toast(message) {
 function setConnectionUi() {
   const online = navigator.onLine;
   $("#connectionPill").classList.toggle("is-offline", !online);
-  $("#connectionText").textContent = online ? "可同步" : "离线阅读";
+  $("#connectionText").textContent = online ? "内容可用" : "离线阅读";
   $("#offlineHint").textContent = online
     ? "在线时可同步新内容；已打开的内容包可离线阅读。"
     : "当前离线，已缓存内容仍可阅读。";
@@ -1017,6 +1031,7 @@ function removeWordFromWordbook(categoryId, wordKey) {
   );
   try {
     localStorage.setItem(category.storageKey, JSON.stringify(remaining));
+    state.learningSync?.scheduleSync("wordbook-remove");
   } catch {
     toast("无法更新本机词表");
     return;
@@ -1188,6 +1203,187 @@ function initNavigation() {
   });
 }
 
+function syncStatusTone(status) {
+  if (status.state === "synced") return "is-synced";
+  if (status.state === "error") return "is-error";
+  if (["syncing", "pending", "offline"].includes(status.state)) return "is-syncing";
+  return "";
+}
+
+function renderLearningSyncMetrics(status) {
+  const target = $("#syncMetrics");
+  if (!target) return;
+  const summary = status.summary;
+  if (!summary) {
+    target.textContent = "";
+    return;
+  }
+  const values = [
+    ["摸底", summary.reviews],
+    ["单词本", summary.wordbook],
+    ["文章标记", summary.marks],
+    ["已读文章", summary.readArticles],
+  ];
+  target.replaceChildren(
+    ...values.map(([label, count]) => {
+      const item = document.createElement("span");
+      item.textContent = `${label} ${count}`;
+      return item;
+    })
+  );
+}
+
+function renderLearningSyncStatus(nextStatus = null) {
+  const status = nextStatus || state.learningSync?.getStatus();
+  if (!status) return;
+  const config = status.config;
+  const showPanel = Boolean(config);
+  const showForm = !config || status.needsCredentials || state.syncSetupOpen;
+  const panel = $("#syncConnectedPanel");
+  const form = $("#syncSetupForm");
+  if (!panel || !form) return;
+
+  panel.hidden = !showPanel;
+  form.hidden = !showForm;
+  $("#cancelSyncSetupButton").hidden = !config;
+  $("#syncStatusTitle").textContent = status.message || "同步状态未知";
+  const timeText = status.lastSyncedAt
+    ? `上次同步 ${new Intl.DateTimeFormat("zh-CN", {
+      month: "numeric",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(new Date(status.lastSyncedAt))}`
+    : status.pending
+      ? "有变化等待上传"
+      : "尚未完成首次同步";
+  $("#syncStatusDetail").textContent = config
+    ? `${timeText} · ${config.repo}`
+    : timeText;
+  $("#syncStatusDot").className = `sync-status-dot ${syncStatusTone(status)}`.trim();
+  renderLearningSyncMetrics(status);
+  $("#syncNowButton").disabled = Boolean(status.syncing);
+  $("#connectSyncButton").disabled = Boolean(status.syncing);
+  $("#showSyncSetupButton").disabled = Boolean(status.syncing);
+  $("#disconnectSyncButton").disabled = Boolean(status.syncing);
+
+  const feedback = $("#syncFeedback");
+  if (feedback && showForm) {
+    const message = status.needsCredentials
+      ? "这台设备还没有可用的令牌或口令，请输入后连接。"
+      : status.state === "error"
+        ? status.message
+        : "";
+    feedback.textContent = message;
+    feedback.classList.toggle("is-error", status.state === "error");
+    feedback.classList.remove("is-success");
+  }
+}
+
+function showSyncFeedback(message, tone = "") {
+  const feedback = $("#syncFeedback");
+  if (!feedback) return;
+  feedback.textContent = message;
+  feedback.classList.toggle("is-error", tone === "error");
+  feedback.classList.toggle("is-success", tone === "success");
+}
+
+function handleLearningStateApplied() {
+  state.wordbook = readWordbook();
+  syncWordbook();
+  updateWordbookCount();
+  updateProgressUi();
+  if (state.currentView === "vocab" && state.vocabSection === "wordbook") {
+    renderVocabWorkspace(
+      state.vocabSection,
+      state.vocabPage,
+      state.vocabWordCategory,
+      state.vocabWordKey
+    );
+  }
+}
+
+function initLearningSync() {
+  const manager = createLearningSyncManager({
+    eventTarget: window,
+    onStatus: renderLearningSyncStatus,
+  });
+  state.learningSync = manager;
+  window.cipianLearningSync = manager;
+  renderLearningSyncStatus(manager.getStatus());
+
+  $("#connectSyncButton").addEventListener("click", async () => {
+    const token = $("#syncTokenInput").value.trim();
+    const passphrase = $("#syncPassphraseInput").value;
+    if (!token || !passphrase) {
+      showSyncFeedback("请输入 GitHub 令牌和同步口令。", "error");
+      return;
+    }
+    showSyncFeedback("正在验证权限并合并学习记录…");
+    try {
+      await manager.configure({
+        token,
+        passphrase,
+        remember: $("#rememberSyncInput").checked,
+      });
+      $("#syncTokenInput").value = "";
+      $("#syncPassphraseInput").value = "";
+      state.syncSetupOpen = false;
+      renderLearningSyncStatus(manager.getStatus());
+      showSyncFeedback("连接成功，已建立加密同步。", "success");
+      toast("跨设备同步已开启");
+    } catch (error) {
+      showSyncFeedback(error?.message || "连接失败，请检查配置。", "error");
+    }
+  });
+
+  $("#syncNowButton").addEventListener("click", async () => {
+    showSyncFeedback("正在同步…");
+    try {
+      const status = await manager.syncNow({ force: true, reason: "manual" });
+      if (status.state === "synced") toast("学习记录已同步");
+      else if (status.state === "offline") toast("网络不可用，已保存在本机");
+      else if (status.state === "error") toast(status.message);
+    } catch (error) {
+      showSyncFeedback(error?.message || "同步失败", "error");
+    }
+  });
+
+  $("#showSyncSetupButton").addEventListener("click", () => {
+    state.syncSetupOpen = true;
+    renderLearningSyncStatus(manager.getStatus());
+    $("#syncTokenInput").focus();
+  });
+
+  $("#cancelSyncSetupButton").addEventListener("click", () => {
+    state.syncSetupOpen = false;
+    $("#syncTokenInput").value = "";
+    $("#syncPassphraseInput").value = "";
+    renderLearningSyncStatus(manager.getStatus());
+  });
+
+  $("#disconnectSyncButton").addEventListener("click", async () => {
+    if (!confirm("忘记这台设备上的同步令牌和口令？远端加密快照不会删除。")) return;
+    try {
+      await manager.disconnect();
+      state.syncSetupOpen = false;
+      renderLearningSyncStatus(manager.getStatus());
+      showSyncFeedback("已从此设备移除同步凭据。");
+      toast("已停止跨设备同步");
+    } catch (error) {
+      showSyncFeedback(error?.message || "无法移除同步设置", "error");
+    }
+  });
+
+  window.addEventListener("cipian-learning-state-applied", handleLearningStateApplied);
+  state.learningSyncReady = manager.init().catch((error) => {
+    reportNonFatalError(error);
+    showSyncFeedback(error?.message || "同步初始化失败，阅读功能不受影响。", "error");
+    return manager.getStatus();
+  });
+  return state.learningSyncReady;
+}
+
 function initSettings() {
   const savedSource = localStorage.getItem(CONTENT_SOURCE_KEY) || "./content";
   state.contentSource = normalizeSource(savedSource);
@@ -1208,6 +1404,7 @@ function initSettings() {
   $("#checkUpdateButton").addEventListener("click", () => checkAppUpdate({ manual: true }));
   $("#syncButton").addEventListener("click", () => loadContent({ force: true }));
   $("#librarySearch").addEventListener("input", renderAllPacks);
+  initLearningSync();
 
   $("#installButton").addEventListener("click", async () => {
     if (!state.installPrompt) {
@@ -1220,8 +1417,13 @@ function initSettings() {
     state.installPrompt = null;
   });
 
-  $("#clearLocalButton").addEventListener("click", () => {
-    if (!confirm("清除本机阅读进度、阅读标记和单词本？内容包不会被删除。")) return;
+  $("#clearLocalButton").addEventListener("click", async () => {
+    if (!confirm("清除本机阅读进度、阅读标记、单词本和同步凭据？远端加密快照不会被删除。")) return;
+    try {
+      await state.learningSync?.disconnect();
+    } catch {
+      /* local clearing must still work if IndexedDB is unavailable */
+    }
     const reviewKeys = new Set(
       (state.vocabCatalog?.categories || []).map((category) => category.storageKey)
     );
@@ -1294,6 +1496,7 @@ async function init() {
   const secondaryReady = Promise.all([
     initServiceWorker(),
     checkAppUpdate(),
+    state.learningSyncReady,
   ]);
   await Promise.allSettled([
     withTimeout(contentReady, STARTUP_TIMEOUT_MS, null),

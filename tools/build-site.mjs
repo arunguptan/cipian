@@ -10,6 +10,8 @@ const FILES = [
   "index.html",
   "styles.css",
   "app.js",
+  "learning-sync-core.js",
+  "learning-sync-client.js",
   "sw.js",
   "manifest.webmanifest",
   "version.json",

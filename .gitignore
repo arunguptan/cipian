@@ -1,6 +1,9 @@
 dist/
 screenshots/*.png
 screenshots/*.json
+screenshots/**/*.png
+screenshots/**/*.json
+smoke_report_sync_*.json
 .scratch/
 .codebase-memory/
 .serve.*.log
