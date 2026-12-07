@@ -2,7 +2,7 @@
 
 把每天背的单词，变成当天能读完的文章、长难句和复习节奏。
 
-当前生产版本：`v0.7.0`。
+当前生产版本：`v0.8.2`。
 
 ## 个人静态版
 
@@ -100,6 +100,35 @@ node tools\verify.mjs
 旧的高亮词会在升级后首次打开词篇时自动迁入；首次发现时间不是历史高亮时间，
 只表示词篇第一次建立该单词本记录的时间。
 
+## 六级真题专栏
+
+“文库”中的“六级真题”入口打开独立考试子站。试卷范围是完整非听力试卷：只排除
+听力，Writing、Reading Section A/B/C、Translation、题型说明、题目、选项和必要
+图片的数据契约都会保留。当前公开构建只带原创合成文本骨架，还不包含真实卷图片；
+图片抽取与渲染随后续导入票实现。阅读正文使用接近考试卷面的栏宽、字号、行距和
+段落缩进；手机端自动改为单栏。
+
+真实真题正文、题目、图片和答案不进入公开仓库。默认构建只包含原创合成演示卷：
+
+```powershell
+node tools\verify.mjs
+node tools\build-site.mjs
+node tools\verify.mjs --public-dist
+node tools\privacy_regression.mjs
+```
+
+需要在本机预览真实内容时，把私用内容包放在 `reading/packs/private/`，再显式构建：
+
+```powershell
+node tools\build-site.mjs --include-private-exam-pack
+node tools\serve.mjs --dir dist --port 4174
+```
+
+`reading/packs/private/` 已被 `.gitignore` 忽略。构建后的
+`verify.mjs --public-dist` 会递归枚举 `dist/`，拒绝未列入清单的文件、私用包路径
+和非合成阅读内容；`privacy_regression.mjs` 会临时注入正文、答案和图片旁路文件，
+断言发布闸门拒绝后再清理，避免真实内容随 Pages 工件上传。
+
 ## 跨设备学习同步
 
 同步仍然是个人静态模式，不提供多账号体系，也不需要自建服务器。每台设备首次使用时：
@@ -184,6 +213,9 @@ py -3.13 tools\smoke_test.py
 - 删除单词可跨设备传播，错误口令不会触发上传；
 - 离线修改保留在本机，恢复网络后补传；
 - 手机端同步设置页无横向溢出；
+- 六级真题旅程在 390×844 和 1440×900 下完成入口、目录、试卷、部分导航和缺包状态；
+- 合成试卷正文按需读取并缓存，子站壳与目录可离线打开；
+- 公开构建递归校验 `dist/`，真实私用内容包不会进入 Pages 工件；
 - 发布清单与内容 reader SHA-256 全部匹配。
 
 ## 发布应用壳
@@ -191,7 +223,7 @@ py -3.13 tools\smoke_test.py
 每次改完界面或逻辑，用版本号生成应用发布清单：
 
 ```powershell
-node tools\release.mjs --version 0.7.0
+node tools\release.mjs --version 0.8.2
 ```
 
 脚本会同步更新 `version.json`、`app.js` 和 Service Worker 缓存版本，生成 `release.json` 与 `SHA256SUMS.txt`。`tools/build-site.mjs` 会生成独立的 `dist/`；把 `dist/` 部署到静态站后，手机端会检查 `release.json` 并刷新 Service Worker。
@@ -259,6 +291,16 @@ node tools\release.mjs --version 0.7.0
     gaokao/
     cet4/
     cet6/
+  reading/
+    index.html
+    reader.html
+    pack.js
+    index.js
+    reader.js
+    styles.css
+    packs/
+      config.json
+      synthetic/
   tools/
     serve.mjs
     ingest-pack.mjs
@@ -267,7 +309,11 @@ node tools\release.mjs --version 0.7.0
     verify.mjs
     build-site.mjs
     build-word-details.py
+    privacy_regression.mjs
     release.mjs
+    reading_smoke_test.py
+    site-manifest.mjs
+    smoke_test.py
     smoke_sync.py
     live_sync_test.py
   tests/
@@ -289,6 +335,7 @@ node tools\release.mjs --version 0.7.0
 - 个人静态版内置 855 个高考生词，无需账号；
 - 内容包列表和搜索；
 - 中考基础摸底、高考增量摸底、四级增量摸底、六级增量摸底四个入口；
+- 文库中的六级真题入口、按套卷目录和非听力完整试卷骨架；
 - 按来源分类的本地单词本、单词详情与 CSV/TXT 导出；
 - 阅读器打开与本地进度；
 - 阅读器内马克笔、下划线和波浪线；

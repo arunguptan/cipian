@@ -5,9 +5,11 @@
   "papers": [
     {
       "id": "synthetic-paper",
-      "year": 2024,
-      "session": "12",
-      "set": 1,
+      "exam": {
+        "year": 2024,
+        "session": "12",
+        "set": 1
+      },
       "title": "CET-6 2024 年 12 月第 1 套 · 合成演示卷",
       "partCount": 5,
       "questionCount": 14,

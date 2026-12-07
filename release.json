@@ -1,8 +1,8 @@
 {
   "product": "词篇",
-  "version": "0.8.0",
+  "version": "0.8.2",
   "channel": "stable",
-  "generatedAt": "2026-12-07T07:58:02.872Z",
+  "generatedAt": "2026-12-07T08:28:03.331Z",
   "files": [
     {
       "path": "index.html",
@@ -17,7 +17,7 @@
     {
       "path": "app.js",
       "bytes": 50048,
-      "sha256": "1e8df99080682ba68be99b490acf570d25b339dd168c7b51ffb8071d0edf387e"
+      "sha256": "2b2b4f9854611dc66bac09ee93582a0442bf7baf2d72423f9a70066596472e22"
     },
     {
       "path": "learning-sync-core.js",
@@ -32,7 +32,7 @@
     {
       "path": "sw.js",
       "bytes": 5058,
-      "sha256": "3a36676ae57bf20ae198c817942fffa548f4ff35c6c136c727a6bde387ed0854"
+      "sha256": "8611be55c1edb9c2adb4221aa57bccbf3a321749115f93606d27b261e7ee2ea7"
     },
     {
       "path": "manifest.webmanifest",
@@ -42,7 +42,7 @@
     {
       "path": "version.json",
       "bytes": 73,
-      "sha256": "1db90519bc773bbd4f1851212d576f6e14853e299e39b0e95c18b2cab6728972"
+      "sha256": "18d402aa3534315c2c7f5dc018aad2791d85d3150a70778560f580a698eb676e"
     },
     {
       "path": "reading/index.html",
@@ -56,18 +56,18 @@
     },
     {
       "path": "reading/pack.js",
-      "bytes": 4273,
-      "sha256": "4be9d6c822076a0ee078b19aeeea7a7d24dc38f603de35297dd3434400d8fe65"
+      "bytes": 6037,
+      "sha256": "e7b0c64c980ea1656bc880aba4847f929a0b43dbd2d08b003ed7cc70a0152782"
     },
     {
       "path": "reading/index.js",
-      "bytes": 2755,
-      "sha256": "518704aa769dfcee84ce913f94a561b70574ec60a8ef40e6aa44845b1ae5d93a"
+      "bytes": 3210,
+      "sha256": "6606e5779bb2d570c12b284798e3d2791e340767e064941834d4dfdbf483fdc0"
     },
     {
       "path": "reading/reader.js",
-      "bytes": 8802,
-      "sha256": "e17612292f6e5cba0dd4b031e40210a5335ed299b07ba3036df3b7affa95dd6d"
+      "bytes": 9462,
+      "sha256": "05ddeffc67076cc2f690ac585cc6993839208e9c3251e9b6e93dd4deedae6ef4"
     },
     {
       "path": "reading/styles.css",

@@ -1,6 +1,20 @@
 const PRIVATE_MANIFEST = "./packs/private/manifest.json";
 const SYNTHETIC_MANIFEST = "./packs/synthetic/manifest.json";
 const PACK_CONFIG = "./packs/config.json";
+const QUALITY_LABELS = Object.freeze({
+  clean_text: "干净文本",
+  noisy_text: "噪声文本",
+  mixed_scan: "混合扫描",
+  ocr: "OCR 文本",
+  reflowed_source: "网页重排",
+});
+const KNOWN_PART_TYPES = new Set([
+  "writing",
+  "reading_cloze",
+  "reading_matching",
+  "reading_choice",
+  "translation",
+]);
 
 export class ReadingPackError extends Error {
   constructor(code, message) {
@@ -15,15 +29,23 @@ function requestedMode() {
   return ["private", "synthetic", "missing"].includes(mode) ? mode : "";
 }
 
-async function fetchJson(url, missingMessage) {
+async function fetchJson(
+  url,
+  {
+    missingCode = "PACK_MISSING",
+    missingMessage = "内容包未安装。",
+    invalidCode = "PACK_INVALID",
+    invalidMessage = "内容包不是有效的 JSON。",
+  } = {}
+) {
   let response;
   try {
     response = await fetch(url, { cache: "no-store" });
   } catch {
-    throw new ReadingPackError("PACK_MISSING", missingMessage);
+    throw new ReadingPackError("NETWORK_UNAVAILABLE", "网络连接失败，暂时无法读取内容。");
   }
   if (response.status === 404) {
-    throw new ReadingPackError("PACK_MISSING", missingMessage);
+    throw new ReadingPackError(missingCode, missingMessage);
   }
   if (!response.ok) {
     throw new ReadingPackError("PACK_UNREADABLE", `内容包请求失败：${response.status}`);
@@ -31,16 +53,31 @@ async function fetchJson(url, missingMessage) {
   try {
     return await response.json();
   } catch {
-    throw new ReadingPackError("MANIFEST_INVALID", "内容包不是有效的 JSON。");
+    throw new ReadingPackError(invalidCode, invalidMessage);
   }
 }
 
 function validateManifest(manifest, expectedMode) {
-  if (manifest?.schemaVersion !== 1 || !Array.isArray(manifest.papers)) {
+  if (
+    manifest?.schemaVersion !== 1 ||
+    !Array.isArray(manifest.papers) ||
+    manifest.papers.length === 0
+  ) {
     throw new ReadingPackError("MANIFEST_INVALID", "内容包清单格式无效。");
   }
   if (manifest.kind !== expectedMode) {
     throw new ReadingPackError("MANIFEST_INVALID", "内容包类型与加载模式不一致。");
+  }
+  for (const paper of manifest.papers) {
+    if (
+      !paper?.id ||
+      !paper.path ||
+      !paper.exam?.year ||
+      !paper.exam?.session ||
+      !paper.exam?.set
+    ) {
+      throw new ReadingPackError("MANIFEST_INVALID", "内容包清单缺少试卷元数据。");
+    }
   }
 }
 
@@ -79,7 +116,12 @@ export async function loadPackIndex() {
   let lastError = null;
   for (const item of candidates) {
     try {
-      const manifest = await fetchJson(item.url, "内容包未安装。");
+      const manifest = await fetchJson(item.url, {
+        missingCode: "PACK_MISSING",
+        missingMessage: "内容包未安装。",
+        invalidCode: "MANIFEST_INVALID",
+        invalidMessage: "内容包清单不是有效的 JSON。",
+      });
       validateManifest(manifest, item.mode);
       const manifestUrl = new URL(item.url, location.href);
       return {
@@ -102,13 +144,30 @@ export async function loadPaper(index, paperId) {
     throw new ReadingPackError("PAPER_MISSING", "没有找到这套试卷。");
   }
   const paperUrl = new URL(paperSummary.path, index.baseUrl);
-  const paper = await fetchJson(paperUrl.href, "试卷文件缺失。");
+  const paper = await fetchJson(paperUrl.href, {
+    missingCode: "PAPER_MISSING",
+    missingMessage: "试卷文件缺失。",
+    invalidCode: "PAPER_INVALID",
+    invalidMessage: "试卷文件不是有效的 JSON。",
+  });
   if (
     paper?.schemaVersion !== 1 ||
     paper.id !== paperId ||
-    !Array.isArray(paper.parts)
+    !Array.isArray(paper.parts) ||
+    paper.parts.length === 0
   ) {
     throw new ReadingPackError("PAPER_INVALID", "试卷格式无效。");
+  }
+  const partIds = new Set();
+  for (const part of paper.parts) {
+    if (
+      !part?.id ||
+      partIds.has(part.id) ||
+      !KNOWN_PART_TYPES.has(part.type)
+    ) {
+      throw new ReadingPackError("PAPER_INVALID", "试卷包含无效的题型部分。");
+    }
+    partIds.add(part.id);
   }
   return paper;
 }
@@ -118,11 +177,17 @@ export function paperIdFromHash() {
   return new URLSearchParams(value).get("paper") || "";
 }
 
-export function paperLink(paperId, index) {
+export function paperLink(paperId) {
   const params = new URLSearchParams();
   if (requestedMode()) params.set("pack", requestedMode());
   const query = params.toString();
   return `./reader.html${query ? `?${query}` : ""}#paper=${encodeURIComponent(paperId)}`;
+}
+
+export function examDateLabel(paper) {
+  const exam = paper.exam || {};
+  if (!exam.year) return "";
+  return `${exam.year}.${String(exam.session || "").padStart(2, "0")}`;
 }
 
 export function examLabel(paper) {
@@ -133,4 +198,8 @@ export function examLabel(paper) {
 
 export function displayTitle(paper) {
   return paper.title || `${examLabel(paper)} 六级真题`;
+}
+
+export function qualityLabel(value) {
+  return QUALITY_LABELS[value] || "质量未标记";
 }

@@ -5,6 +5,7 @@ import {
   loadPackIndex,
   loadPaper,
   paperIdFromHash,
+  qualityLabel,
 } from "./pack.js";
 
 const paperTitleNode = document.querySelector("#paperTitle");
@@ -197,7 +198,7 @@ function setActivePart(partId, move = false) {
 function renderPaper(paper) {
   paperTitleNode.textContent = displayTitle(paper);
   paperExamNode.textContent = `CET-6 · ${examLabel(paper)}`;
-  paperQualityNode.textContent = paper.quality === "clean_text" ? "干净文本" : "待校对";
+  paperQualityNode.textContent = qualityLabel(paper.quality);
   document.title = `${displayTitle(paper)} · 词篇`;
 
   partNavNode.replaceChildren(
@@ -220,6 +221,28 @@ function renderPaper(paper) {
   }
 }
 
+function errorStatus(error) {
+  if (!(error instanceof ReadingPackError)) {
+    return "试卷无法读取。请返回目录重试。";
+  }
+  if (error.code === "PACK_MISSING") {
+    return "内容包未安装。请按使用说明安装私用内容包。";
+  }
+  if (error.code === "NETWORK_UNAVAILABLE") {
+    return "网络连接不可用，试卷暂时无法载入。";
+  }
+  if (error.code === "MANIFEST_INVALID" || error.code === "PACK_UNREADABLE") {
+    return "内容包清单无法读取。请返回目录后重试。";
+  }
+  if (error.code === "PAPER_MISSING") {
+    return "试卷文件缺失。请检查内容包是否完整。";
+  }
+  if (error.code === "PAPER_INVALID") {
+    return "试卷文件格式损坏。请重新导入这套试卷。";
+  }
+  return "试卷无法读取。请返回目录重试。";
+}
+
 async function init() {
   const paperId = paperIdFromHash();
   if (!paperId) {
@@ -235,12 +258,8 @@ async function init() {
     renderPaper(paper);
   } catch (error) {
     paperTitleNode.textContent = "试卷无法打开";
-    setStatus(
-      error instanceof ReadingPackError && error.code === "PACK_MISSING"
-        ? "内容包未安装。请按使用说明安装私用内容包。"
-        : "试卷无法读取。请返回目录重试。",
-      "error"
-    );
+    setStatus(errorStatus(error), "error");
+    statusNode.dataset.code = error?.code || "UNKNOWN";
   }
 }
 

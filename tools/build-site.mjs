@@ -3,35 +3,11 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { APP_FILES, READING_SHELL_FILES } from "./site-manifest.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
 const includePrivateExamPack = process.argv.includes("--include-private-exam-pack");
-const FILES = [
-  "index.html",
-  "styles.css",
-  "app.js",
-  "learning-sync-core.js",
-  "learning-sync-client.js",
-  "sw.js",
-  "manifest.webmanifest",
-  "version.json",
-  "release.json",
-  "SHA256SUMS.txt",
-  "assets/icon.svg",
-  "assets/icon-180.png",
-  "assets/icon-192.png",
-  "assets/icon-512.png",
-];
-const READING_FILES = [
-  "reading/index.html",
-  "reading/reader.html",
-  "reading/pack.js",
-  "reading/index.js",
-  "reading/reader.js",
-  "reading/styles.css",
-  "reading/packs/config.json",
-];
 
 function sha256(buffer) {
   return crypto.createHash("sha256").update(buffer).digest("hex");
@@ -72,6 +48,75 @@ async function exists(file) {
   }
 }
 
+async function readJson(file) {
+  return JSON.parse(await fs.readFile(file, "utf8"));
+}
+
+function safeRelativePath(value) {
+  const normalized = String(value || "").replaceAll("\\", "/");
+  if (
+    !normalized ||
+    normalized.startsWith("/") ||
+    normalized.split("/").includes("..")
+  ) {
+    throw new Error(`unsafe deployment path: ${value}`);
+  }
+  return normalized;
+}
+
+async function copyContent(manifest) {
+  const manifestPath = "content/manifest.json";
+  await copyFile(manifestPath, manifest);
+  const content = await readJson(path.join(ROOT, manifestPath));
+  for (const pack of content.packs || []) {
+    const id = safeRelativePath(pack.id);
+    if (id.includes("/")) throw new Error(`invalid content pack id: ${pack.id}`);
+    await copyFile(`content/${id}/manifest.json`, manifest);
+    await copyFile(`content/${id}/reader.html`, manifest);
+  }
+}
+
+async function copyPersonal(manifest) {
+  for (const relative of [
+    "personal/seed-gaokao-855.json",
+    "personal/word-details.json",
+  ]) {
+    await copyFile(relative, manifest);
+  }
+}
+
+async function copyVocab(manifest) {
+  const vocabManifestPath = "vocab/manifest.json";
+  await copyFile(vocabManifestPath, manifest);
+  await copyFile("vocab/catalog.json", manifest);
+  const vocab = await readJson(path.join(ROOT, vocabManifestPath));
+  for (const page of vocab.pages || []) {
+    for (const relative of [
+      safeRelativePath(page.path),
+      safeRelativePath(page.manifestPath),
+    ]) {
+      if (!relative.startsWith("vocab/")) {
+        throw new Error(`invalid vocab deployment path: ${relative}`);
+      }
+      await copyFile(relative, manifest);
+    }
+  }
+}
+
+async function copySyntheticPack(manifest) {
+  const packRoot = "reading/packs/synthetic";
+  const manifestPath = `${packRoot}/manifest.json`;
+  await copyFile(manifestPath, manifest);
+  const pack = await readJson(path.join(ROOT, manifestPath));
+  for (const paper of pack.papers || []) {
+    const relative = safeRelativePath(paper.path);
+    if (!relative.startsWith("papers/")) {
+      throw new Error(`invalid synthetic paper path: ${relative}`);
+    }
+    await copyFile(`${packRoot}/${relative}`, manifest);
+  }
+}
+
 async function main() {
   const sourceRoot = path.resolve(ROOT);
   const distRoot = path.resolve(DIST);
@@ -81,13 +126,13 @@ async function main() {
   await fs.rm(distRoot, { recursive: true, force: true });
   await fs.mkdir(distRoot, { recursive: true });
   const manifest = [];
-  for (const relative of [...FILES, ...READING_FILES]) {
+  for (const relative of [...APP_FILES, ...READING_SHELL_FILES]) {
     await copyFile(relative, manifest);
   }
-  await copyTree("content", manifest);
-  await copyTree("personal", manifest);
-  await copyTree("vocab", manifest);
-  await copyTree("reading/packs/synthetic", manifest);
+  await copyContent(manifest);
+  await copyPersonal(manifest);
+  await copyVocab(manifest);
+  await copySyntheticPack(manifest);
   if (includePrivateExamPack) {
     await copyTree("reading/packs/private", manifest);
     const configPath = "reading/packs/config.json";
@@ -104,10 +149,24 @@ async function main() {
     };
     if (configIndex >= 0) manifest[configIndex] = configEntry;
     else manifest.push(configEntry);
-  } else if (await exists(path.join(DIST, "reading/packs/private"))) {
-    throw new Error("public build contains private exam pack");
+  } else {
+    const copiedPrivateFile = manifest.some((item) =>
+      item.path.startsWith("reading/packs/private/")
+    );
+    if (
+      copiedPrivateFile ||
+      (await exists(path.join(DIST, "reading/packs/private")))
+    ) {
+      throw new Error("public build contains private exam pack");
+    }
   }
-  await fs.writeFile(path.join(DIST, ".nojekyll"), "", "utf8");
+  const noJekyllBytes = Buffer.alloc(0);
+  await fs.writeFile(path.join(DIST, ".nojekyll"), noJekyllBytes);
+  manifest.push({
+    path: ".nojekyll",
+    bytes: noJekyllBytes.length,
+    sha256: sha256(noJekyllBytes),
+  });
 
   const deploymentManifest = {
     schema: 1,

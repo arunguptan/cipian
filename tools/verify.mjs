@@ -3,19 +3,11 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { APP_FILES, READING_SHELL_FILES } from "./site-manifest.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
 const publicDistMode = process.argv.includes("--public-dist");
-const READING_SHELL_FILES = [
-  "reading/index.html",
-  "reading/reader.html",
-  "reading/pack.js",
-  "reading/index.js",
-  "reading/reader.js",
-  "reading/styles.css",
-  "reading/packs/config.json",
-];
 const READING_PART_TYPES = [
   "writing",
   "reading_cloze",
@@ -39,6 +31,21 @@ async function exists(file) {
   } catch {
     return false;
   }
+}
+
+async function listFilesRecursive(root, relative = "") {
+  const directory = path.join(root, relative);
+  const entries = await fs.readdir(directory, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const child = relative ? path.join(relative, entry.name) : entry.name;
+    if (entry.isDirectory()) {
+      files.push(...(await listFilesRecursive(root, child)));
+    } else if (entry.isFile()) {
+      files.push(child.replaceAll("\\", "/"));
+    }
+  }
+  return files.sort();
 }
 
 function safeRelativePath(value) {
@@ -81,40 +88,130 @@ async function verifyFileList(root, files, failures, label) {
   return checked;
 }
 
+async function verifySyntheticPack(root, failures, label) {
+  const packRoot = path.join(root, "reading/packs/synthetic");
+  const manifestPath = path.join(packRoot, "manifest.json");
+  if (!(await exists(manifestPath))) {
+    failures.push(`${label}: synthetic manifest is missing`);
+    return { papers: 0, parts: 0, paperPaths: [] };
+  }
+  const manifest = await readJson(manifestPath);
+  if (
+    manifest.schemaVersion !== 1 ||
+    manifest.kind !== "synthetic" ||
+    !Array.isArray(manifest.papers) ||
+    manifest.papers.length === 0
+  ) {
+    failures.push(`${label}: synthetic manifest is invalid`);
+    return { papers: 0, parts: 0, paperPaths: [] };
+  }
+
+  const paperIds = new Set();
+  const paperPaths = [];
+  let partCount = 0;
+  for (const summary of manifest.papers) {
+    if (
+      !summary?.id ||
+      paperIds.has(summary.id) ||
+      !summary.path ||
+      !summary.exam?.year ||
+      !summary.exam?.session ||
+      !summary.exam?.set
+    ) {
+      failures.push(`${label}: invalid synthetic paper summary ${summary?.id || ""}`);
+      continue;
+    }
+    paperIds.add(summary.id);
+    const relative = safeRelativePath(summary.path);
+    const absolute = path.resolve(packRoot, relative);
+    if (
+      !absolute.startsWith(packRoot + path.sep) ||
+      !relative.startsWith("papers/")
+    ) {
+      failures.push(`${label}: synthetic paper path escapes pack ${relative}`);
+      continue;
+    }
+    if (!(await exists(absolute))) {
+      failures.push(`${label}: missing synthetic paper ${relative}`);
+      continue;
+    }
+    paperPaths.push(relative);
+    const paper = await readJson(absolute);
+    if (
+      paper.schemaVersion !== 1 ||
+      paper.id !== summary.id ||
+      paper.source?.kind !== "synthetic" ||
+      paper.exam?.year !== summary.exam.year ||
+      String(paper.exam?.session) !== String(summary.exam.session) ||
+      Number(paper.exam?.set) !== Number(summary.exam.set)
+    ) {
+      failures.push(`${label}: synthetic paper metadata mismatch ${relative}`);
+      continue;
+    }
+    const partTypes = (paper.parts || []).map((part) => part.type);
+    if (JSON.stringify(partTypes) !== JSON.stringify(READING_PART_TYPES)) {
+      failures.push(`${label}: synthetic part order=${JSON.stringify(partTypes)}`);
+    }
+    partCount = partTypes.length;
+    const ids = (paper.parts || []).map((part) => part.id);
+    if (new Set(ids).size !== ids.length) {
+      failures.push(`${label}: duplicate synthetic part ids`);
+    }
+  }
+  return {
+    papers: manifest.papers.length,
+    parts: partCount,
+    paperPaths,
+  };
+}
+
+async function publicDistAllowlist(failures, synthetic) {
+  const allowed = new Set([
+    ...APP_FILES,
+    ...READING_SHELL_FILES,
+    ".nojekyll",
+    "deploy-manifest.json",
+    "content/manifest.json",
+    "personal/seed-gaokao-855.json",
+    "personal/word-details.json",
+    "vocab/manifest.json",
+    "vocab/catalog.json",
+    "reading/packs/synthetic/manifest.json",
+    ...synthetic.paperPaths.map(
+      (relative) => `reading/packs/synthetic/${relative}`
+    ),
+  ]);
+  try {
+    const content = await readJson(
+      path.join(ROOT, "content/manifest.json")
+    );
+    for (const pack of content.packs || []) {
+      const id = safeRelativePath(pack.id);
+      if (id.includes("/")) {
+        failures.push(`public dist allowlist: invalid content id ${pack.id}`);
+        continue;
+      }
+      allowed.add(`content/${id}/manifest.json`);
+      allowed.add(`content/${id}/reader.html`);
+    }
+    const vocab = await readJson(path.join(ROOT, "vocab/manifest.json"));
+    for (const page of vocab.pages || []) {
+      allowed.add(safeRelativePath(page.path));
+      allowed.add(safeRelativePath(page.manifestPath));
+    }
+  } catch (error) {
+    failures.push(`public dist allowlist: ${error?.message || error}`);
+  }
+  return allowed;
+}
+
 async function verifyReadingSource(failures) {
   for (const relative of READING_SHELL_FILES) {
     if (!(await exists(path.join(ROOT, relative)))) {
       failures.push(`reading: missing ${relative}`);
     }
   }
-  const manifestPath = path.join(
-    ROOT,
-    "reading/packs/synthetic/manifest.json"
-  );
-  const paperPath = path.join(
-    ROOT,
-    "reading/packs/synthetic/papers/synthetic-paper.json"
-  );
-  if (!(await exists(manifestPath)) || !(await exists(paperPath))) {
-    failures.push("reading: synthetic pack is incomplete");
-    return { papers: 0, parts: 0 };
-  }
-  const manifest = await readJson(manifestPath);
-  const paper = await readJson(paperPath);
-  if (manifest.schemaVersion !== 1 || manifest.kind !== "synthetic") {
-    failures.push("reading: synthetic manifest is invalid");
-  }
-  if (paper.schemaVersion !== 1 || paper.id !== "synthetic-paper") {
-    failures.push("reading: synthetic paper is invalid");
-  }
-  const partTypes = (paper.parts || []).map((part) => part.type);
-  if (JSON.stringify(partTypes) !== JSON.stringify(READING_PART_TYPES)) {
-    failures.push(`reading: synthetic part order=${JSON.stringify(partTypes)}`);
-  }
-  const ids = (paper.parts || []).map((part) => part.id);
-  if (new Set(ids).size !== ids.length) {
-    failures.push("reading: duplicate synthetic part ids");
-  }
+  const synthetic = await verifySyntheticPack(ROOT, failures, "reading");
   const config = await readJson(
     path.join(ROOT, "reading/packs/config.json")
   );
@@ -122,8 +219,8 @@ async function verifyReadingSource(failures) {
     failures.push("reading: source pack config must default to private=false");
   }
   return {
-    papers: manifest.papers?.length || 0,
-    parts: partTypes.length,
+    papers: synthetic.papers,
+    parts: synthetic.parts,
     privateDefault: config.private,
   };
 }
@@ -138,20 +235,51 @@ async function verifyPublicDist(failures) {
   if (deployment.privateExamPackIncluded !== false) {
     failures.push("public dist: private exam pack was included");
   }
+  const actualFiles = await listFilesRecursive(DIST);
+  const synthetic = await verifySyntheticPack(
+    DIST,
+    failures,
+    "public dist reading"
+  );
+  const allowedPaths = await publicDistAllowlist(failures, synthetic);
+  for (const relative of actualFiles) {
+    if (!allowedPaths.has(relative)) {
+      failures.push(`public dist: file outside allowlist ${relative}`);
+    }
+  }
+  const declaredFiles = new Set(
+    (deployment.files || []).map((item) => safeRelativePath(item.path))
+  );
+  const allowedActualFiles = new Set([...declaredFiles, "deploy-manifest.json"]);
+  for (const relative of actualFiles) {
+    if (!allowedActualFiles.has(relative)) {
+      failures.push(`public dist: unlisted file ${relative}`);
+    }
+  }
+  for (const relative of declaredFiles) {
+    if (!actualFiles.includes(relative)) {
+      failures.push(`public dist: declared file missing from disk ${relative}`);
+    }
+  }
   const checked = await verifyFileList(
     DIST,
     deployment.files,
     failures,
     "public dist"
   );
-  for (const item of deployment.files || []) {
-    const relative = safeRelativePath(item.path);
+  const allowedReadingFiles = new Set([
+    ...READING_SHELL_FILES,
+    "reading/packs/synthetic/manifest.json",
+    ...synthetic.paperPaths.map(
+      (relative) => `reading/packs/synthetic/${relative}`
+    ),
+  ]);
+  for (const relative of actualFiles) {
     if (!relative.startsWith("reading/")) continue;
-    const allowed =
-      READING_SHELL_FILES.includes(relative) ||
-      relative === "reading/packs/config.json" ||
-      relative.startsWith("reading/packs/synthetic/");
-    if (!allowed || relative.startsWith("reading/packs/private/")) {
+    if (
+      relative.startsWith("reading/packs/private/") ||
+      !allowedReadingFiles.has(relative)
+    ) {
       failures.push(`public dist: unexpected reading file ${relative}`);
     }
   }
@@ -164,6 +292,7 @@ async function verifyPublicDist(failures) {
   }
   return {
     checked,
+    actualFiles: actualFiles.length,
     privateExamPackIncluded: deployment.privateExamPackIncluded,
   };
 }
@@ -509,7 +638,11 @@ async function main() {
   return failures.length ? 1 : 0;
 }
 
-main().catch((error) => {
-  console.error(error?.stack || error?.message || String(error));
-  process.exit(1);
-});
+main()
+  .then((code) => {
+    process.exitCode = code;
+  })
+  .catch((error) => {
+    console.error(error?.stack || error?.message || String(error));
+    process.exit(1);
+  });

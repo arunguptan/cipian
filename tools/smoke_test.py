@@ -29,6 +29,19 @@ def main() -> int:
     parser.add_argument("--url", default=DEFAULT_URL)
     parser.add_argument("--report", default=str(ROOT / "smoke_report.json"))
     parser.add_argument("--screenshot-prefix", default="mobile")
+    parser.add_argument("--reading-pack-mode", default="synthetic")
+    parser.add_argument("--reading-paper-count", type=int, default=1)
+    parser.add_argument("--reading-expected-date", default="2024.12")
+    parser.add_argument("--reading-expected-exam", default="2024 年 12 月")
+    parser.add_argument("--reading-expected-quality", default="干净文本")
+    parser.add_argument(
+        "--reading-part-types",
+        default="writing,reading_cloze,reading_matching,reading_choice,translation",
+    )
+    parser.add_argument(
+        "--reading-body-text",
+        default="The quiet discipline of reading",
+    )
     args = parser.parse_args()
     url = args.url.rstrip("/") + "/"
     screenshot_prefix = args.screenshot_prefix.strip() or "mobile"
@@ -966,7 +979,23 @@ def main() -> int:
 
         reading = {"error": "not run"}
         try:
-            reading = run_reading_journey(page, url, SHOTS, screenshot_prefix)
+            reading = run_reading_journey(
+                page,
+                url,
+                SHOTS,
+                screenshot_prefix,
+                expected_mode=args.reading_pack_mode,
+                expected_paper_count=args.reading_paper_count,
+                expected_date=args.reading_expected_date,
+                expected_exam_label=args.reading_expected_exam,
+                expected_body_text=args.reading_body_text,
+                expected_part_types=[
+                    item.strip()
+                    for item in args.reading_part_types.split(",")
+                    if item.strip()
+                ],
+                expected_quality=args.reading_expected_quality,
+            )
             failures.extend(reading.pop("failures", []))
         except Exception as error:
             failures.append(f"reading journey crashed: {error}")

@@ -3,6 +3,7 @@ name: Deploy 词篇
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -11,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -28,12 +29,38 @@ jobs:
         run: node tools/build-site.mjs
       - name: Verify public build privacy
         run: node tools/verify.mjs --public-dist
+      - name: Run privacy regression fixture
+        run: node tools/privacy_regression.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser smoke dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Run browser smoke
+        run: |
+          node tools/serve.mjs --dir dist --port 4173 > /tmp/cipian-serve.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID"' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/ > /dev/null
+          python tools/smoke_test.py \
+            --url http://127.0.0.1:4173/ \
+            --report smoke_report.json \
+            --screenshot-prefix ci
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
