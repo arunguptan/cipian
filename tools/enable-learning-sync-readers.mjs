@@ -24,7 +24,7 @@ async function main() {
     const packManifestPath = path.join(packDir, "manifest.json");
     const packManifest = JSON.parse(await fs.readFile(packManifestPath, "utf8"));
     const before = await fs.readFile(readerPath, "utf8");
-    const after = injectLearningSync(before);
+    const after = injectLearningSync(before).replaceAll("\r\n", "\n");
     const bytes = Buffer.from(after, "utf8");
     const changed = bytes.toString("utf8") !== before;
     if (changed) await fs.writeFile(readerPath, bytes);

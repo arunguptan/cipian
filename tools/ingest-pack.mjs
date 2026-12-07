@@ -217,7 +217,9 @@ async function main() {
 
   const readerHtml = await fs.readFile(reader, "utf8");
   const readerBytes = Buffer.from(
-    injectLearningSync(injectMobileTypography(injectPwaHomeLink(readerHtml))),
+    injectLearningSync(
+      injectMobileTypography(injectPwaHomeLink(readerHtml))
+    ).replaceAll("\r\n", "\n"),
     "utf8"
   );
   const readerName = "reader.html";

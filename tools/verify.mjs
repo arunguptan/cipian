@@ -20,6 +20,13 @@ function sha256(buffer) {
   return crypto.createHash("sha256").update(buffer).digest("hex");
 }
 
+function normalizedTextBytes(buffer) {
+  return Buffer.from(
+    buffer.toString("utf8").replaceAll("\r\n", "\n"),
+    "utf8"
+  );
+}
+
 async function readJson(file) {
   return JSON.parse(await fs.readFile(file, "utf8"));
 }
@@ -358,7 +365,7 @@ async function main() {
       failures.push(`content: ${pack.id} manifest id mismatch`);
     }
     const readerBytes = await fs.readFile(readerPath);
-    const readerDigest = sha256(readerBytes);
+    const readerDigest = sha256(normalizedTextBytes(readerBytes));
     if (readerDigest !== String(pack.readerSha256 || "").toLowerCase()) {
       failures.push(`content: ${pack.id} reader sha256 mismatch`);
     }
