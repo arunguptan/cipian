@@ -3,6 +3,8 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
+import time
 from pathlib import Path
 
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
@@ -14,6 +16,12 @@ from reading_smoke_test import run_reading_journey
 ROOT = Path(__file__).resolve().parents[1]
 SHOTS = ROOT / "screenshots"
 DEFAULT_URL = "http://127.0.0.1:4173/"
+ERROR_CODE_PATTERN = re.compile(r"net::ERR_[A-Z0-9_]+")
+
+
+def error_code(text: str) -> str:
+    match = ERROR_CODE_PATTERN.search(text or "")
+    return match.group(0) if match else ""
 
 
 def wordbook_report(value: dict) -> dict:
@@ -49,18 +57,89 @@ def main() -> int:
 
     SHOTS.mkdir(exist_ok=True)
     failures: list[str] = []
-    console_errors: list[str] = []
+    console_errors: list[dict[str, str]] = []
     page_errors: list[str] = []
+    request_failures: list[dict[str, str]] = []
+    fault_window = {
+        "active": False,
+        "label": "",
+        "id": 0,
+        "next_id": 0,
+        "recent_id": 0,
+        "recent_label": "",
+        "recent_until": 0.0,
+    }
+    expected_failed_requests: dict[tuple[int, str], int] = {}
 
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
         page = browser.new_page(viewport={"width": 390, "height": 844})
-        page.on(
-            "console",
-            lambda message: console_errors.append(message.text)
-            if message.type == "error"
-            else None,
-        )
+
+        def current_fault_window() -> tuple[int, str]:
+            if fault_window["active"]:
+                return int(fault_window["id"]), str(fault_window["label"])
+            if time.monotonic() < float(fault_window["recent_until"]):
+                return int(fault_window["recent_id"]), str(
+                    fault_window["recent_label"]
+                )
+            return 0, ""
+
+        def remember_console(message) -> None:
+            if message.type != "error":
+                return
+            location = message.location or {}
+            window_id, window_label = current_fault_window()
+            console_errors.append(
+                {
+                    "text": message.text,
+                    "url": str(location.get("url", "")),
+                    "line": str(location.get("lineNumber", "")),
+                    "faultWindow": window_label,
+                    "windowId": str(window_id),
+                }
+            )
+
+        def remember_request_failure(request) -> None:
+            failure = request.failure or ""
+            code = error_code(failure)
+            window_id, window_label = current_fault_window()
+            request_failures.append(
+                {
+                    "url": request.url,
+                    "failure": failure,
+                    "code": code,
+                    "faultWindow": window_label,
+                    "windowId": str(window_id),
+                }
+            )
+            if window_id:
+                key = (window_id, request.url)
+                expected_failed_requests[key] = (
+                    expected_failed_requests.get(key, 0) + 1
+                )
+
+        def enter_fault_window(label: str) -> None:
+            fault_window["next_id"] += 1
+            fault_window["id"] = fault_window["next_id"]
+            fault_window["label"] = label
+            fault_window["active"] = True
+            fault_window["recent_until"] = 0.0
+            page.context.set_offline(True)
+
+        def leave_fault_window() -> None:
+            # Let queued requestfailed/console events drain while the window is
+            # still attributed to the deliberate offline fault.
+            page.wait_for_timeout(300)
+            page.context.set_offline(False)
+            page.wait_for_timeout(100)
+            fault_window["recent_id"] = fault_window["id"]
+            fault_window["recent_label"] = fault_window["label"]
+            fault_window["recent_until"] = time.monotonic() + 2.0
+            fault_window["active"] = False
+            fault_window["label"] = ""
+
+        page.on("console", remember_console)
+        page.on("requestfailed", remember_request_failure)
         page.on("pageerror", lambda error: page_errors.append(str(error)))
         page.goto(url, wait_until="networkidle")
         page.wait_for_function(
@@ -740,7 +819,7 @@ def main() -> int:
         if not deferred_cache["cachedSeed"] or not deferred_cache["cachedDetails"]:
             failures.append(f"deferred detail cache={deferred_cache}")
 
-        page.context.set_offline(True)
+        enter_fault_window("offline:vocab")
         page.goto(f"{url}#vocab/cet6", wait_until="domcontentloaded")
         offline_vocab_frame = page.frame_locator("#vocabReviewFrame")
         offline_vocab_frame.locator(".word").first.wait_for(timeout=10000)
@@ -753,7 +832,7 @@ def main() -> int:
             })"""
         )
         offline_vocab_words = offline_vocab_frame.locator(".word").count()
-        page.context.set_offline(False)
+        leave_fault_window()
         if (
             offline_vocab["hash"] != "#vocab/cet6"
             or offline_vocab["title"] != "六级增量摸底"
@@ -765,7 +844,7 @@ def main() -> int:
                 f"offline vocab={offline_vocab} words={offline_vocab_words}"
             )
 
-        page.context.set_offline(True)
+        enter_fault_window("offline:wordbook")
         page.goto(f"{url}#vocab/wordbook", wait_until="domcontentloaded")
         page.wait_for_selector(".wordbook-word", timeout=10000)
         page.locator('.wordbook-filter[data-wordbook-filter="all"]').click()
@@ -801,7 +880,7 @@ def main() -> int:
               visible: !document.querySelector('#wordbookDetail')?.hidden
             })"""
         )
-        page.context.set_offline(False)
+        leave_fault_window()
         if (
             offline_wordbook["hash"] != "#vocab/wordbook"
             or offline_wordbook["total"] != "856 词"
@@ -818,7 +897,7 @@ def main() -> int:
                 f"offline wordbook={offline_wordbook} detail={offline_word_detail}"
             )
 
-        page.context.set_offline(True)
+        enter_fault_window("offline:reader")
         page.goto(state["startHref"], wait_until="domcontentloaded")
         page.wait_for_selector('[data-section-kind="sentence"]', timeout=8000)
         fresh_offline_reader = page.evaluate(
@@ -830,7 +909,7 @@ def main() -> int:
               articleCount: document.querySelectorAll('[data-article-id]').length
             })"""
         )
-        page.context.set_offline(False)
+        leave_fault_window()
         if (
             not fresh_offline_reader["hasSentence"]
             or not fresh_offline_reader["hasSelectionPanel"]
@@ -895,7 +974,7 @@ def main() -> int:
         else:
             home_navigation = {"url": "", "title": ""}
 
-        page.context.set_offline(True)
+        enter_fault_window("offline:home")
         page.goto(url, wait_until="domcontentloaded")
         page.wait_for_function(
             "() => document.querySelector('#heroTitle')?.textContent.includes('Who Should Pay')",
@@ -910,7 +989,7 @@ def main() -> int:
         )
         if offline["online"] or "Who Should Pay" not in offline["title"]:
             failures.append(f"offline state={offline}")
-        page.context.set_offline(False)
+        leave_fault_window()
 
         page.goto(f"{url}#vocab/cet6", wait_until="networkidle")
         cet6_frame = page.frame_locator("#vocabReviewFrame")
@@ -995,6 +1074,8 @@ def main() -> int:
                     if item.strip()
                 ],
                 expected_quality=args.reading_expected_quality,
+                enter_fault_window=enter_fault_window,
+                leave_fault_window=leave_fault_window,
             )
             failures.extend(reading.pop("failures", []))
         except Exception as error:
@@ -1020,7 +1101,55 @@ def main() -> int:
 
         browser.close()
 
-    failures.extend(f"console error: {error}" for error in console_errors)
+    expected_console_errors: list[dict[str, str]] = []
+    unexpected_console_errors: list[dict[str, str]] = []
+    for error in console_errors:
+        is_resource_failure = error["text"].startswith("Failed to load resource")
+        window_id = int(error["windowId"])
+        key = (window_id, error["url"])
+        matched_expected_request = (
+            is_resource_failure
+            and window_id > 0
+            and bool(error["url"])
+            and expected_failed_requests.get(key, 0) > 0
+        )
+        if matched_expected_request:
+            expected_console_errors.append(error)
+            expected_failed_requests[key] -= 1
+        else:
+            unexpected_console_errors.append(error)
+
+    unexpected_request_failures = [
+        failure
+        for failure in request_failures
+        if failure["windowId"] == "0"
+        and failure["code"] != "net::ERR_ABORTED"
+    ]
+    expected_network_failures = [
+        failure for failure in request_failures if failure["windowId"] != "0"
+    ]
+    unused_expected_failures = [
+        {"windowId": window_id, "url": url, "count": count}
+        for (window_id, url), count in expected_failed_requests.items()
+        if count > 0
+    ]
+
+    failures.extend(
+        (
+            f"console error: {error['text']} "
+            f"(url={error['url'] or 'unknown'}, "
+            f"faultWindow={error['faultWindow'] or 'none'})"
+        )
+        for error in unexpected_console_errors
+    )
+    failures.extend(
+        (
+            f"request failed: {failure['url']} "
+            f"({failure['failure'] or 'unknown'}, "
+            f"faultWindow={failure['faultWindow'] or 'none'})"
+        )
+        for failure in unexpected_request_failures
+    )
     failures.extend(f"page error: {error}" for error in page_errors)
     report = {
         "status": "PASS" if not failures else "FAIL",
@@ -1056,6 +1185,13 @@ def main() -> int:
         "reading": reading,
         "offlineVersionHint": offline_version_hint,
         "offline": offline,
+        "consoleAudit": {
+            "expected": expected_console_errors,
+            "unexpected": unexpected_console_errors,
+            "requestFailures": request_failures,
+            "expectedNetworkFailures": expected_network_failures,
+            "unusedExpectedFailures": unused_expected_failures,
+        },
         "screenshots": [
             str(today_shot),
             str(library_shot),

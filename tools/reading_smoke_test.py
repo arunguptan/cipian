@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
 
 
@@ -47,6 +48,8 @@ def run_reading_journey(
     expected_quality: str = "干净文本",
     expected_cache_files: list[str] | None = None,
     expect_default_reading: bool = True,
+    enter_fault_window: Callable[[str], None] | None = None,
+    leave_fault_window: Callable[[], None] | None = None,
 ) -> dict:
     failures: list[str] = []
     screenshots: list[str] = []
@@ -273,7 +276,10 @@ def run_reading_journey(
         failures.append(f"reading cache missing={missing_cache}")
 
     offline_reader = {"error": ""}
-    page.context.set_offline(True)
+    if enter_fault_window is not None:
+        enter_fault_window("offline:reading-reader")
+    else:
+        page.context.set_offline(True)
     try:
         page.goto(
             reader_url,
@@ -299,7 +305,10 @@ def run_reading_journey(
     except Exception as error:
         offline_reader = {"error": str(error)}
     finally:
-        page.context.set_offline(False)
+        if leave_fault_window is not None:
+            leave_fault_window()
+        else:
+            page.context.set_offline(False)
     if (
         offline_reader.get("error")
         or offline_reader.get("partCount") != len(expected_parts)
