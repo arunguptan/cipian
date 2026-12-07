@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="24" viewBox="0 0 720 24" role="presentation">
+  <line x1="0" y1="12" x2="318" y2="12" stroke="#c9b9a8" stroke-width="1"/>
+  <rect x="348" y="6" width="24" height="12" rx="2" fill="#193a57" transform="rotate(45 360 12)"/>
+  <rect x="348" y="6" width="24" height="12" rx="2" fill="#c66f4d" transform="rotate(45 360 12)" opacity="0.55"/>
+  <line x1="402" y1="12" x2="720" y2="12" stroke="#c9b9a8" stroke-width="1"/>
+</svg>

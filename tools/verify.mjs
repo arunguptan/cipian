@@ -100,7 +100,7 @@ async function verifySyntheticPack(root, failures, label) {
   const manifestPath = path.join(packRoot, "manifest.json");
   if (!(await exists(manifestPath))) {
     failures.push(`${label}: synthetic manifest is missing`);
-    return { papers: 0, parts: 0, paperPaths: [] };
+    return { papers: 0, parts: 0, paperPaths: [], assetPaths: [] };
   }
   const manifest = await readJson(manifestPath);
   if (
@@ -110,11 +110,13 @@ async function verifySyntheticPack(root, failures, label) {
     manifest.papers.length === 0
   ) {
     failures.push(`${label}: synthetic manifest is invalid`);
-    return { papers: 0, parts: 0, paperPaths: [] };
+    return { papers: 0, parts: 0, paperPaths: [], assetPaths: [] };
   }
 
   const paperIds = new Set();
   const paperPaths = [];
+  const assetPaths = [];
+  const seenAssets = new Set();
   let partCount = 0;
   for (const summary of manifest.papers) {
     if (
@@ -164,11 +166,52 @@ async function verifySyntheticPack(root, failures, label) {
     if (new Set(ids).size !== ids.length) {
       failures.push(`${label}: duplicate synthetic part ids`);
     }
+    const assets = paper.assets ?? [];
+    if (!Array.isArray(assets)) {
+      failures.push(`${label}: synthetic assets must be an array ${relative}`);
+      continue;
+    }
+    const assetIds = new Set();
+    for (const asset of assets) {
+      if (
+        !asset?.id ||
+        assetIds.has(asset.id) ||
+        !asset.path ||
+        typeof asset.alt !== "string"
+      ) {
+        failures.push(`${label}: invalid synthetic asset ${asset?.id || ""}`);
+        continue;
+      }
+      assetIds.add(asset.id);
+      const assetRelative = safeRelativePath(asset.path);
+      if (!assetRelative.startsWith("assets/")) {
+        failures.push(`${label}: synthetic asset path escapes assets ${asset.path}`);
+        continue;
+      }
+      if (!(await exists(path.join(packRoot, assetRelative)))) {
+        failures.push(`${label}: missing synthetic asset ${assetRelative}`);
+        continue;
+      }
+      if (!seenAssets.has(assetRelative)) {
+        seenAssets.add(assetRelative);
+        assetPaths.push(assetRelative);
+      }
+    }
+    for (const part of paper.parts || []) {
+      for (const assetId of part.assetIds || []) {
+        if (!assetIds.has(assetId)) {
+          failures.push(
+            `${label}: part ${part.id} references missing asset ${assetId}`
+          );
+        }
+      }
+    }
   }
   return {
     papers: manifest.papers.length,
     parts: partCount,
     paperPaths,
+    assetPaths,
   };
 }
 
@@ -185,6 +228,9 @@ async function publicDistAllowlist(failures, synthetic) {
     "vocab/catalog.json",
     "reading/packs/synthetic/manifest.json",
     ...synthetic.paperPaths.map(
+      (relative) => `reading/packs/synthetic/${relative}`
+    ),
+    ...synthetic.assetPaths.map(
       (relative) => `reading/packs/synthetic/${relative}`
     ),
   ]);
@@ -278,6 +324,9 @@ async function verifyPublicDist(failures) {
     ...READING_SHELL_FILES,
     "reading/packs/synthetic/manifest.json",
     ...synthetic.paperPaths.map(
+      (relative) => `reading/packs/synthetic/${relative}`
+    ),
+    ...synthetic.assetPaths.map(
       (relative) => `reading/packs/synthetic/${relative}`
     ),
   ]);

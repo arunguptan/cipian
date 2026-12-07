@@ -12,6 +12,27 @@
     "kind": "synthetic",
     "note": "Public, original content for layout and journey testing only."
   },
+  "assets": [
+    {
+      "id": "writing-attention-chart",
+      "path": "assets/writing-attention-chart.svg",
+      "mime": "image/svg+xml",
+      "width": 720,
+      "height": 360,
+      "alt": "Bar chart: 62 percent scheduled activities, 26 percent sleep, and 12 percent unhurried time.",
+      "caption": "Figure: a typical student day",
+      "decorative": false
+    },
+    {
+      "id": "writing-divider",
+      "path": "assets/writing-divider.svg",
+      "mime": "image/svg+xml",
+      "width": 720,
+      "height": 24,
+      "alt": "",
+      "decorative": true
+    }
+  ],
   "parts": [
     {
       "id": "writing",
@@ -20,14 +41,16 @@
       "navLabel": "Writing",
       "title": "Writing",
       "instructions": [
-        "You have 30 minutes to write an essay on the importance of making time for unhurried thought."
+        "You have 30 minutes to write an essay on the importance of making time for unhurried thought.",
+        "The chart below shows how a group of students divided a typical day."
       ],
       "prompt": "Some people believe that a full schedule is a sign of a useful life. Others argue that empty time is necessary for good judgment. Write an essay that explains your view.",
       "requirements": [
         "State your position clearly in the first paragraph.",
         "Support your view with reasons or examples."
       ],
-      "wordLimit": "150–200 words"
+      "wordLimit": "150–200 words",
+      "assetIds": ["writing-attention-chart", "writing-divider"]
     },
     {
       "id": "reading-a",
@@ -41,7 +64,8 @@
       ],
       "paragraphs": [
         "A useful notebook does not merely record information. It creates a small pause between noticing something and deciding what it means. That pause is easy to {{1}} when the day is crowded, yet it is often where careful judgment begins.",
-        "People who keep such a notebook tend to {{2}} patterns that would otherwise disappear. They return to a sentence, compare it with an earlier entry, and slowly {{3}} a question worth pursuing. The habit is not efficient in the narrow sense, but it can make later work more {{4}}. Over time, the notebook becomes less a storage box than a {{5}} for attention."
+        "People who keep such a notebook tend to {{2}} patterns that would otherwise disappear. They return to a sentence, compare it with an earlier entry, and slowly {{3}} a question worth pursuing. The habit is not efficient in the narrow sense, but it can make later work more {{4}}. Over time, the notebook becomes less a storage box than a {{5}} for attention.",
+        "The habit also asks for {{6}}. A reader may {{7}} a phrase without stopping, then {{8}} to it after the page is finished. This turns an {{9}} observation into a {{10}} signal for later thought."
       ],
       "wordBank": [
         { "label": "A", "word": "develop" },
@@ -49,9 +73,18 @@
         { "label": "C", "word": "notice" },
         { "label": "D", "word": "valuable" },
         { "label": "E", "word": "lose" },
-        { "label": "F", "word": "practice" }
+        { "label": "F", "word": "practice" },
+        { "label": "G", "word": "patience" },
+        { "label": "H", "word": "record" },
+        { "label": "I", "word": "ordinary" },
+        { "label": "J", "word": "question" },
+        { "label": "K", "word": "return" },
+        { "label": "L", "word": "signal" },
+        { "label": "M", "word": "useful" },
+        { "label": "N", "word": "compare" },
+        { "label": "O", "word": "attention" }
       ],
-      "questionRange": "26–30"
+      "questionRange": "26–35"
     },
     {
       "id": "reading-b",
@@ -83,6 +116,46 @@
         {
           "label": "E",
           "text": "The reward is not simply a larger vocabulary. It is a more patient relationship with ideas. A person who can stay with a difficult paragraph is less likely to accept a confident summary that has no evidence behind it. The habit travels beyond books into ordinary decisions."
+        },
+        {
+          "label": "F",
+          "text": "A consistent place and time can make sustained reading easier. When the same chair, table, or hour is used repeatedly, the mind spends less energy deciding whether to begin. The ritual is not magic; it simply removes a few small choices that often become reasons to delay."
+        },
+        {
+          "label": "G",
+          "text": "Returning to a passage after a break can reveal what was missed. The words are familiar enough to feel safe, but the argument may look different when read again. A second visit is especially useful when the first reading produced a summary without any supporting sentence."
+        },
+        {
+          "label": "H",
+          "text": "Explaining a passage to another person can expose gaps in understanding. The effort to put an idea into plain language forces the reader to notice which connections are real and which are only assumed. A brief explanation is often a better test than another silent rereading."
+        },
+        {
+          "label": "I",
+          "text": "Many digital environments train attention to look for the next alert. Each notification promises that something more relevant has arrived, and the mind learns to check rather than stay. Reading on a phone is therefore not impossible, but it requires a deliberate decision about which signals are allowed to interrupt."
+        },
+        {
+          "label": "J",
+          "text": "Familiarity with a text is not the same as understanding its argument. A reader may recognize every sentence and still be unable to say what the passage is doing. The feeling of ease can hide a missing link, so a careful reader sometimes asks for the evidence behind a confident impression."
+        },
+        {
+          "label": "K",
+          "text": "A difficult passage may not support the summary a reader expected. When the details refuse to fit, the honest response is to revise the summary rather than force the text to agree. This is slower than choosing a convenient label, but it protects the reader from a false sense of control."
+        },
+        {
+          "label": "L",
+          "text": "Patience in reading is a skill built through small repetitions. No single session produces it, and no rule guarantees it. What matters is the repeated choice to stay with a sentence long enough for its meaning to become clear. Over time, that choice becomes easier to make."
+        },
+        {
+          "label": "M",
+          "text": "Habits formed around reading can travel into conversation. A person who waits for a speaker to finish, or who asks what a word means in context, is using the same discipline in another setting. The transfer is rarely dramatic, but it changes how quickly a discussion reaches a real question."
+        },
+        {
+          "label": "N",
+          "text": "Underlining is not the same as understanding. A marked sentence can feel important without being connected to the rest of the argument. The mark records attention, but it does not explain the relation between the sentence and the claim it supports. A reader still has to do that work."
+        },
+        {
+          "label": "O",
+          "text": "The goal of reading is not to turn every page at the same speed. Some passages need a quick survey, while others reward a slower return. A flexible reader notices the difference and adjusts, rather than treating one pace as a rule for every text."
         }
       ],
       "statements": [
@@ -90,9 +163,14 @@
         { "number": 37, "text": "Students are encouraged to identify one unclear sentence rather than hide confusion." },
         { "number": 38, "text": "Leaving a mark allows readers to continue without losing a useful question." },
         { "number": 39, "text": "The habit of staying with difficult ideas can affect choices outside reading." },
-        { "number": 40, "text": "The mind may be restless at first because it expects constant new signals." }
+        { "number": 40, "text": "The mind may be restless at first because it expects constant new signals." },
+        { "number": 41, "text": "A consistent place and time can make sustained reading easier." },
+        { "number": 42, "text": "Returning to a passage after a break can reveal what was missed." },
+        { "number": 43, "text": "Explaining a passage to another person can expose gaps in understanding." },
+        { "number": 44, "text": "Familiarity with a text is not the same as understanding its argument." },
+        { "number": 45, "text": "A difficult passage may not support the summary a reader expected." }
       ],
-      "questionRange": "36–40"
+      "questionRange": "36–45"
     },
     {
       "id": "reading-c",

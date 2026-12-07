@@ -1,4 +1,4 @@
-const CACHE_VERSION = "cipian-shell-v0.8.2";
+const CACHE_VERSION = "cipian-shell-v0.9.0";
 const SHELL = [
   "./",
   "./index.html",

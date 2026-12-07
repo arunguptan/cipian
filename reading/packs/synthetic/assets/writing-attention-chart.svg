@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="chartTitle chartDesc">
+  <title id="chartTitle">A typical student day</title>
+  <desc id="chartDesc">Scheduled activities 62 percent, sleep 26 percent, unhurried time 12 percent.</desc>
+  <rect width="720" height="360" fill="#fbf8f1"/>
+  <text x="40" y="48" fill="#193a57" font-family="Georgia, serif" font-size="24" font-weight="600">A typical student day</text>
+  <text x="40" y="74" fill="#6b6f72" font-family="Arial, Helvetica, sans-serif" font-size="14">Share of a 24-hour day</text>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="40" y="134" fill="#2c3337" font-size="16">Scheduled activities</text>
+    <rect x="220" y="116" width="420" height="26" rx="6" fill="#e8e1d6"/>
+    <rect x="220" y="116" width="260" height="26" rx="6" fill="#193a57"/>
+    <text x="492" y="135" fill="#193a57" font-size="16" font-weight="700">62%</text>
+
+    <text x="40" y="204" fill="#2c3337" font-size="16">Sleep</text>
+    <rect x="220" y="186" width="420" height="26" rx="6" fill="#e8e1d6"/>
+    <rect x="220" y="186" width="109" height="26" rx="6" fill="#6e8ca3"/>
+    <text x="341" y="205" fill="#49657a" font-size="16" font-weight="700">26%</text>
+
+    <text x="40" y="274" fill="#2c3337" font-size="16">Unhurried time</text>
+    <rect x="220" y="256" width="420" height="26" rx="6" fill="#e8e1d6"/>
+    <rect x="220" y="256" width="50" height="26" rx="6" fill="#c66f4d"/>
+    <text x="282" y="275" fill="#9c5137" font-size="16" font-weight="700">12%</text>
+  </g>
+  <line x1="40" y1="316" x2="680" y2="316" stroke="#d8d0c4"/>
+  <text x="40" y="340" fill="#7a7f82" font-family="Arial, Helvetica, sans-serif" font-size="12">Synthetic chart for layout testing only.</text>
+</svg>

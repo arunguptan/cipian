@@ -262,6 +262,7 @@
 
 .reading-reader-shell {
   width: min(980px, 100%);
+  --exam-font-size: 18px;
 }
 
 .part-nav {
@@ -297,6 +298,48 @@
   color: var(--paper-2);
   background: var(--navy);
   border-color: var(--navy);
+}
+
+.reader-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px 12px;
+}
+
+.reader-tools[hidden] {
+  display: none;
+}
+
+.reader-tools-label {
+  margin-right: 3px;
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.reader-tools button {
+  min-width: 34px;
+  min-height: 30px;
+  padding: 0 9px;
+  color: var(--navy);
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.64rem;
+  cursor: pointer;
+}
+
+.reader-tools button:hover,
+.reader-tools button:focus-visible {
+  border-color: var(--line-strong);
+  outline: none;
+}
+
+.reader-tools button:disabled {
+  opacity: 0.42;
+  cursor: default;
 }
 
 .paper-head {
@@ -361,13 +404,19 @@
   margin-top: 6px;
 }
 
+.exam-column {
+  width: min(42em, 100%);
+  margin: 0 auto;
+  font-size: var(--exam-font-size, 18px);
+}
+
 .exam-passage,
 .translation-prompt {
   max-width: 42em;
   margin: 0 auto;
   color: #1d2327;
   font-family: "Times New Roman", "Nimbus Roman", "Liberation Serif", serif;
-  font-size: 18px;
+  font-size: var(--exam-font-size, 18px);
   line-height: 1.65;
   text-align: justify;
 }
@@ -381,7 +430,7 @@
 .writing-prompt {
   margin: 0 0 14px;
   font-family: var(--serif);
-  font-size: 1.15rem;
+  font-size: calc(var(--exam-font-size, 18px) + 1px);
   line-height: 1.65;
 }
 
@@ -418,11 +467,13 @@
 
 .word-bank {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  width: min(42em, 100%);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 7px;
-  margin-top: 22px;
+  margin: 22px auto 0;
   padding-top: 16px;
   border-top: 1px solid var(--line);
+  font-size: var(--exam-font-size, 18px);
 }
 
 .word-bank-item {
@@ -453,7 +504,7 @@
 .exam-statements p {
   margin: 10px 0;
   font-family: "Times New Roman", "Nimbus Roman", "Liberation Serif", serif;
-  font-size: 17px;
+  font-size: calc(var(--exam-font-size, 18px) - 1px);
   line-height: 1.55;
 }
 
@@ -479,7 +530,7 @@
 .exam-question-prompt {
   margin: 0;
   font-family: "Times New Roman", "Nimbus Roman", "Liberation Serif", serif;
-  font-size: 17px;
+  font-size: calc(var(--exam-font-size, 18px) - 1px);
   line-height: 1.55;
 }
 
@@ -493,8 +544,46 @@
 .exam-option {
   color: var(--ink-soft);
   font-family: "Times New Roman", "Nimbus Roman", "Liberation Serif", serif;
-  font-size: 16px;
+  font-size: calc(var(--exam-font-size, 18px) - 2px);
   line-height: 1.45;
+}
+
+.exam-figure {
+  width: min(42em, 100%);
+  margin: 22px auto 0;
+  padding: 0;
+  font-size: var(--exam-font-size, 18px);
+}
+
+.exam-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.exam-figure-caption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.exam-figure.is-decorative {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.exam-figure.is-decorative img {
+  width: auto;
+  max-width: 100%;
+  max-height: 26px;
+  border: 0;
+  border-radius: 0;
+  opacity: 0.65;
 }
 
 @media (max-width: 720px) {
@@ -552,10 +641,13 @@
     padding-bottom: 18px;
   }
 
+  .reading-reader-shell {
+    --exam-font-size: 17px;
+  }
+
   .exam-passage,
   .translation-prompt {
     max-width: none;
-    font-size: 17px;
     line-height: 1.72;
     text-align: left;
   }
@@ -569,8 +661,11 @@
     grid-template-columns: 1fr;
   }
 
-  .exam-statements p,
-  .exam-question-prompt {
-    font-size: 16px;
+  .word-bank {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .exam-option {
+    font-size: calc(var(--exam-font-size, 17px) - 1px);
   }
 }

@@ -1,8 +1,8 @@
 {
   "product": "词篇",
-  "version": "0.8.2",
+  "version": "0.9.0",
   "channel": "stable",
-  "generatedAt": "2026-12-07T08:28:03.331Z",
+  "generatedAt": "2026-12-07T09:38:51.926Z",
   "files": [
     {
       "path": "index.html",
@@ -17,7 +17,7 @@
     {
       "path": "app.js",
       "bytes": 50048,
-      "sha256": "2b2b4f9854611dc66bac09ee93582a0442bf7baf2d72423f9a70066596472e22"
+      "sha256": "d2e795a9fcb03adaf55460dc901a2df04f52a4c0c1445c9f562e85652cfd5851"
     },
     {
       "path": "learning-sync-core.js",
@@ -32,7 +32,7 @@
     {
       "path": "sw.js",
       "bytes": 5058,
-      "sha256": "8611be55c1edb9c2adb4221aa57bccbf3a321749115f93606d27b261e7ee2ea7"
+      "sha256": "06d0e3b5e0ac514035b29bcca13c98739862f38b051e0a4dadb5e85391579131"
     },
     {
       "path": "manifest.webmanifest",
@@ -42,7 +42,7 @@
     {
       "path": "version.json",
       "bytes": 73,
-      "sha256": "18d402aa3534315c2c7f5dc018aad2791d85d3150a70778560f580a698eb676e"
+      "sha256": "894060e6974bc9acc61fc8cd250e408d3df2dba81a6cd15ad9372099e9c45bdf"
     },
     {
       "path": "reading/index.html",
@@ -51,13 +51,13 @@
     },
     {
       "path": "reading/reader.html",
-      "bytes": 1640,
-      "sha256": "2d6aecab895edce06b535e4b09df24d13a16e41dc203de44f357792bbffc852d"
+      "bytes": 2055,
+      "sha256": "e6d0d6d9a40eecdbf0962869c99774211fc931f97cb745179f32fc0cb017b413"
     },
     {
       "path": "reading/pack.js",
-      "bytes": 6037,
-      "sha256": "e7b0c64c980ea1656bc880aba4847f929a0b43dbd2d08b003ed7cc70a0152782"
+      "bytes": 6830,
+      "sha256": "8b83d9e71d5a1770ffefae1f20ca99ff7e1361dda486ebd51f1c4fbb05585348"
     },
     {
       "path": "reading/index.js",
@@ -66,13 +66,13 @@
     },
     {
       "path": "reading/reader.js",
-      "bytes": 9462,
-      "sha256": "05ddeffc67076cc2f690ac585cc6993839208e9c3251e9b6e93dd4deedae6ef4"
+      "bytes": 12845,
+      "sha256": "ce2a595102e3c80f4305e43e5ee62876248f35357c79494f92e4eff13976289d"
     },
     {
       "path": "reading/styles.css",
-      "bytes": 10229,
-      "sha256": "665a1092ae2d766b1837b04c29a091d12099ac8ddbbcf8c2481179e90fb4e9f5"
+      "bytes": 12022,
+      "sha256": "12e93c6fee0bbc4b226dab5825fe7203abba80340f35298dd71ffbf4b0bd794a"
     },
     {
       "path": "personal/seed-gaokao-855.json",

@@ -158,6 +158,22 @@ export async function loadPaper(index, paperId) {
   ) {
     throw new ReadingPackError("PAPER_INVALID", "试卷格式无效。");
   }
+  const assets = paper.assets ?? [];
+  if (!Array.isArray(assets)) {
+    throw new ReadingPackError("PAPER_INVALID", "试卷资源列表格式无效。");
+  }
+  const assetIds = new Set();
+  for (const asset of assets) {
+    if (
+      !asset?.id ||
+      assetIds.has(asset.id) ||
+      !asset.path ||
+      typeof asset.alt !== "string"
+    ) {
+      throw new ReadingPackError("PAPER_INVALID", "试卷包含无效的图片资源。");
+    }
+    assetIds.add(asset.id);
+  }
   const partIds = new Set();
   for (const part of paper.parts) {
     if (
@@ -168,8 +184,19 @@ export async function loadPaper(index, paperId) {
       throw new ReadingPackError("PAPER_INVALID", "试卷包含无效的题型部分。");
     }
     partIds.add(part.id);
+    if (part.assetIds !== undefined) {
+      if (
+        !Array.isArray(part.assetIds) ||
+        part.assetIds.some((assetId) => !assetIds.has(assetId))
+      ) {
+        throw new ReadingPackError("PAPER_INVALID", "试卷引用了不存在的图片资源。");
+      }
+    }
   }
-  return paper;
+  return {
+    paper,
+    baseUrl: index.baseUrl,
+  };
 }
 
 export function paperIdFromHash() {

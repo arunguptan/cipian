@@ -14,6 +14,12 @@ const paperQualityNode = document.querySelector("#paperQuality");
 const statusNode = document.querySelector("#readerStatus");
 const partNavNode = document.querySelector("#partNav");
 const partsNode = document.querySelector("#paperParts");
+const readerShellNode = document.querySelector(".reading-reader-shell");
+const readerToolsNode = document.querySelector("#readerTools");
+const fontSmallerNode = document.querySelector("#fontSmaller");
+const fontLargerNode = document.querySelector("#fontLarger");
+const fontResetNode = document.querySelector("#fontReset");
+const FONT_STEPS = [16, 17, 18, 19, 20, 21];
 
 function makeElement(tag, className, text) {
   const node = document.createElement(tag);
@@ -26,6 +32,50 @@ function setStatus(message, tone) {
   statusNode.textContent = message;
   statusNode.dataset.tone = tone;
   statusNode.hidden = !message;
+}
+
+function computedExamFontSize() {
+  const value = Number.parseFloat(
+    getComputedStyle(readerShellNode).getPropertyValue("--exam-font-size")
+  );
+  return Number.isFinite(value) ? value : 18;
+}
+
+function syncFontControls(size) {
+  readerShellNode.dataset.fontSize = String(size);
+  fontSmallerNode.disabled = size <= FONT_STEPS[0];
+  fontLargerNode.disabled = size >= FONT_STEPS[FONT_STEPS.length - 1];
+}
+
+function applyExamFontSize(size) {
+  const next = Math.min(
+    FONT_STEPS[FONT_STEPS.length - 1],
+    Math.max(FONT_STEPS[0], Math.round(size))
+  );
+  readerShellNode.style.setProperty("--exam-font-size", `${next}px`);
+  syncFontControls(next);
+}
+
+function stepExamFont(direction) {
+  const inlineSize = Number.parseFloat(
+    readerShellNode.style.getPropertyValue("--exam-font-size")
+  );
+  const current = Number.isFinite(inlineSize) ? inlineSize : computedExamFontSize();
+  const next =
+    direction > 0
+      ? FONT_STEPS.find((step) => step > current)
+      : [...FONT_STEPS].reverse().find((step) => step < current);
+  if (next) applyExamFontSize(next);
+}
+
+function resetExamFont() {
+  readerShellNode.style.removeProperty("--exam-font-size");
+  syncFontControls(computedExamFontSize());
+}
+
+function showReaderTools() {
+  readerToolsNode.hidden = false;
+  syncFontControls(computedExamFontSize());
 }
 
 function appendParagraphs(parent, paragraphs = [], className = "exam-passage") {
@@ -59,7 +109,32 @@ function appendQuestion(parent, question) {
   parent.append(item);
 }
 
-function renderWriting(part) {
+function appendAsset(parent, asset, baseUrl) {
+  const figure = makeElement("figure", "exam-figure");
+  const decorative = asset.alt === "";
+  if (decorative) figure.classList.add("is-decorative");
+  const image = document.createElement("img");
+  image.src = new URL(asset.path, baseUrl).href;
+  image.alt = asset.alt;
+  image.loading = "eager";
+  image.decoding = "async";
+  if (asset.width) image.width = Number(asset.width);
+  if (asset.height) image.height = Number(asset.height);
+  figure.append(image);
+  if (!decorative && asset.caption) {
+    figure.append(makeElement("figcaption", "exam-figure-caption", asset.caption));
+  }
+  parent.append(figure);
+}
+
+function appendAssets(parent, part, context) {
+  for (const assetId of part.assetIds || []) {
+    const asset = context.assets.get(assetId);
+    if (asset) appendAsset(parent, asset, context.baseUrl);
+  }
+}
+
+function renderWriting(part, context) {
   const section = makeElement("section", "exam-part");
   section.dataset.partType = part.type;
   section.id = part.id;
@@ -67,16 +142,19 @@ function renderWriting(part) {
     makeElement("span", "exam-part-kicker", part.label || "Writing"),
     makeElement("h2", "exam-part-title", part.title || "Writing")
   );
-  appendInstruction(section, part.instructions);
-  if (part.prompt) section.append(makeElement("p", "writing-prompt", part.prompt));
+  const column = makeElement("div", "exam-column");
+  appendInstruction(column, part.instructions);
+  if (part.prompt) column.append(makeElement("p", "writing-prompt", part.prompt));
   if (part.wordLimit) {
-    section.append(makeElement("p", "exam-note", `Word limit: ${part.wordLimit}`));
+    column.append(makeElement("p", "exam-note", `Word limit: ${part.wordLimit}`));
   }
   const requirements = makeElement("ul", "exam-requirements");
   for (const requirement of part.requirements || []) {
     requirements.append(makeElement("li", "", requirement));
   }
-  if (requirements.childElementCount) section.append(requirements);
+  if (requirements.childElementCount) column.append(requirements);
+  appendAssets(column, part, context);
+  section.append(column);
   return section;
 }
 
@@ -88,7 +166,8 @@ function renderCloze(part) {
     makeElement("span", "exam-part-kicker", part.label || "Section A"),
     makeElement("h2", "exam-part-title", part.title || "Section A")
   );
-  appendInstruction(section, part.instructions);
+  const column = makeElement("div", "exam-column");
+  appendInstruction(column, part.instructions);
   const passage = makeElement("div", "exam-passage");
   for (const paragraph of part.paragraphs || []) {
     const p = makeElement("p");
@@ -100,14 +179,15 @@ function renderCloze(part) {
     }
     passage.append(p);
   }
-  section.append(passage);
+  column.append(passage);
   if (part.wordBank?.length) {
     const bank = makeElement("div", "word-bank");
     for (const item of part.wordBank) {
       bank.append(makeElement("span", "word-bank-item", `${item.label}) ${item.word}`));
     }
-    section.append(bank);
+    column.append(bank);
   }
+  section.append(column);
   return section;
 }
 
@@ -119,7 +199,8 @@ function renderMatching(part) {
     makeElement("span", "exam-part-kicker", part.label || "Section B"),
     makeElement("h2", "exam-part-title", part.title || "Section B")
   );
-  appendInstruction(section, part.instructions);
+  const column = makeElement("div", "exam-column");
+  appendInstruction(column, part.instructions);
   const passage = makeElement("div", "exam-passage");
   for (const paragraph of part.paragraphs || []) {
     const p = makeElement("p");
@@ -127,7 +208,7 @@ function renderMatching(part) {
     p.append(document.createTextNode(` ${paragraph.text}`));
     passage.append(p);
   }
-  section.append(passage);
+  column.append(passage);
   if (part.statements?.length) {
     const statements = makeElement("div", "exam-statements");
     for (const statement of part.statements) {
@@ -135,8 +216,9 @@ function renderMatching(part) {
         makeElement("p", "", `${statement.number}. ${statement.text}`)
       );
     }
-    section.append(statements);
+    column.append(statements);
   }
+  section.append(column);
   return section;
 }
 
@@ -148,15 +230,17 @@ function renderChoice(part) {
     makeElement("span", "exam-part-kicker", part.label || "Section C"),
     makeElement("h2", "exam-part-title", part.title || "Section C")
   );
-  appendInstruction(section, part.instructions);
+  const column = makeElement("div", "exam-column");
+  appendInstruction(column, part.instructions);
   for (const passage of part.passages || []) {
     const block = makeElement("section", "exam-passage-block");
     if (passage.label) block.append(makeElement("span", "exam-note", passage.label));
     if (passage.title) block.append(makeElement("h3", "exam-passage-title", passage.title));
     appendParagraphs(block, passage.paragraphs);
     for (const question of passage.questions || []) appendQuestion(block, question);
-    section.append(block);
+    column.append(block);
   }
+  section.append(column);
   return section;
 }
 
@@ -168,13 +252,15 @@ function renderTranslation(part) {
     makeElement("span", "exam-part-kicker", part.label || "Translation"),
     makeElement("h2", "exam-part-title", part.title || "Translation")
   );
-  appendInstruction(section, part.instructions);
-  appendParagraphs(section, part.prompt || [], "translation-prompt");
+  const column = makeElement("div", "exam-column");
+  appendInstruction(column, part.instructions);
+  appendParagraphs(column, part.prompt || [], "translation-prompt");
+  section.append(column);
   return section;
 }
 
-function renderPart(part) {
-  if (part.type === "writing") return renderWriting(part);
+function renderPart(part, context) {
+  if (part.type === "writing") return renderWriting(part, context);
   if (part.type === "reading_cloze") return renderCloze(part);
   if (part.type === "reading_matching") return renderMatching(part);
   if (part.type === "reading_choice") return renderChoice(part);
@@ -195,11 +281,15 @@ function setActivePart(partId, move = false) {
   if (move) document.getElementById(partId)?.scrollIntoView({ block: "start" });
 }
 
-function renderPaper(paper) {
+function renderPaper(paper, baseUrl) {
   paperTitleNode.textContent = displayTitle(paper);
   paperExamNode.textContent = `CET-6 · ${examLabel(paper)}`;
   paperQualityNode.textContent = qualityLabel(paper.quality);
   document.title = `${displayTitle(paper)} · 词篇`;
+  const context = {
+    assets: new Map((paper.assets || []).map((asset) => [asset.id, asset])),
+    baseUrl,
+  };
 
   partNavNode.replaceChildren(
     ...paper.parts.map((part) => {
@@ -211,7 +301,8 @@ function renderPaper(paper) {
     })
   );
   partNavNode.hidden = false;
-  partsNode.replaceChildren(...paper.parts.map(renderPart));
+  partsNode.replaceChildren(...paper.parts.map((part) => renderPart(part, context)));
+  showReaderTools();
   const firstReading = paper.parts.find((part) => part.type.startsWith("reading_"));
   setActivePart(firstReading?.id || paper.parts[0]?.id || "", false);
   if (firstReading) {
@@ -252,15 +343,19 @@ async function init() {
   }
   try {
     const index = await loadPackIndex();
-    const paper = await loadPaper(index, paperId);
+    const loaded = await loadPaper(index, paperId);
     document.body.dataset.packMode = index.mode;
     setStatus("", "ready");
-    renderPaper(paper);
+    renderPaper(loaded.paper, loaded.baseUrl);
   } catch (error) {
     paperTitleNode.textContent = "试卷无法打开";
     setStatus(errorStatus(error), "error");
     statusNode.dataset.code = error?.code || "UNKNOWN";
   }
 }
+
+fontSmallerNode.addEventListener("click", () => stepExamFont(-1));
+fontLargerNode.addEventListener("click", () => stepExamFont(1));
+fontResetNode.addEventListener("click", resetExamFont);
 
 init();

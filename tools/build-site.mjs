@@ -108,12 +108,24 @@ async function copySyntheticPack(manifest) {
   const manifestPath = `${packRoot}/manifest.json`;
   await copyFile(manifestPath, manifest);
   const pack = await readJson(path.join(ROOT, manifestPath));
+  const copiedAssets = new Set();
   for (const paper of pack.papers || []) {
     const relative = safeRelativePath(paper.path);
     if (!relative.startsWith("papers/")) {
       throw new Error(`invalid synthetic paper path: ${relative}`);
     }
-    await copyFile(`${packRoot}/${relative}`, manifest);
+    const paperPath = `${packRoot}/${relative}`;
+    await copyFile(paperPath, manifest);
+    const paperData = await readJson(path.join(ROOT, paperPath));
+    for (const asset of paperData.assets || []) {
+      const assetRelative = safeRelativePath(asset.path);
+      if (!assetRelative.startsWith("assets/")) {
+        throw new Error(`invalid synthetic asset path: ${asset.path}`);
+      }
+      if (copiedAssets.has(assetRelative)) continue;
+      copiedAssets.add(assetRelative);
+      await copyFile(`${packRoot}/${assetRelative}`, manifest);
+    }
   }
 }
 

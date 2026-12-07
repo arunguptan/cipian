@@ -17,6 +17,7 @@ READING_SHELL_CACHE_FILES = [
     "reading/pack.js",
     "reading/packs/config.json",
 ]
+EXPECTED_LABELS = list("ABCDEFGHIJKLMNO")
 
 
 def default_cache_files(mode: str) -> list[str]:
@@ -182,6 +183,222 @@ def run_reading_journey(
             failures.append(f"{label} reading reader quality={reader['quality']}")
         if reader["overflow"] > 1:
             failures.append(f"{label} reading reader overflow={reader['overflow']}")
+
+        if expected_mode == "synthetic":
+            page.wait_for_selector(".exam-figure img", timeout=5000)
+            page.wait_for_timeout(300)
+        layout = page.evaluate(
+            """() => {
+              const rect = (selector) => {
+                const node = document.querySelector(selector);
+                if (!node) return null;
+                const box = node.getBoundingClientRect();
+                return { left: box.left, width: box.width };
+              };
+              const firstPassage = document.querySelector('.exam-passage');
+              const optionNodes = [
+                ...document.querySelectorAll('.exam-question .exam-option')
+              ].slice(0, 4);
+              const wordsPerLine = (() => {
+                const counts = [];
+                const paragraphs = [
+                  ...document.querySelectorAll(
+                    '[data-part-type="reading_choice"] .exam-passage p'
+                  )
+                ];
+                for (const paragraph of paragraphs) {
+                  const textNode = [...paragraph.childNodes].find(
+                    (node) =>
+                      node.nodeType === Node.TEXT_NODE && node.textContent.trim()
+                  );
+                  if (!textNode) continue;
+                  const words = [...textNode.textContent.matchAll(/\\S+/g)];
+                  if (!words.length) continue;
+                  const rows = new Map();
+                  for (const match of words) {
+                    const range = document.createRange();
+                    range.setStart(textNode, match.index);
+                    range.setEnd(textNode, match.index + match[0].length);
+                    const top = Math.round(
+                      range.getBoundingClientRect().top
+                    );
+                    rows.set(top, (rows.get(top) || 0) + 1);
+                  }
+                  const ordered = [...rows.entries()]
+                    .sort((a, b) => a[0] - b[0])
+                    .map(([, count]) => count);
+                  if (ordered.length > 1) counts.push(...ordered.slice(0, -1));
+                }
+                counts.sort((a, b) => a - b);
+                const median = counts.length
+                  ? (counts.length % 2
+                      ? counts[(counts.length - 1) / 2]
+                      : (
+                          counts[counts.length / 2 - 1] +
+                          counts[counts.length / 2]
+                        ) / 2)
+                  : 0;
+                return { counts, median };
+              })();
+              const figures = [...document.querySelectorAll('.exam-figure')].map(
+                (figure) => {
+                  const image = figure.querySelector('img');
+                  return {
+                    alt: image?.getAttribute('alt') ?? null,
+                    decorative: figure.classList.contains('is-decorative'),
+                    naturalWidth: image?.naturalWidth || 0,
+                    caption:
+                      figure.querySelector('figcaption')?.textContent.trim() || ''
+                  };
+                }
+              );
+              const viewportWidth = document.documentElement.clientWidth;
+              const contentOverflow = [
+                ...document.querySelectorAll(
+                  '.exam-part, .exam-figure, .word-bank, .exam-passage'
+                )
+              ].reduce((maximum, node) => {
+                const box = node.getBoundingClientRect();
+                return Math.max(
+                  maximum,
+                  Math.ceil(box.right - viewportWidth),
+                  Math.ceil(-box.left)
+                );
+              }, 0);
+              return {
+                writing: rect('[data-part-type="writing"] .exam-column'),
+                passage: rect('.exam-passage'),
+                wordBank: rect('.word-bank'),
+                translation: rect('.translation-prompt'),
+                clozeBlanks: document.querySelectorAll('.cloze-blank').length,
+                wordBankLabels: [
+                  ...document.querySelectorAll('.word-bank-item')
+                ].map((node) => node.textContent.split(')')[0].trim()),
+                matchingLabels: [
+                  ...document.querySelectorAll(
+                    '[data-part-type="reading_matching"] .paragraph-label'
+                  )
+                ].map((node) => node.textContent.replace(')', '').trim()),
+                statementCount: document.querySelectorAll(
+                  '[data-part-type="reading_matching"] .exam-statements p'
+                ).length,
+                figures,
+                fontControlsVisible:
+                  !document.querySelector('#readerTools')?.hidden,
+                textAlign: firstPassage
+                  ? getComputedStyle(firstPassage).textAlign
+                  : '',
+                optionColumns: new Set(
+                  optionNodes.map((node) =>
+                    Math.round(node.getBoundingClientRect().left)
+                  )
+                ).size,
+                contentOverflow,
+                wordsPerLine
+              };
+            }"""
+        )
+        width_delta = (
+            abs(layout["writing"]["width"] - layout["passage"]["width"])
+            if layout["writing"] and layout["passage"]
+            else 999
+        )
+        left_delta = (
+            abs(layout["writing"]["left"] - layout["passage"]["left"])
+            if layout["writing"] and layout["passage"]
+            else 999
+        )
+        word_bank_width_delta = (
+            abs(layout["wordBank"]["width"] - layout["passage"]["width"])
+            if layout["wordBank"] and layout["passage"]
+            else 999
+        )
+        word_bank_left_delta = (
+            abs(layout["wordBank"]["left"] - layout["passage"]["left"])
+            if layout["wordBank"] and layout["passage"]
+            else 999
+        )
+        translation_width_delta = (
+            abs(layout["translation"]["width"] - layout["passage"]["width"])
+            if layout["translation"] and layout["passage"]
+            else 999
+        )
+        if width_delta > 2 or left_delta > 2:
+            failures.append(
+                f"{label} reading writing column={layout['writing']} "
+                f"passage={layout['passage']}"
+            )
+        if word_bank_width_delta > 2 or word_bank_left_delta > 2:
+            failures.append(
+                f"{label} reading word bank={layout['wordBank']} "
+                f"passage={layout['passage']}"
+            )
+        if translation_width_delta > 2:
+            failures.append(
+                f"{label} reading translation width={layout['translation']} "
+                f"passage={layout['passage']}"
+            )
+        if layout["contentOverflow"] > 1:
+            failures.append(
+                f"{label} reading content overflow={layout['contentOverflow']}"
+            )
+        if not layout["fontControlsVisible"]:
+            failures.append(f"{label} reading font controls hidden")
+        if label == "mobile":
+            if layout["textAlign"] != "left":
+                failures.append(f"{label} reading text align={layout['textAlign']}")
+            if layout["optionColumns"] != 1:
+                failures.append(
+                    f"{label} reading option columns={layout['optionColumns']}"
+                )
+        if expected_mode == "synthetic":
+            if layout["clozeBlanks"] != 10:
+                failures.append(
+                    f"{label} reading cloze blanks={layout['clozeBlanks']}"
+                )
+            if layout["wordBankLabels"] != EXPECTED_LABELS:
+                failures.append(
+                    f"{label} reading word bank labels={layout['wordBankLabels']}"
+                )
+            if layout["matchingLabels"] != EXPECTED_LABELS:
+                failures.append(
+                    f"{label} reading matching labels={layout['matchingLabels']}"
+                )
+            if layout["statementCount"] != 10:
+                failures.append(
+                    f"{label} reading statements={layout['statementCount']}"
+                )
+            content_figures = [
+                figure for figure in layout["figures"] if not figure["decorative"]
+            ]
+            decorative_figures = [
+                figure for figure in layout["figures"] if figure["decorative"]
+            ]
+            if (
+                len(content_figures) != 1
+                or not content_figures[0]["alt"]
+                or not content_figures[0]["naturalWidth"]
+                or not content_figures[0]["caption"]
+            ):
+                failures.append(
+                    f"{label} reading content figure={layout['figures']}"
+                )
+            if (
+                len(decorative_figures) != 1
+                or decorative_figures[0]["alt"] != ""
+                or not decorative_figures[0]["naturalWidth"]
+                or decorative_figures[0]["caption"]
+            ):
+                failures.append(
+                    f"{label} reading decorative figure={layout['figures']}"
+                )
+            if (
+                label == "desktop"
+                and not 15 <= layout["wordsPerLine"]["median"] <= 17
+            ):
+                failures.append(
+                    f"{label} reading words per line={layout['wordsPerLine']}"
+                )
         reader_shot = shots / f"{prefix}_{label}_reading_reader.png"
         page.screenshot(path=str(reader_shot), full_page=False)
         screenshots.append(str(reader_shot))
@@ -213,6 +430,60 @@ def run_reading_journey(
         ):
             failures.append(f"{label} reading part navigation={nav_states}")
 
+        initial_font_size = page.evaluate(
+            """() => Number.parseFloat(
+              getComputedStyle(document.querySelector('.exam-passage')).fontSize
+            )"""
+        )
+        page.locator("#fontLarger").click()
+        page.wait_for_function(
+            """previous => Number.parseFloat(
+              getComputedStyle(document.querySelector('.exam-passage')).fontSize
+            ) > previous""",
+            arg=initial_font_size,
+            timeout=3000,
+        )
+        larger_font_size = page.evaluate(
+            """() => Number.parseFloat(
+              getComputedStyle(document.querySelector('.exam-passage')).fontSize
+            )"""
+        )
+        larger_state = page.evaluate(
+            """() => ({
+              types: [...document.querySelectorAll('[data-part-type]')].map(
+                node => node.dataset.partType || ''
+              ),
+              navTargets: [...document.querySelectorAll('#partNav [data-part-target]')].map(
+                node => node.dataset.partTarget || ''
+              ),
+              activePart:
+                document.querySelector('#partNav [aria-current="location"]')?.dataset.partTarget || '',
+              overflow: document.documentElement.scrollWidth - window.innerWidth
+            })"""
+        )
+        page.locator("#fontSmaller").click()
+        page.wait_for_function(
+            """previous => Math.abs(
+              Number.parseFloat(
+                getComputedStyle(document.querySelector('.exam-passage')).fontSize
+              ) - previous
+            ) < 0.1""",
+            arg=initial_font_size,
+            timeout=3000,
+        )
+        page.locator("#fontReset").click()
+        if (
+            larger_font_size <= initial_font_size
+            or larger_state["types"] != expected_parts
+            or larger_state["navTargets"] != reader["navTargets"]
+            or larger_state["activePart"] != reader["navTargets"][-1]
+            or larger_state["overflow"] > 1
+        ):
+            failures.append(
+                f"{label} reading font test initial={initial_font_size} "
+                f"larger={larger_font_size} state={larger_state}"
+            )
+
         page.goto(
             f"{base_url}reading/index.html?pack=missing",
             wait_until="networkidle",
@@ -241,7 +512,13 @@ def run_reading_journey(
             "entry": entry_state,
             "catalog": catalog,
             "reader": reader,
+            "layout": layout,
             "navigation": nav_states,
+            "fontTest": {
+                "initial": initial_font_size,
+                "larger": larger_font_size,
+                "state": larger_state,
+            },
             "missingPack": missing,
         }
 
