@@ -8,6 +8,8 @@ from pathlib import Path
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import sync_playwright
 
+from reading_smoke_test import run_reading_journey
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOTS = ROOT / "screenshots"
@@ -962,6 +964,13 @@ def main() -> int:
         ):
             failures.append(f"cross-category wordbook={cross_category}")
 
+        reading = {"error": "not run"}
+        try:
+            reading = run_reading_journey(page, url, SHOTS, screenshot_prefix)
+            failures.extend(reading.pop("failures", []))
+        except Exception as error:
+            failures.append(f"reading journey crashed: {error}")
+
         update_context = browser.new_context(
             viewport={"width": 390, "height": 844},
             service_workers="block",
@@ -1015,6 +1024,7 @@ def main() -> int:
         "offlineWordDetail": offline_word_detail,
         "directVocab": direct_vocab,
         "crossCategoryWordbook": cross_category,
+        "reading": reading,
         "offlineVersionHint": offline_version_hint,
         "offline": offline,
         "screenshots": [
@@ -1026,6 +1036,7 @@ def main() -> int:
             str(word_detail_shot),
             str(settings_shot),
             str(reader_shot),
+            *reading.get("screenshots", []),
         ],
     }
     report_path.parent.mkdir(parents=True, exist_ok=True)

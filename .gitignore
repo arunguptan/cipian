@@ -6,6 +6,7 @@ screenshots/**/*.json
 smoke_report_sync_*.json
 .scratch/
 .codebase-memory/
+reading/packs/private/
 .serve.*.log
 pipeline/jobs/*/agent.log
 tools/__pycache__/

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#193a57" />
+    <meta name="description" content="词篇六级真题：按套阅读完整非听力试卷。" />
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>六级真题 · 词篇</title>
+  </head>
+  <body class="reading-site" data-reading-page="catalog">
+    <a class="skip-link" href="#readingMain">跳到主要内容</a>
+    <header class="reading-topbar">
+      <a class="reading-back" href="../index.html#library">← 返回文库</a>
+      <div class="reading-brand" aria-label="词篇六级真题">
+        <span>词篇</span>
+        <strong>六级真题</strong>
+      </div>
+      <span class="reading-badge">非听力试卷</span>
+    </header>
+
+    <main class="reading-shell" id="readingMain">
+      <section class="reading-hero">
+        <span class="eyebrow">CET-6 · EXAM ARCHIVE</span>
+        <h1>历年真题，按套读。</h1>
+        <p>只排除听力。写作、阅读与翻译按原卷顺序呈现，阅读使用接近考试卷面的字号与行宽。</p>
+      </section>
+
+      <div
+        class="reading-status"
+        id="readingCatalogStatus"
+        role="status"
+        aria-live="polite"
+        data-tone="loading"
+      >
+        正在载入内容包…
+      </div>
+
+      <section class="reading-panel" aria-labelledby="paperListHeading">
+        <div class="reading-section-head">
+          <div>
+            <span class="eyebrow">PAPERS</span>
+            <h2 id="paperListHeading">按套卷</h2>
+          </div>
+          <span class="reading-count" id="paperCount">0 套</span>
+        </div>
+        <div class="paper-list" id="paperList"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./index.js"></script>
+  </body>
+</html>

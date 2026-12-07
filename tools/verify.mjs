@@ -5,6 +5,24 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const DIST = path.join(ROOT, "dist");
+const publicDistMode = process.argv.includes("--public-dist");
+const READING_SHELL_FILES = [
+  "reading/index.html",
+  "reading/reader.html",
+  "reading/pack.js",
+  "reading/index.js",
+  "reading/reader.js",
+  "reading/styles.css",
+  "reading/packs/config.json",
+];
+const READING_PART_TYPES = [
+  "writing",
+  "reading_cloze",
+  "reading_matching",
+  "reading_choice",
+  "translation",
+];
 
 function sha256(buffer) {
   return crypto.createHash("sha256").update(buffer).digest("hex");
@@ -61,6 +79,93 @@ async function verifyFileList(root, files, failures, label) {
     checked += 1;
   }
   return checked;
+}
+
+async function verifyReadingSource(failures) {
+  for (const relative of READING_SHELL_FILES) {
+    if (!(await exists(path.join(ROOT, relative)))) {
+      failures.push(`reading: missing ${relative}`);
+    }
+  }
+  const manifestPath = path.join(
+    ROOT,
+    "reading/packs/synthetic/manifest.json"
+  );
+  const paperPath = path.join(
+    ROOT,
+    "reading/packs/synthetic/papers/synthetic-paper.json"
+  );
+  if (!(await exists(manifestPath)) || !(await exists(paperPath))) {
+    failures.push("reading: synthetic pack is incomplete");
+    return { papers: 0, parts: 0 };
+  }
+  const manifest = await readJson(manifestPath);
+  const paper = await readJson(paperPath);
+  if (manifest.schemaVersion !== 1 || manifest.kind !== "synthetic") {
+    failures.push("reading: synthetic manifest is invalid");
+  }
+  if (paper.schemaVersion !== 1 || paper.id !== "synthetic-paper") {
+    failures.push("reading: synthetic paper is invalid");
+  }
+  const partTypes = (paper.parts || []).map((part) => part.type);
+  if (JSON.stringify(partTypes) !== JSON.stringify(READING_PART_TYPES)) {
+    failures.push(`reading: synthetic part order=${JSON.stringify(partTypes)}`);
+  }
+  const ids = (paper.parts || []).map((part) => part.id);
+  if (new Set(ids).size !== ids.length) {
+    failures.push("reading: duplicate synthetic part ids");
+  }
+  const config = await readJson(
+    path.join(ROOT, "reading/packs/config.json")
+  );
+  if (config.private !== false) {
+    failures.push("reading: source pack config must default to private=false");
+  }
+  return {
+    papers: manifest.papers?.length || 0,
+    parts: partTypes.length,
+    privateDefault: config.private,
+  };
+}
+
+async function verifyPublicDist(failures) {
+  const manifestPath = path.join(DIST, "deploy-manifest.json");
+  if (!(await exists(manifestPath))) {
+    failures.push("public dist: deploy-manifest.json is missing");
+    return { checked: 0, privateExamPackIncluded: null };
+  }
+  const deployment = await readJson(manifestPath);
+  if (deployment.privateExamPackIncluded !== false) {
+    failures.push("public dist: private exam pack was included");
+  }
+  const checked = await verifyFileList(
+    DIST,
+    deployment.files,
+    failures,
+    "public dist"
+  );
+  for (const item of deployment.files || []) {
+    const relative = safeRelativePath(item.path);
+    if (!relative.startsWith("reading/")) continue;
+    const allowed =
+      READING_SHELL_FILES.includes(relative) ||
+      relative === "reading/packs/config.json" ||
+      relative.startsWith("reading/packs/synthetic/");
+    if (!allowed || relative.startsWith("reading/packs/private/")) {
+      failures.push(`public dist: unexpected reading file ${relative}`);
+    }
+  }
+  const configPath = path.join(DIST, "reading/packs/config.json");
+  if (await exists(configPath)) {
+    const config = await readJson(configPath);
+    if (config.private !== false) {
+      failures.push("public dist: private pack config must be false");
+    }
+  }
+  return {
+    checked,
+    privateExamPackIncluded: deployment.privateExamPackIncluded,
+  };
 }
 
 async function main() {
@@ -374,6 +479,17 @@ async function main() {
     failures.push(`vocab: ${error?.message || error}`);
   }
 
+  let readingSource = { papers: 0, parts: 0 };
+  try {
+    readingSource = await verifyReadingSource(failures);
+  } catch (error) {
+    failures.push(`reading: ${error?.message || error}`);
+  }
+
+  const publicDist = publicDistMode
+    ? await verifyPublicDist(failures)
+    : null;
+
   const report = {
     status: failures.length ? "FAIL" : "PASS",
     version: version.version,
@@ -385,6 +501,8 @@ async function main() {
     wordDetailWords,
     wordDetailDefinitions,
     wordDetailCollocations,
+    readingSource,
+    publicDist,
     failures,
   };
   console.log(JSON.stringify(report, null, 2));

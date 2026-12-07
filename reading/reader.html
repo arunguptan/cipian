@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#193a57" />
+    <meta name="description" content="词篇六级真题阅读页。" />
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>六级真题 · 词篇</title>
+  </head>
+  <body class="reading-site" data-reading-page="reader">
+    <a class="skip-link" href="#paperParts">跳到试卷正文</a>
+    <header class="reading-topbar">
+      <a class="reading-back" href="./index.html">← 返回目录</a>
+      <div class="reading-brand" aria-label="词篇六级真题">
+        <span>词篇</span>
+        <strong>六级真题</strong>
+      </div>
+      <span class="reading-badge" id="paperQuality">只排除听力</span>
+    </header>
+
+    <main class="reading-shell reading-reader-shell" id="readingMain">
+      <nav class="part-nav" id="partNav" aria-label="试卷部分" hidden></nav>
+      <header class="paper-head">
+        <span class="eyebrow" id="paperExam">CET-6</span>
+        <h1 id="paperTitle">正在载入试卷…</h1>
+      </header>
+      <div
+        class="reading-status"
+        id="readerStatus"
+        role="status"
+        aria-live="polite"
+        data-tone="loading"
+      >
+        正在载入试卷…
+      </div>
+      <article class="paper-parts" id="paperParts"></article>
+    </main>
+
+    <script type="module" src="./reader.js"></script>
+  </body>
+</html>

@@ -1,4 +1,4 @@
-const CACHE_VERSION = "cipian-shell-v0.7.0";
+const CACHE_VERSION = "cipian-shell-v0.8.0";
 const SHELL = [
   "./",
   "./index.html",
@@ -23,6 +23,14 @@ const OPTIONAL_SHELL = [
   "./vocab/gaokao/index.html",
   "./vocab/cet4/index.html",
   "./vocab/cet6/index.html",
+  "./reading/index.html",
+  "./reading/reader.html",
+  "./reading/pack.js",
+  "./reading/index.js",
+  "./reading/reader.js",
+  "./reading/styles.css",
+  "./reading/packs/config.json",
+  "./reading/packs/synthetic/manifest.json",
 ];
 
 function absoluteUrl(relative) {

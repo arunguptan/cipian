@@ -26,6 +26,8 @@ jobs:
         run: node tools/verify.mjs
       - name: Build static site
         run: node tools/build-site.mjs
+      - name: Verify public build privacy
+        run: node tools/verify.mjs --public-dist
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,23 +1,23 @@
 {
   "product": "词篇",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "channel": "stable",
-  "generatedAt": "2026-12-06T07:07:00.608Z",
+  "generatedAt": "2026-12-07T07:58:02.872Z",
   "files": [
     {
       "path": "index.html",
-      "bytes": 24477,
-      "sha256": "f8e73f967bad48cd06f6d86b757b0c35ac791ba4d496c771c6af3254b7ee9418"
+      "bytes": 25053,
+      "sha256": "448272448563de81d2de0a858bc75f2e7b61e42ece1540e320843a1f0a0de697"
     },
     {
       "path": "styles.css",
-      "bytes": 37322,
-      "sha256": "9adea302af65d67f06147fb83407984d42ddabac57563762b6a46f548065c332"
+      "bytes": 37932,
+      "sha256": "85196f9d386239f995ca361bda01dd5b753849a4f0f64362b1fbaf5d9fc7fc4b"
     },
     {
       "path": "app.js",
       "bytes": 50048,
-      "sha256": "42d91b30da049ef96c37d9b05d0bafa3eb272c0a62b939b9b7b1f56ac03e0166"
+      "sha256": "1e8df99080682ba68be99b490acf570d25b339dd168c7b51ffb8071d0edf387e"
     },
     {
       "path": "learning-sync-core.js",
@@ -31,8 +31,8 @@
     },
     {
       "path": "sw.js",
-      "bytes": 4829,
-      "sha256": "3539f7513b7d21c17d1b50a7cfd64b03af83365c95b4251341efcb13fa144853"
+      "bytes": 5058,
+      "sha256": "3a36676ae57bf20ae198c817942fffa548f4ff35c6c136c727a6bde387ed0854"
     },
     {
       "path": "manifest.webmanifest",
@@ -42,7 +42,37 @@
     {
       "path": "version.json",
       "bytes": 73,
-      "sha256": "5b3c70179bbeacf16a438a68324b60e549d9b5fe011e73e0bc94f318bdf647f1"
+      "sha256": "1db90519bc773bbd4f1851212d576f6e14853e299e39b0e95c18b2cab6728972"
+    },
+    {
+      "path": "reading/index.html",
+      "bytes": 2039,
+      "sha256": "557d7a4503c2cb39cec6c290f0d20f4f2678d578e2c329f3b6a0d0b91ca0626d"
+    },
+    {
+      "path": "reading/reader.html",
+      "bytes": 1640,
+      "sha256": "2d6aecab895edce06b535e4b09df24d13a16e41dc203de44f357792bbffc852d"
+    },
+    {
+      "path": "reading/pack.js",
+      "bytes": 4273,
+      "sha256": "4be9d6c822076a0ee078b19aeeea7a7d24dc38f603de35297dd3434400d8fe65"
+    },
+    {
+      "path": "reading/index.js",
+      "bytes": 2755,
+      "sha256": "518704aa769dfcee84ce913f94a561b70574ec60a8ef40e6aa44845b1ae5d93a"
+    },
+    {
+      "path": "reading/reader.js",
+      "bytes": 8802,
+      "sha256": "e17612292f6e5cba0dd4b031e40210a5335ed299b07ba3036df3b7affa95dd6d"
+    },
+    {
+      "path": "reading/styles.css",
+      "bytes": 10229,
+      "sha256": "665a1092ae2d766b1837b04c29a091d12099ac8ddbbcf8c2481179e90fb4e9f5"
     },
     {
       "path": "personal/seed-gaokao-855.json",

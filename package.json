@@ -1,13 +1,15 @@
 {
   "name": "cipian-reader",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "scripts": {
     "serve": "node tools/serve.mjs",
     "build": "node tools/build-site.mjs",
+    "build:private": "node tools/build-site.mjs --include-private-exam-pack",
     "release": "node tools/release.mjs",
     "verify": "node tools/verify.mjs",
+    "verify:dist": "node tools/verify.mjs --public-dist",
     "ingest": "node tools/ingest-pack.mjs",
     "sync:vocab": "node tools/sync-vocab-review.mjs",
     "pipeline": "node tools/pipeline.mjs",

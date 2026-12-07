@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "id": "synthetic-paper",
+  "exam": {
+    "year": 2024,
+    "session": "12",
+    "set": 1
+  },
+  "title": "CET-6 2024 年 12 月第 1 套 · 合成演示卷",
+  "quality": "clean_text",
+  "source": {
+    "kind": "synthetic",
+    "note": "Public, original content for layout and journey testing only."
+  },
+  "parts": [
+    {
+      "id": "writing",
+      "type": "writing",
+      "label": "Part I · Writing",
+      "navLabel": "Writing",
+      "title": "Writing",
+      "instructions": [
+        "You have 30 minutes to write an essay on the importance of making time for unhurried thought."
+      ],
+      "prompt": "Some people believe that a full schedule is a sign of a useful life. Others argue that empty time is necessary for good judgment. Write an essay that explains your view.",
+      "requirements": [
+        "State your position clearly in the first paragraph.",
+        "Support your view with reasons or examples."
+      ],
+      "wordLimit": "150–200 words"
+    },
+    {
+      "id": "reading-a",
+      "type": "reading_cloze",
+      "label": "Part III · Section A",
+      "navLabel": "Section A",
+      "title": "Reading Comprehension · Section A",
+      "instructions": [
+        "Read the following passage and fill in each blank with one word from the word bank.",
+        "Each word may be used only once."
+      ],
+      "paragraphs": [
+        "A useful notebook does not merely record information. It creates a small pause between noticing something and deciding what it means. That pause is easy to {{1}} when the day is crowded, yet it is often where careful judgment begins.",
+        "People who keep such a notebook tend to {{2}} patterns that would otherwise disappear. They return to a sentence, compare it with an earlier entry, and slowly {{3}} a question worth pursuing. The habit is not efficient in the narrow sense, but it can make later work more {{4}}. Over time, the notebook becomes less a storage box than a {{5}} for attention."
+      ],
+      "wordBank": [
+        { "label": "A", "word": "develop" },
+        { "label": "B", "word": "focus" },
+        { "label": "C", "word": "notice" },
+        { "label": "D", "word": "valuable" },
+        { "label": "E", "word": "lose" },
+        { "label": "F", "word": "practice" }
+      ],
+      "questionRange": "26–30"
+    },
+    {
+      "id": "reading-b",
+      "type": "reading_matching",
+      "label": "Part III · Section B",
+      "navLabel": "Section B",
+      "title": "The quiet discipline of reading",
+      "instructions": [
+        "Read the passage and match each statement with the paragraph that contains the relevant information.",
+        "Answer each statement by choosing the correct paragraph letter."
+      ],
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "The quiet discipline of reading begins with a decision to stay with a page. In a room full of alerts, this can feel almost unnatural. The first few minutes are often restless because the mind has been trained to look for a new signal rather than follow an existing thought."
+        },
+        {
+          "label": "B",
+          "text": "A second difficulty is the wish to finish quickly. Speed can be useful when the material is familiar, but it hides the places where meaning is still uncertain. A slower reader notices those places and returns to them instead of pretending that the first impression was enough."
+        },
+        {
+          "label": "C",
+          "text": "Teachers can help by asking students to mark one sentence they do not fully understand. The point is not to collect mistakes but to make uncertainty visible. Once it is visible, a discussion can begin and the passage can be read again with a clearer question in mind."
+        },
+        {
+          "label": "D",
+          "text": "Some readers keep a separate page for words and phrases that seem important but incomplete. They do not stop every time. They leave a small mark, continue reading, and return later. This protects the flow of the passage while preserving the chance for a more careful second look."
+        },
+        {
+          "label": "E",
+          "text": "The reward is not simply a larger vocabulary. It is a more patient relationship with ideas. A person who can stay with a difficult paragraph is less likely to accept a confident summary that has no evidence behind it. The habit travels beyond books into ordinary decisions."
+        }
+      ],
+      "statements": [
+        { "number": 36, "text": "A slow reader treats uncertainty as a reason to return to the text." },
+        { "number": 37, "text": "Students are encouraged to identify one unclear sentence rather than hide confusion." },
+        { "number": 38, "text": "Leaving a mark allows readers to continue without losing a useful question." },
+        { "number": 39, "text": "The habit of staying with difficult ideas can affect choices outside reading." },
+        { "number": 40, "text": "The mind may be restless at first because it expects constant new signals." }
+      ],
+      "questionRange": "36–40"
+    },
+    {
+      "id": "reading-c",
+      "type": "reading_choice",
+      "label": "Part III · Section C",
+      "navLabel": "Section C",
+      "title": "Reading Comprehension · Section C",
+      "instructions": [
+        "Read each passage carefully and choose the best answer for each question."
+      ],
+      "passages": [
+        {
+          "id": "synthetic-passage-one",
+          "label": "Passage One",
+          "paragraphs": [
+            "A small library can seem inefficient when every book is available online. Yet a neighborhood library offers something that a search box does not: a place where people meet material they did not know they were looking for. A child may arrive for a story hour and leave with a book about volcanoes. An adult may come to print a form and discover a local history shelf.",
+            "These accidental encounters matter because discovery is not only a matter of better recommendations. A recommendation system usually begins with what a person already likes. A public shelf, by contrast, makes room for interests that have not yet been formed. It allows attention to wander without turning every moment into a purchase."
+          ],
+          "questions": [
+            {
+              "number": 46,
+              "prompt": "What advantage of a neighborhood library is emphasized in the first paragraph?",
+              "options": [
+                { "label": "A", "text": "It lends books more quickly than online services." },
+                { "label": "B", "text": "It creates opportunities for unexpected discovery." },
+                { "label": "C", "text": "It provides better digital recommendations." },
+                { "label": "D", "text": "It focuses mainly on local history." }
+              ]
+            },
+            {
+              "number": 47,
+              "prompt": "How does the author contrast a public shelf with a recommendation system?",
+              "options": [
+                { "label": "A", "text": "A public shelf supports interests that are still developing." },
+                { "label": "B", "text": "A public shelf is more expensive to maintain." },
+                { "label": "C", "text": "A recommendation system discourages all forms of reading." },
+                { "label": "D", "text": "A recommendation system is only used by children." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "synthetic-passage-two",
+          "label": "Passage Two",
+          "paragraphs": [
+            "Silence is often treated as the absence of information, but in many workplaces it is a form of information. When a meeting ends with no questions, the reason may be agreement, fatigue, or fear. A leader who assumes it must be agreement can make a decision on incomplete evidence.",
+            "One practical response is to leave a short period after a proposal and invite written questions before discussion. Writing gives quieter people time to form a thought and makes vague concerns easier to examine. The aim is not to produce more speech. It is to make the quality of silence visible."
+          ],
+          "questions": [
+            {
+              "number": 48,
+              "prompt": "What mistake may a leader make about a silent meeting?",
+              "options": [
+                { "label": "A", "text": "Treating silence as proof that everyone agrees." },
+                { "label": "B", "text": "Allowing too much time for written questions." },
+                { "label": "C", "text": "Inviting only senior staff to speak." },
+                { "label": "D", "text": "Ending the meeting before a proposal is made." }
+              ]
+            },
+            {
+              "number": 49,
+              "prompt": "What is the purpose of inviting written questions after a proposal?",
+              "options": [
+                { "label": "A", "text": "To replace discussion with a formal vote." },
+                { "label": "B", "text": "To give people time and make concerns easier to examine." },
+                { "label": "C", "text": "To reduce the number of decisions made in meetings." },
+                { "label": "D", "text": "To test whether employees can write quickly." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "translation",
+      "type": "translation",
+      "label": "Part IV · Translation",
+      "navLabel": "Translation",
+      "title": "Translation",
+      "instructions": [
+        "Translate the following passage into English. You should write your answer on the answer sheet."
+      ],
+      "prompt": [
+        "城市中的公共空间不仅为人们提供休息和活动的场所，也承载着社区的共同记忆。一个设计良好的广场可以让不同年龄的人相遇，也可以让日常生活中的小事被看见。保护这些空间，并不只是增加绿地，还意味着为人们的交流和归属感留下位置。"
+      ]
+    }
+  ]
+}

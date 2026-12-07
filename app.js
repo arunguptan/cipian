@@ -1,6 +1,6 @@
 import { createLearningSyncManager } from "./learning-sync-client.js";
 
-const APP_VERSION = "0.7.0";
+const APP_VERSION = "0.8.0";
 const CONTENT_SOURCE_KEY = "cipian:content-source";
 const PROGRESS_KEY = "cipian:progress";
 const LAST_PACK_KEY = "cipian:last-pack";
